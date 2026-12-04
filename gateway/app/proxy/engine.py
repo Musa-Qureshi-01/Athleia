@@ -24,7 +24,9 @@ These are conservative defaults. Tune based on observed p99 concurrency.
 from __future__ import annotations
 
 import httpx
+from shared.telemetry import outbound
 from fastapi import Request, Response
+from shared.service_boundary import service_key
 
 from app.core.logging import get_logger
 
@@ -109,16 +111,28 @@ class ProxyEngine:
             httpx.RequestError: On network-level failures.
         """
         # Build target URL: upstream_base + original path + query string
+        path = incoming.url.path
+        for service, prefix in (("retrieval","/api/v1/retrieve/"),("ingestion","/api/v1/ingest/")):
+            if incoming.state.upstream == service and path.startswith(prefix):
+                path = "/api/v1/" + path[len(prefix):]
         target_url = (
             upstream_base_url.rstrip("/")
-            + str(incoming.url.path)
+            + path
         )
         if incoming.url.query:
             target_url = f"{target_url}?{incoming.url.query}"
 
         # Prepare forwarded headers
         upstream_host = httpx.URL(upstream_base_url).host
-        forwarded_headers = _filter_headers(dict(incoming.headers))
+        forwarded_headers = {name: incoming.headers[name] for name in ("accept","content-type") if name in incoming.headers}
+        secret = service_key(incoming.state.upstream)
+        if len(secret) < 32:
+            return Response(status_code=503)
+        forwarded_headers["x-axios-service"] = secret
+        tenant = getattr(incoming.state, "tenant", None)
+        if tenant:
+            forwarded_headers["x-tenant-id"] = str(tenant)
+            forwarded_headers["x-principal-id"] = str(incoming.state.principal)
         forwarded_headers["host"] = upstream_host
         forwarded_headers["x-request-id"] = request_id
         forwarded_headers["x-correlation-id"] = correlation_id
@@ -126,13 +140,14 @@ class ProxyEngine:
             incoming.client.host if incoming.client else "unknown"
         )
         forwarded_headers["x-forwarded-proto"] = incoming.url.scheme
+        outbound(forwarded_headers)
 
         body = await incoming.body()
 
         logger.debug(
             "proxy_forwarding",
             method=incoming.method,
-            target=target_url,
+            upstream=upstream_host,
             request_id=request_id,
         )
 
@@ -148,7 +163,6 @@ class ProxyEngine:
         response_headers = _filter_headers(dict(upstream_response.headers))
         response_headers["x-gateway-request-id"] = request_id
         response_headers["x-gateway-correlation-id"] = correlation_id
-        response_headers["x-upstream-url"] = target_url
 
         return Response(
             content=upstream_response.content,

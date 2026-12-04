@@ -89,13 +89,12 @@ class GatewayRouter:
         svc_config = self._config.resolve_by_path(path)
 
         if svc_config is None:
-            logger.warning("route_not_found", path=path)
+            logger.warning("route_not_found")
             return JSONResponse(
                 status_code=404,
                 content={
                     "error": "route_not_found",
-                    "message": f"No service registered for path: {path}",
-                    "path": path,
+                    "message": "No service registered for this request.",
                 },
             )
 
@@ -186,7 +185,7 @@ class GatewayRouter:
                 "upstream_connection_error",
                 service=svc_config.name,
                 instance=instance.url,
-                error=str(exc),
+                error_type=type(exc).__name__,
             )
             return JSONResponse(
                 status_code=502,

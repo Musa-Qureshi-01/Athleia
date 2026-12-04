@@ -67,6 +67,9 @@ services:
     path_prefix: /api/v1/knowledge
     instances:
       - url: http://localhost:8005
+    metadata:
+      graph_engine: graphifyy-0.9.125
+      graph_database: neo4j
     load_balancer: round_robin
     policy:
       timeout_seconds: 30
@@ -108,23 +111,8 @@ services:
       path: /health
       interval_seconds: 30
 
-  notification:
-    path_prefix: /api/v1/notifications
-    instances:
-      - url: http://localhost:8009
-    load_balancer: round_robin
-    policy:
-      timeout_seconds: 30
-      retries: 2
-      circuit_breaker:
-        failure_threshold: 5
-        cooldown_seconds: 30
-    health_check:
-      path: /health
-      interval_seconds: 30
-
   auth:
-    path_prefix: /api/v1/auth
+    path_prefix: /api/v1/forms
     instances:
       - url: http://localhost:8008
     load_balancer: round_robin

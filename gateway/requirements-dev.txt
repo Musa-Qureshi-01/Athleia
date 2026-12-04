@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==9.2.0
+pytest-asyncio==1.5.0
+respx==0.22.0
+# Exercise the optional OpenAI-compatible Graphify adapter against a local fixture.
+graphifyy[openai]==0.9.125
+neo4j==5.28.2

@@ -18,6 +18,8 @@ Usage:
 from __future__ import annotations
 
 import logging
+import os
+import re
 import sys
 from contextvars import ContextVar
 from typing import Any
@@ -53,6 +55,13 @@ def _add_gateway_context(
     return event_dict
 
 
+def redact(_logger, _method, fields):
+    for key in list(fields):
+        if re.search(r"(?i)token|secret|password|credential|authorization|cookie|prompt|transcript|payload", key):
+            fields[key] = "[redacted]"
+    return fields
+
+
 def setup_logging(debug: bool = False) -> None:
     """
     Configure structlog and stdlib logging.
@@ -62,6 +71,7 @@ def setup_logging(debug: bool = False) -> None:
     shared_processors: list[Any] = [
         structlog.contextvars.merge_contextvars,
         _add_gateway_context,
+        redact,
         structlog.stdlib.add_logger_name,
         structlog.stdlib.add_log_level,
         structlog.processors.TimeStamper(fmt="iso"),
@@ -99,6 +109,34 @@ def setup_logging(debug: bool = False) -> None:
 
     # Suppress noisy uvicorn access logs — the gateway middleware logs instead
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+    if os.getenv("OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"):
+        from copy import copy
+        from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+        from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
+        from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+        from opentelemetry.sdk.resources import Resource
+
+        provider = LoggerProvider(resource=Resource.create({"service.name": "axios-gateway"}), shutdown_on_exit=False)
+        provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter(timeout=3), max_queue_size=1024))
+        exporter = LoggingHandler(logger_provider=provider)
+
+        class StructuredExport(logging.Handler):
+            def emit(self, record):
+                if record.name.startswith(("opentelemetry", "requests", "urllib3")):
+                    return
+                sanitized = copy(record)
+                sanitized.msg = self.format(record)
+                sanitized.args = ()
+                sanitized.exc_info = sanitized.exc_text = sanitized.stack_info = None
+                exporter.emit(sanitized)
+
+        structured = StructuredExport()
+        structured.setFormatter(formatter)
+        root_logger.addHandler(structured)
+        return provider
+    return None
 
 
 def get_logger(name: str) -> structlog.stdlib.BoundLogger:

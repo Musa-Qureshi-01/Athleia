@@ -14,6 +14,7 @@ entry generated during that request's lifecycle without explicit passing.
 from __future__ import annotations
 
 import uuid
+import re
 
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
@@ -32,10 +33,8 @@ class RequestIDMiddleware(BaseHTTPMiddleware):
         self, request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
         # Preserve client-supplied request ID, otherwise generate one
-        request_id = (
-            request.headers.get("x-request-id")
-            or f"req_{uuid.uuid4().hex[:12]}"
-        )
+        supplied = request.headers.get("x-request-id", "")
+        request_id = supplied if re.fullmatch(r"[A-Za-z0-9._-]{1,80}", supplied) else f"req_{uuid.uuid4().hex[:12]}"
         # Correlation ID is always fresh — it identifies this gateway hop
         correlation_id = f"cor_{uuid.uuid4().hex[:12]}"
 

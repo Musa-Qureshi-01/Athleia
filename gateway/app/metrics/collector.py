@@ -52,6 +52,7 @@ class MetricsCollector:
         self._services: dict[str, ServiceMetrics] = defaultdict(ServiceMetrics)
         self._gateway_requests: int = 0
         self._gateway_errors: int = 0
+        self._knowledge_outcomes = defaultdict(int)
 
     def _svc(self, service: str) -> ServiceMetrics:
         return self._services[service]
@@ -95,9 +96,16 @@ class MetricsCollector:
     def record_rate_limit_rejection(self) -> None:
         self._gateway_errors += 1
 
+    def record_knowledge(self, operation: str, status_code: int, elapsed_ms: int):
+        self._knowledge_outcomes[f"{operation}.{status_code}"] += 1
+        self.record_request(
+            "knowledge." + operation, status_code=status_code, duration_ms=elapsed_ms
+        )
+
     def snapshot(self) -> dict[str, object]:
         """Return a JSON-serialisable snapshot of all metrics."""
         return {
+            "knowledge_outcomes": dict(self._knowledge_outcomes),
             "gateway": {
                 "total_requests": self._gateway_requests,
                 "total_errors": self._gateway_errors,

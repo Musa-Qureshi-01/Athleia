@@ -23,6 +23,9 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from app.core.logging import get_logger
+from app.metrics import prometheus
+from app.policy.authority import classify
+from shared.telemetry import span
 
 logger = get_logger(__name__)
 
@@ -39,38 +42,30 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         self, request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
         request_id = getattr(request.state, "request_id", "-")
-        client_ip = request.client.host if request.client else "unknown"
-
-        logger.info(
-            "request_received",
-            method=request.method,
-            path=str(request.url.path),
-            client_ip=client_ip,
-            request_id=request_id,
-        )
-
+        path = request.url.path
+        policy = classify(request.method, path)
+        operation = policy.application or policy.service or policy.category if policy else "other"
         start = time.perf_counter()
-        try:
-            response = await call_next(request)
-        except Exception as exc:  # noqa: BLE001
-            duration_ms = int((time.perf_counter() - start) * 1000)
-            logger.error(
-                "request_unhandled_exception",
-                method=request.method,
-                path=str(request.url.path),
-                duration_ms=duration_ms,
-                error=str(exc),
-                request_id=request_id,
-            )
-            raise
+        status = 500
+        with span(f"gateway.{operation}", request.headers) as trace:
+            try:
+                response = await call_next(request)
+                status = response.status_code
+            finally:
+                elapsed = time.perf_counter() - start
+                if path not in {"/livez", "/readyz", "/__gateway/prometheus"}:
+                    prometheus.requests.labels(operation, status).inc()
+                    prometheus.duration.labels(operation).observe(elapsed)
+                if trace:
+                    trace.set_attribute("http.response.status_code", status)
 
-        duration_ms = int((time.perf_counter() - start) * 1000)
+        duration_ms = int(elapsed * 1000)
         log_fn = logger.error if response.status_code >= 500 else logger.info
 
         log_fn(
             "request_completed",
             method=request.method,
-            path=str(request.url.path),
+            operation=operation,
             status_code=response.status_code,
             duration_ms=duration_ms,
             request_id=request_id,

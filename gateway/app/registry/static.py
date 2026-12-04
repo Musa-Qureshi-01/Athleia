@@ -40,6 +40,7 @@ class StaticServiceRegistry(ServiceRegistry):
                     service_name=name,
                     url=url,
                     status=InstanceStatus.UNKNOWN,
+                    metadata=dict(getattr(svc_cfg,"metadata",{})),
                 )
                 for url in svc_cfg.instances
             ]

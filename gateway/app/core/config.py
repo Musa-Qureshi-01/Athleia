@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -40,6 +40,10 @@ class GatewaySettings(BaseSettings):
         case_sensitive=False,
         extra="ignore",
     )
+
+    axios_runtime_dsn: SecretStr | None = None
+    axios_redis_url: SecretStr | None = None
+    axios_service_key_voice: SecretStr | None = None
 
     # ── Runtime ────────────────────────────────────────────
     environment: str = Field(default="development")
@@ -65,7 +69,6 @@ class GatewaySettings(BaseSettings):
     service_url_knowledge: str | None = Field(default=None)
     service_url_compliance: str | None = Field(default=None)
     service_url_maintenance: str | None = Field(default=None)
-    service_url_notification: str | None = Field(default=None)
 
     def service_url_overrides(self) -> dict[str, str]:
         """Return mapping of service name → URL for any env vars that are set."""
@@ -78,7 +81,6 @@ class GatewaySettings(BaseSettings):
             "knowledge": self.service_url_knowledge,
             "compliance": self.service_url_compliance,
             "maintenance": self.service_url_maintenance,
-            "notification": self.service_url_notification,
         }
         return {name: url for name, url in mapping.items() if url}
 
@@ -140,6 +142,7 @@ class ServiceConfig:
     def __init__(self, name: str, raw: dict[str, Any]) -> None:
         self.name: str = name
         self.path_prefix: str = raw["path_prefix"]
+        self.metadata: dict[str,str] = dict(raw.get("metadata",{}))
         self.instances: list[str] = [
             inst["url"] for inst in raw.get("instances", [])
         ]

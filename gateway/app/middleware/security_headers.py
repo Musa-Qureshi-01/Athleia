@@ -31,6 +31,7 @@ _SECURITY_HEADERS: dict[str, str] = {
     "referrer-policy": "strict-origin-when-cross-origin",
     "cache-control": "no-store, no-cache, must-revalidate",
     "permissions-policy": "geolocation=(), microphone=(), camera=()",
+    "accept-ch": "Sec-CH-UA-Mobile, Sec-CH-UA-Platform, Sec-CH-UA-Model",
     "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
 }
 
