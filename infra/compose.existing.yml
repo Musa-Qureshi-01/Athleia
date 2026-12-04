@@ -1,0 +1,11 @@
+# Reattach volumes from the original local Axios containers during cutover.
+volumes:
+  postgres-data:
+    external: true
+    name: ${AXIOS_EXISTING_POSTGRES_VOLUME:?Set the existing PostgreSQL volume name}
+  redis-data:
+    external: true
+    name: ${AXIOS_EXISTING_REDIS_VOLUME:?Set the existing Redis volume name}
+  graph-data:
+    external: true
+    name: ${AXIOS_EXISTING_NEO4J_VOLUME:?Set the existing Neo4j volume name}

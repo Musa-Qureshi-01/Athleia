@@ -1,0 +1,5 @@
+{"title":"Axios Gateway","uid":"axios-gateway","schemaVersion":39,"refresh":"30s","timezone":"browser","panels":[
+  {"id":1,"type":"timeseries","title":"Requests by status","datasource":{"uid":"axios-prometheus","type":"prometheus"},"gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"refId":"A","expr":"sum by (status) (rate(axios_http_requests_total[5m]))"}]},
+  {"id":2,"type":"timeseries","title":"P95 response time by operation","datasource":{"uid":"axios-prometheus","type":"prometheus"},"gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"refId":"A","expr":"histogram_quantile(0.95, sum by (le,operation) (rate(axios_http_request_seconds_bucket[5m])))"}]},
+  {"id":3,"type":"timeseries","title":"Reachable gateway replicas","datasource":{"uid":"axios-prometheus","type":"prometheus"},"gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"refId":"A","expr":"sum(up{job="axios-gateway"})"}]}
+]}

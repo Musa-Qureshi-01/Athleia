@@ -1,0 +1,134 @@
+# Linux VM Consolidated Staging/Production Overlay
+# Layer on top of infra/compose.release.yml (and optionally compose.observability.yml / compose.data-intelligence.yml):
+#   docker compose -f infra/compose.release.yml -f infra/compose.linux-vm.yml --env-file /run/axios-secrets/release.env up -d
+# Optional profiles: --profile graph --profile voice
+# Optional Data Intelligence: add -f infra/compose.data-intelligence.yml --profile data-intelligence
+
+services:
+  tls-proxy:
+    image: caddy:2.9.1-alpine
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 128m
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      AXIOS_PUBLIC_HOST: ${AXIOS_PUBLIC_HOST:?Set the public HTTPS domain (e.g. staging.axios.example.com)}
+      AXIOS_ACME_EMAIL: ${AXIOS_ACME_EMAIL:?Set the ACME TLS contact email}
+    volumes:
+      - ./release/Caddyfile.example:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      edge: {condition: service_healthy}
+    networks: [ingress]
+
+  redis:
+    image: ${AXIOS_REDIS_IMAGE:-redis:7.4.11-alpine}
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 256m
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --maxmemory 192mb --maxmemory-policy allkeys-lru --requirepass "$$(cat /run/secrets/redis-password)"
+    secrets: [redis-password]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/redis-password)\" redis-cli ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [app]
+
+  neo4j:
+    profiles: [graph]
+    image: neo4j:5.26-community@sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88
+    restart: unless-stopped
+    init: true
+    cpus: 1
+    mem_limit: 1g
+    environment:
+      NEO4J_AUTH: neo4j/${AXIOS_NEO4J_PASSWORD:?Set a private Neo4j password}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes:
+      - graph-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#*/}\" 'RETURN 1' >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    networks: [app]
+
+  livekit:
+    profiles: [voice]
+    image: livekit/livekit-server:v1.13.9
+    restart: unless-stopped
+    init: true
+    cpus: 1
+    mem_limit: 512m
+    command: ["--bind", "0.0.0.0"]
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 50100
+          use_external_ip: true
+        keys:
+          "${LIVEKIT_API_KEY:-}": "${LIVEKIT_API_SECRET:-}"
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    networks: [app, egress]
+
+  voice-agent:
+    profiles: [voice]
+    image: ${AXIOS_VOICE_IMAGE:-axios-release-voice:local}
+    build: ../services/voice-service
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1
+    mem_limit: 512m
+    environment:
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      DEEPGRAM_STT_MODEL: ${DEEPGRAM_STT_MODEL:-nova-3}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      ELEVENLABS_TTS_MODEL: ${ELEVENLABS_TTS_MODEL:-eleven_flash_v2_5}
+      AXIOS_SERVICE_KEY_VOICE: ${AXIOS_SERVICE_KEY_VOICE:-}
+      AXIOS_VOICE_GATEWAY_URL: http://gateway:8000
+      AXIOS_VOICE_AGENT_HOST: 0.0.0.0
+    depends_on:
+      gateway: {condition: service_healthy}
+      livekit: {condition: service_started}
+    networks: [app, egress]
+
+secrets:
+  redis-password:
+    file: ${AXIOS_REDIS_PASSWORD_FILE:?Set the private Redis password file}
+
+volumes:
+  caddy-data:
+  caddy-config:
+  redis-data:
+  graph-data:

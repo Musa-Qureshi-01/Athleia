@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 8s
+rule_files: [/etc/prometheus/alerts.yml]
+alerting:
+  alertmanagers:
+    - dns_sd_configs:
+        - names: [alertmanager]
+          type: A
+          port: 9093
+scrape_configs:
+  - job_name: axios-gateway
+    metrics_path: /__gateway/prometheus
+    http_headers:
+      X-Axios-Operator:
+        files: [/run/secrets/axios-operator]
+    dns_sd_configs:
+      - names: [gateway]
+        type: A
+        port: 8000
+        refresh_interval: 15s

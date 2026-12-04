@@ -1,0 +1,55 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    mem_limit: 768m
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=7d", "--storage.tsdb.retention.size=5GB"]
+    volumes:
+      - ./release/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./release/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    secrets: [axios-operator]
+    networks: [app]
+  tempo:
+    image: grafana/tempo:2.9.0
+    restart: unless-stopped
+    mem_limit: 768m
+    command: ["-config.file=/etc/tempo.yml"]
+    volumes:
+      - ./release/tempo.yml:/etc/tempo.yml:ro
+      - tempo-data:/var/tempo
+    networks: [app]
+  loki:
+    image: grafana/loki:3.5.3
+    restart: unless-stopped
+    mem_limit: 768m
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./release/loki.yml:/etc/loki/local-config.yaml:ro
+      - loki-data:/loki
+    networks: [app]
+  grafana:
+    image: grafana/grafana:12.1.1
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana-admin
+    ports: ["127.0.0.1:${AXIOS_GRAFANA_PORT:-3300}:3000"]
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./release/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./release/grafana/dashboards:/etc/grafana/dashboards:ro
+    secrets: [grafana-admin]
+    networks: [app, ingress]
+secrets:
+  axios-operator:
+    file: ${AXIOS_OPERATOR_SECRET_FILE:?Set the private metrics authentication file}
+  grafana-admin:
+    file: ${AXIOS_GRAFANA_PASSWORD_FILE:?Set the private Grafana password file}
+volumes:
+  prometheus-data:
+  tempo-data:
+  loki-data:
+  grafana-data:

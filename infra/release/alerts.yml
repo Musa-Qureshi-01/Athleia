@@ -1,0 +1,28 @@
+groups:
+  - name: axios
+    rules:
+      - alert: AxiosGatewayScrapeUnavailable
+        expr: absent(up{job="axios-gateway"}) or max(up{job="axios-gateway"}) == 0
+        for: 2m
+        labels: {severity: page}
+        annotations: {summary: "No Axios gateway replica can be scraped"}
+      - alert: AxiosGatewayServerErrors
+        expr: sum(rate(axios_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(axios_http_requests_total[5m])), 0.01) > 0.01
+        for: 10m
+        labels: {severity: page}
+        annotations: {summary: "Gateway server errors exceed one percent"}
+      - alert: AxiosPrincipalLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(axios_http_request_seconds_bucket{operation="principal"}[5m]))) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "Principal operation latency exceeds 500 ms at P95"}
+      - alert: AxiosIngestionBacklog
+        expr: max(axios_index_oldest_pending_seconds) > 900
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "Oldest pending indexing job has waited more than 15 minutes"}
+      - alert: AxiosQueueMonitorUnavailable
+        expr: max(axios_index_monitor_up) == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Gateway queue telemetry is unavailable"}

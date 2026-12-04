@@ -1,0 +1,125 @@
+name: axios
+
+x-om-config: &om-config
+  OPENMETADATA_CLUSTER_NAME: axios-local-metadata
+  DB_DRIVER_CLASS: org.postgresql.Driver
+  DB_SCHEME: postgresql
+  DB_HOST: om-db
+  DB_PORT: "5432"
+  DB_USER: om_catalog
+  DB_USER_PASSWORD: ${AXIOS_OM_DB_PASSWORD:?Set a dedicated OpenMetadata database password}
+  OM_DATABASE: openmetadata_db
+  DB_PARAMS: sslmode=disable
+  ELASTICSEARCH_HOST: om-search
+  ELASTICSEARCH_PORT: "9200"
+  ELASTICSEARCH_SCHEME: http
+  SEARCH_TYPE: elasticsearch
+  AUTHENTICATION_PROVIDER: basic
+  AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"
+  AUTHORIZER_ADMIN_PRINCIPALS: '[admin]'
+  FERNET_KEY: ${AXIOS_OM_FERNET_KEY:?Set a dedicated OpenMetadata Fernet key}
+  RSA_PUBLIC_KEY_FILE_PATH: /etc/axios-jwt/public_key.der
+  RSA_PRIVATE_KEY_FILE_PATH: /etc/axios-jwt/private_key.der
+  MASK_PASSWORDS_API: "true"
+  OPENMETADATA_HEAP_OPTS: "-Xms512m -Xmx1024m"
+  PIPELINE_SERVICE_CLIENT_ENABLED: "false"
+
+services:
+  om-db:
+    profiles: [data-intelligence]
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: openmetadata_db
+      POSTGRES_USER: om_catalog
+      POSTGRES_PASSWORD: ${AXIOS_OM_DB_PASSWORD:?Set a dedicated OpenMetadata database password}
+    volumes: [om-db-data:/var/lib/postgresql]
+    networks: [om-private]
+    mem_limit: 512m
+    cpus: 1
+    healthcheck:
+      test: [CMD, pg_isready, -U, om_catalog, -d, openmetadata_db]
+      interval: 5s
+      timeout: 3s
+      retries: 18
+    restart: unless-stopped
+  om-search:
+    profiles: [data-intelligence]
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.0@sha256:4f6bdcb742e892539c6ac49b0dd3e4e182e90218546e8c6a22db378c344acb60
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    volumes: [om-search-data:/usr/share/elasticsearch/data]
+    networks: [om-private]
+    mem_limit: 1536m
+    cpus: 1.5
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=3s" >/dev/null']
+      interval: 8s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  om-migrate:
+    profiles: [data-intelligence]
+    image: docker.getcollate.io/openmetadata/server:2.0.10@sha256:52995cb208fe8f7145fc7898dafe08088f559b44efc590658b08ffd0aae6139a
+    command: ["./bootstrap/openmetadata-ops.sh", "migrate"]
+    environment: *om-config
+    volumes:
+      - ${AXIOS_OM_JWT_DIR:-../tmp/task14/jwt}:/etc/axios-jwt:ro
+    networks: [om-private]
+    mem_limit: 1536m
+    cpus: 2
+    depends_on:
+      om-db: {condition: service_healthy}
+      om-search: {condition: service_healthy}
+  om-server:
+    profiles: [data-intelligence]
+    image: docker.getcollate.io/openmetadata/server:2.0.10@sha256:52995cb208fe8f7145fc7898dafe08088f559b44efc590658b08ffd0aae6139a
+    environment: *om-config
+    volumes:
+      - ${AXIOS_OM_JWT_DIR:-../tmp/task14/jwt}:/etc/axios-jwt:ro
+    networks: [om-private, om-access]
+    ports: ["127.0.0.1:${AXIOS_OM_PORT:-5855}:8585"]
+    mem_limit: 1792m
+    cpus: 2
+    depends_on:
+      om-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:8586/healthcheck"]
+      interval: 8s
+      timeout: 5s
+      retries: 25
+    restart: unless-stopped
+  data-intelligence:
+    profiles: [data-intelligence]
+    image: axios-data-intelligence:local
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+      args: {AXIOS_APP_DIR: services/data-intelligence-service}
+    environment:
+      AXIOS_SERVICE_KEY_METADATA: ${AXIOS_SERVICE_KEY_METADATA:-}
+      AXIOS_METADATA_ORIGINS: ${AXIOS_METADATA_ORIGINS:-}
+      AXIOS_METADATA_LOCAL: "1"
+    networks: [om-access]
+    ports: ["127.0.0.1:${AXIOS_METADATA_PORT:-5854}:8000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.75
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  om-private: {internal: true}
+  om-access: {driver: bridge}
+volumes:
+  om-db-data:
+  om-search-data:

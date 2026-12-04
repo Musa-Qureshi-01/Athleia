@@ -1,0 +1,43 @@
+name: axios
+
+services:
+  verify-postgres:
+    profiles: [verify]
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: axios_capacity
+      POSTGRES_PASSWORD: ${AXIOS_VERIFY_POSTGRES_PASSWORD:?Set a temporary fixture password}
+    ports: ["127.0.0.1:56423:5432"]
+    networks: [verification]
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -d, axios_capacity]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  verify-redis:
+    profiles: [verify]
+    image: redis:7.4.11-alpine
+    command: [redis-server, --appendonly, "yes"]
+    ports: ["127.0.0.1:56422:6379"]
+    networks: [verification]
+
+  verify-test-redis:
+    profiles: [verify]
+    image: redis:7.4.11-alpine
+    ports: ["127.0.0.1:56427:6379"]
+    networks: [verification]
+
+  verify-neo4j:
+    profiles: [verify]
+    image: neo4j:5.26-community@sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88
+    environment:
+      NEO4J_AUTH: neo4j/${AXIOS_VERIFY_NEO4J_PASSWORD:?Set a temporary graph fixture password}
+    ports: ["127.0.0.1:56424:7687"]
+    networks: [verification]
+
+networks:
+  verification:
+    # Docker Desktop cannot reach published loopback ports on an internal-only
+    # bridge. Keep a dedicated bridge and publish every listener to loopback.
+    driver: bridge

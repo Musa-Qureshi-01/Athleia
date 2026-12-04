@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: axios-prometheus
+    type: prometheus
+    url: http://prometheus:9090
+    isDefault: true
+  - name: Traces
+    uid: axios-tempo
+    type: tempo
+    url: http://tempo:3200
+  - name: Gateway Logs
+    uid: axios-loki
+    type: loki
+    url: http://loki:3100

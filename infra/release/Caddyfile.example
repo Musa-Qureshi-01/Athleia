@@ -1,0 +1,17 @@
+{
+	email {$AXIOS_ACME_EMAIL}
+}
+
+{$AXIOS_PUBLIC_HOST} {
+	encode zstd gzip
+
+	# Block internal, operator, and metrics endpoints at the public TLS boundary
+	@blocked path /metrics /metrics/* /__gateway* /readyz /healthz
+	respond @blocked 404
+
+	# Reverse proxy to the hardened unprivileged Nginx edge on the internal ingress network
+	reverse_proxy edge:8080 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Real-IP {remote_host}
+	}
+}

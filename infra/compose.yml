@@ -1,0 +1,44 @@
+name: axios
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-axios_console}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a private PostgreSQL password}
+    ports:
+      - "127.0.0.1:${AXIOS_POSTGRES_PORT:-55483}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: ${AXIOS_REDIS_IMAGE:-redis:7.4.11-alpine}
+    restart: unless-stopped
+    environment:
+      LOCAL_REDIS_PASSWORD: ${LOCAL_REDIS_PASSWORD:?Set a private Redis password}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$LOCAL_REDIS_PASSWORD\""]
+    ports:
+      - "127.0.0.1:${AXIOS_REDIS_PORT:-56383}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$LOCAL_REDIS_PASSWORD\" redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  neo4j:
+    extends:
+      file: compose.graph.yml
+      service: neo4j
+
+volumes:
+  postgres-data:
+  redis-data:
+  graph-data:

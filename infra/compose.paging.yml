@@ -1,0 +1,22 @@
+# Add to the release and observability files after provisioning the receiver URL.
+services:
+  alertmanager:
+    image: prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    volumes:
+      - ./release/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    secrets: [axios-paging-url]
+    networks: [app, egress]
+
+secrets:
+  axios-paging-url:
+    file: ${AXIOS_PAGING_URL_FILE:?Set an operator-approved private paging webhook file}
+
+volumes:
+  alertmanager-data:

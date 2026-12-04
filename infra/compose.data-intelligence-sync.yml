@@ -1,0 +1,21 @@
+name: axios
+services:
+  om-scheduled-sync:
+    profiles: [data-intelligence-sync]
+    image: docker.getcollate.io/openmetadata/ingestion:2.0.10@sha256:9e9786c1a9be31f5a9814fa786c0b6d116a2d0bb735656f86eb7ba69734319c6
+    entrypoint: ["/bin/sh", "/scheduler/run-metadata-sync.sh"]
+    environment:
+      AXIOS_METADATA_SYNC_INTERVAL: ${AXIOS_METADATA_SYNC_INTERVAL:-900}
+    volumes:
+      - ./release/run-metadata-sync.sh:/scheduler/run-metadata-sync.sh:ro
+      - ${AXIOS_METADATA_WORKFLOWS_DIR:?Set the directory of approved ingestion recipes}:/workflows:ro
+    networks: [om-workflows]
+    mem_limit: 1400m
+    cpus: 1.5
+    init: true
+    stop_grace_period: 25s
+    restart: unless-stopped
+networks:
+  om-workflows:
+    external: true
+    name: axios_om-private
