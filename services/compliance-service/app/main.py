@@ -40,6 +40,10 @@ app.include_router(health_router)
 app.include_router(compliance_router, prefix="/api/v1/compliance")
 
 
+
+from shared.service_boundary import ServiceBoundary
+app.add_middleware(ServiceBoundary, service="compliance")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="0.0.0.0", port=settings.SERVICE_PORT, reload=True)

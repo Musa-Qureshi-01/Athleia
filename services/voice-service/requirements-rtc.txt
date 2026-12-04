@@ -1,0 +1,5 @@
+-r requirements.txt
+livekit-agents[deepgram,elevenlabs,silero]==1.4.6
+livekit-api==1.2.3
+livekit==1.1.2
+httpx==0.29.0

@@ -12,13 +12,14 @@ from app.agent.workflow import compliance_agent
 
 @pytest.mark.asyncio
 async def test_health_check_endpoint():
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as client:
         res = await client.get("/health")
         assert res.status_code == 200
         data = res.json()
         assert data["status"] == "healthy"
-        assert data["service"] == "compliance-service"
-        assert data["port"] == 8006
+        assert data == {"status": "healthy"}
 
 
 @pytest.mark.asyncio
@@ -39,10 +40,15 @@ async def test_deterministic_rule_engine_expired_sop():
         "version": "1.0.0",
         "expiry_date": "2020-01-01T00:00:00Z",
     }
-    findings = rule_engine.evaluate_all("doc_test_02", "Sample content", metadata=metadata)
+    findings = rule_engine.evaluate_all(
+        "doc_test_02", "Sample content", metadata=metadata
+    )
     exp_findings = [f for f in findings if f.rule_violated == "RULE-EXP-002"]
     assert len(exp_findings) == 1
-    assert exp_findings[0].severity in (ComplianceSeverity.HIGH, ComplianceSeverity.MEDIUM)
+    assert exp_findings[0].severity in (
+        ComplianceSeverity.HIGH,
+        ComplianceSeverity.MEDIUM,
+    )
 
 
 @pytest.mark.asyncio
@@ -53,7 +59,9 @@ async def test_deterministic_rule_engine_missing_safety():
         "version": "1.0.0",
         "category": "SOP",
     }
-    findings = rule_engine.evaluate_all("doc_test_03", "Standard operating text without PPE.", metadata=metadata)
+    findings = rule_engine.evaluate_all(
+        "doc_test_03", "Standard operating text without PPE.", metadata=metadata
+    )
     sec_findings = [f for f in findings if f.rule_violated == "RULE-SEC-004"]
     assert len(sec_findings) == 1
     assert sec_findings[0].severity == ComplianceSeverity.CRITICAL
@@ -83,8 +91,17 @@ async def test_compliance_agent_workflow():
 
 
 @pytest.mark.asyncio
-async def test_api_trigger_scan_and_dashboard():
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+async def test_api_trigger_scan_and_dashboard(monkeypatch):
+    from app.repositories.sqlalchemy_repository import repository
+
+    key = "compliance-test-gateway-only".ljust(32, "-")
+    monkeypatch.setenv("AXIOS_SERVICE_KEY_COMPLIANCE", key)
+    await repository.init_db()
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://test",
+        headers={"x-axios-service": key},
+    ) as client:
         # Trigger scan
         res_scan = await client.post(
             "/api/v1/compliance/scan",
@@ -100,7 +117,9 @@ async def test_api_trigger_scan_and_dashboard():
         assert len(scan_data["findings"]) > 0
 
         # Query findings
-        res_findings = await client.get("/api/v1/compliance/findings?document_id=doc_api_01")
+        res_findings = await client.get(
+            "/api/v1/compliance/findings?document_id=doc_api_01"
+        )
         assert res_findings.status_code == 200
         assert res_findings.json()["count"] > 0
 

@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+starlette==1.10.0
+uvicorn==0.34.0
+python-dotenv==1.2.4
