@@ -1,12 +1,14 @@
 "use client";
 
+import { activeSessionToken, revokeSession } from "./foundation";
+import { endEvaluation, evaluationScope } from "./evaluation";
 import { useState, useEffect } from "react";
 
 export interface AuthUser {
   fullName: string;
   email: string;
   role: string;
-  isDemo: boolean;
+  isEvaluation: boolean;
   organization?: string;
 }
 
@@ -28,63 +30,29 @@ export function getAuthSession(): AuthSession {
   }
 
   try {
-    const token = localStorage.getItem("axios_token");
-    const sessionType = localStorage.getItem("axios_session_type") as "organizational" | "evolution" | null;
-    const evalUser = localStorage.getItem("axios_eval_user");
-    const storedUser = localStorage.getItem("axios_user");
-    const orgUser = localStorage.getItem("axios_org_user");
-
-    // Any valid token or session type indicates authentication
-    if (!token && !sessionType && !evalUser && !storedUser && !orgUser) {
-      return {
-        isAuthenticated: false,
-        user: null,
-        token: null,
-        sessionType: null,
-      };
+    const token = activeSessionToken();
+    const sessionType = (
+      token?.startsWith("workos-cookie:evaluation:")
+        ? "evolution"
+        : token?.startsWith("workos-cookie:organizational:")
+          ? "organizational"
+          : null
+    ) as "organizational" | "evolution" | null;
+    if (!token?.startsWith("workos-cookie:") || !sessionType) {
+      return {isAuthenticated:false,user:null,token:null,sessionType:null};
     }
-
-    let user: AuthUser = {
-      fullName: "Axios Member",
-      email: "user@axios.ai",
-      role: "MEMBER",
-      isDemo: false,
-      organization: "Axios Enterprise",
+    const personal = sessionType === "evolution";
+    const user: AuthUser = {
+      fullName: personal ? "Evaluation Account" : "Organization Account",
+      email: "",
+      role: personal ? "Personal" : "",
+      isEvaluation: personal,
+      organization: personal ? "Personal workspace" : "Organization workspace",
     };
-
-    if (sessionType === "evolution" || evalUser) {
-      const parsed = evalUser ? JSON.parse(evalUser) : {};
-      user = {
-        fullName: parsed.fullName || parsed.full_name || "Evaluation Guest",
-        email: parsed.email || "guest@evaluation.demo",
-        role: "EVAL_SANDBOX",
-        isDemo: true,
-        organization: "Evaluation Sandbox",
-      };
-    } else if (storedUser) {
-      const parsed = JSON.parse(storedUser);
-      user = {
-        fullName: parsed.full_name || parsed.fullName || parsed.email?.split("@")[0] || "Axios Member",
-        email: parsed.email || "user@axios.ai",
-        role: parsed.role || "MEMBER",
-        isDemo: false,
-        organization: parsed.organization || parsed.org || "Axios Enterprise",
-      };
-    } else if (orgUser) {
-      const parsed = JSON.parse(orgUser);
-      user = {
-        fullName: parsed.name || parsed.email?.split("@")[0] || "Enterprise User",
-        email: parsed.email || "user@enterprise.internal",
-        role: parsed.role || "MEMBER",
-        isDemo: false,
-        organization: parsed.org || "Axios Enterprise",
-      };
-    }
-
     return {
       isAuthenticated: true,
       user,
-      token: token || "session-active",
+      token,
       sessionType: sessionType || "organizational",
     };
   } catch (e) {
@@ -101,7 +69,17 @@ export function getAuthSession(): AuthSession {
 export function clearAuthSession(): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.removeItem("axios_token");
+    if (evaluationScope()) {
+      endEvaluation();
+      return;
+    }
+    const token = activeSessionToken();
+    if (token) void revokeSession(token).catch(() => {});
+    sessionStorage.removeItem("axios.tenant");
+    sessionStorage.setItem("axios.tab-token", "signed-out");
+    if (localStorage.getItem("axios_token") === token) localStorage.removeItem("axios_token");
+    localStorage.removeItem("axios_refresh_token");
+    sessionStorage.removeItem("axios.preview.identity");
     localStorage.removeItem("axios_user");
     localStorage.removeItem("axios_eval_user");
     localStorage.removeItem("axios_session_type");

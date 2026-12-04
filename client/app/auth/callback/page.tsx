@@ -1,120 +1,141 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useRef, useState, Suspense, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { exchangeWorkOSCode } from "@/lib/api";
+import { finishSignIn } from "@/lib/foundation";
+import { DesktopRequiredNotice } from "@/components/auth/DesktopRequiredNotice";
+import {
+  isDesktopRequiredError,
+  useDesktopAccessBlocked,
+} from "@/lib/device-policy";
+
+function CallbackFrame({ children }: { children: ReactNode }) {
+  return (
+    <main className="axios-auth-callback grid min-h-dvh place-items-center bg-neutral-50 px-4 py-6 font-sans text-neutral-950">
+      <div className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm sm:p-8">
+        <div className="mb-6 text-[32px] font-bold tracking-tight">axios</div>
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function CallbackLoading() {
+  return (
+    <div role="status" className="space-y-3">
+      <Loader2
+        size={28}
+        aria-hidden="true"
+        className="mx-auto motion-safe:animate-spin"
+      />
+      <h1 className="text-base font-semibold">Signing you in…</h1>
+    </div>
+  );
+}
 
 function CallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const code = searchParams.get("code");
-  const errorParam = searchParams.get("error");
-  const errorDesc = searchParams.get("error_description");
-
-  const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const state = searchParams.get("state");
+  const exchange = useRef<{
+    code: string;
+    state: string;
+    request: Promise<void>;
+  } | null>(null);
+  const providerError = searchParams.get("error");
+  const initialError = providerError
+    ? searchParams.get("error_description") || providerError
+    : !code || !state
+      ? "The sign-in response is incomplete. Please start again."
+      : null;
+  const [result, setResult] = useState<{ error?: string; desktopBlocked?: boolean } | null>(null);
+  const { checked: deviceChecked, isMobile: mobileDeviceBlocked } = useDesktopAccessBlocked();
+  const desktopBlocked = mobileDeviceBlocked || Boolean(result?.desktopBlocked);
+  const errorMessage = initialError || result?.error;
+  const status = desktopBlocked
+    ? "desktop_blocked"
+    : errorMessage
+      ? "error"
+      : result
+        ? "success"
+        : "loading";
 
   useEffect(() => {
-    if (errorParam) {
-      setStatus("error");
-      setErrorMessage(errorDesc || errorParam || "WorkOS authentication failed.");
-      return;
+    if (!deviceChecked || mobileDeviceBlocked || initialError || !code || !state) return;
+    let current = true;
+    if (exchange.current?.code !== code || exchange.current.state !== state) {
+      exchange.current = { code, state, request: finishSignIn(code, state) };
     }
-
-    if (!code) {
-      setStatus("error");
-      setErrorMessage("No authorization code provided in callback query.");
-      return;
-    }
-
-    let isMounted = true;
-
-    async function handleExchange() {
-      try {
-        const tokenRes = await exchangeWorkOSCode(code!);
-        if (!isMounted) return;
-
-        localStorage.setItem("axios_token", tokenRes.access_token);
-        localStorage.setItem("axios_session_type", "organizational");
-        localStorage.setItem("axios_user", JSON.stringify(tokenRes));
-
-        setStatus("success");
-        setTimeout(() => {
-          router.push("/workspace");
-        }, 600);
-      } catch (err: any) {
-        if (!isMounted) return;
-        setStatus("error");
-        setErrorMessage(err.message || "Failed to exchange WorkOS authorization code.");
-      }
-    }
-
-    handleExchange();
-
+    exchange.current.request
+      .then(() => {
+        if (!current) return;
+        setResult({});
+        router.replace("/workspace");
+      })
+      .catch((error) => {
+        if (current)
+          setResult({
+            desktopBlocked: isDesktopRequiredError(error),
+            error:
+              error instanceof Error ? error.message : "WorkOS sign-in failed.",
+          });
+      });
     return () => {
-      isMounted = false;
+      current = false;
     };
-  }, [code, errorParam, errorDesc, router]);
+  }, [deviceChecked, mobileDeviceBlocked, code, state, initialError, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FAF8F5] p-6 font-sans">
-      <div className="w-full max-w-md bg-white rounded-xl border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-8 text-center">
-        
-        {/* Brand */}
-        <div className="mb-6">
-          <span className="text-[32px] font-bold tracking-tight text-[#1F45EC] font-sans">
-            axios
-          </span>
+    <CallbackFrame>
+      {status === "loading" && <CallbackLoading />}
+
+      {status === "desktop_blocked" && (
+        <div className="space-y-4">
+          <DesktopRequiredNotice variant="inline" />
+          <div className="pt-2 text-center">
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-semibold transition-all"
+            >
+              Return to Sign In
+            </Link>
+          </div>
         </div>
+      )}
 
-        {status === "loading" && (
-          <div className="space-y-4 py-6">
-            <Loader2 size={32} className="animate-spin mx-auto text-[#1F45EC]" />
-            <h2 className="text-base font-semibold text-neutral-800">
-              Authenticating with WorkOS...
-            </h2>
-            <p className="text-xs text-neutral-500">
-              Verifying your enterprise credentials and establishing session.
-            </p>
+      {status === "success" && (
+        <div role="status" className="space-y-3">
+          <CheckCircle2 size={28} aria-hidden="true" className="mx-auto" />
+          <h1 className="text-base font-semibold">Opening your workspace…</h1>
+        </div>
+      )}
+
+      {status === "error" && (
+        <div className="space-y-4 text-left">
+          <div className="flex items-center gap-2">
+            <AlertCircle size={20} aria-hidden="true" className="shrink-0" />
+            <h1 className="text-base font-semibold">Sign-in error</h1>
           </div>
-        )}
-
-        {status === "success" && (
-          <div className="space-y-4 py-6">
-            <CheckCircle2 size={32} className="mx-auto text-emerald-600" />
-            <h2 className="text-base font-semibold text-neutral-800">
-              Authentication Verified
-            </h2>
-            <p className="text-xs text-neutral-500">
-              Redirecting to your enterprise workspace...
-            </p>
+          <div
+            role="alert"
+            className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-sm wrap-break-word"
+          >
+            {errorMessage}
           </div>
-        )}
-
-        {status === "error" && (
-          <div className="space-y-4 py-4 text-left">
-            <div className="flex items-center gap-2 text-red-600 mb-2">
-              <AlertCircle size={20} className="shrink-0" />
-              <h2 className="text-sm font-semibold">Authentication Error</h2>
-            </div>
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
-              {errorMessage}
-            </div>
-            <div className="pt-4 text-center">
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-semibold transition-all"
-              >
-                Return to Sign In
-              </Link>
-            </div>
+          <div className="pt-4 text-center">
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-semibold transition-all"
+            >
+              Return to Sign In
+            </Link>
           </div>
-        )}
-
-      </div>
-    </div>
+        </div>
+      )}
+    </CallbackFrame>
   );
 }
 
@@ -122,9 +143,9 @@ export default function AuthCallbackPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center font-mono text-xs text-neutral-400">
-          Loading callback...
-        </div>
+        <CallbackFrame>
+          <CallbackLoading />
+        </CallbackFrame>
       }
     >
       <CallbackContent />

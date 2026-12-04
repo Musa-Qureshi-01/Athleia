@@ -1,4 +1,6 @@
 "use client";
+import type { ConsoleIdentity } from "./console-registry";
+import { evaluationKey, evaluationScope } from "./evaluation";
 
 export interface CorpusDocument {
   id: string;
@@ -8,6 +10,7 @@ export interface CorpusDocument {
   uploadedAt: string;
   contentSnippet?: string;
   fileUrl?: string;
+  state?: string;
   chunks: Array<{
     id: string;
     text: string;
@@ -24,7 +27,8 @@ const DEFAULT_DOCUMENTS: CorpusDocument[] = [
     size: "1.85 MB",
     type: "Engineering Spec",
     uploadedAt: "10:15 AM",
-    contentSnippet: "System Design for Enterprise Distributed Architecture and API Gateway routing.",
+    contentSnippet:
+      "System Design for Enterprise Distributed Architecture and API Gateway routing.",
     chunks: [
       {
         id: "chk_sys_01",
@@ -55,7 +59,8 @@ const DEFAULT_DOCUMENTS: CorpusDocument[] = [
     size: "3.20 MB",
     type: "P&ID Diagram",
     uploadedAt: "09:30 AM",
-    contentSnippet: "Cooling Water Station 101 P&ID schematic showing Pump P-101A and PT-101.",
+    contentSnippet:
+      "Cooling Water Station 101 P&ID schematic showing Pump P-101A and PT-101.",
     chunks: [
       {
         id: "chk_pid_01",
@@ -66,7 +71,7 @@ const DEFAULT_DOCUMENTS: CorpusDocument[] = [
       },
       {
         id: "chk_pid_02",
-        text: "Emergency Valve VLV-302 controls the isolation boundary on process line 6\"-CW-101-CS150 in Cooling Water Station 101.",
+        text: 'Emergency Valve VLV-302 controls the isolation boundary on process line 6"-CW-101-CS150 in Cooling Water Station 101.',
         section: "Isolation Boundary Diagram",
         page: 1,
         score: 0.92,
@@ -75,87 +80,65 @@ const DEFAULT_DOCUMENTS: CorpusDocument[] = [
   },
 ];
 
-const STORAGE_KEY = "axios_corpus_documents";
-
-export function getCorpusDocuments(): CorpusDocument[] {
-  if (typeof window === "undefined") return DEFAULT_DOCUMENTS;
+const libraryKey = evaluationKey("library");
+export function getCorpusDocuments(
+  identity?: ConsoleIdentity,
+): CorpusDocument[] {
+  if (!identity?.local || evaluationScope() !== identity.scope) return [];
+  const saved = sessionStorage.getItem(libraryKey);
+  return saved ? (JSON.parse(saved) as CorpusDocument[]) : DEFAULT_DOCUMENTS;
+}
+export function saveCorpusDocuments(
+  docs: CorpusDocument[],
+  identity: ConsoleIdentity,
+) {
+  if (!identity.local || evaluationScope() !== identity.scope)
+    throw Error("This evaluation has ended.");
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    if (!data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DOCUMENTS));
-      return DEFAULT_DOCUMENTS;
-    }
-    return JSON.parse(data);
+    sessionStorage.setItem(libraryKey, JSON.stringify(docs));
   } catch {
-    return DEFAULT_DOCUMENTS;
+    throw Error("The evaluation library is full. Remove a file and try again.");
   }
+  window.dispatchEvent(new Event("axios-library"));
 }
-
-export function saveCorpusDocuments(docs: CorpusDocument[]): void {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.getItem(STORAGE_KEY);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(docs));
-  } catch (err) {
-    console.error("Failed to save documents to localStorage", err);
-  }
-}
-
-export function addCorpusDocument(file: File): CorpusDocument {
-  const ext = file.name.split(".").pop()?.toUpperCase() || "DOC";
-  let docType = "SOP Procedure";
-  if (file.name.toLowerCase().includes("pid") || file.name.toLowerCase().includes("p&id")) {
-    docType = "P&ID Diagram";
-  } else if (file.name.toLowerCase().includes("system") || file.name.toLowerCase().includes("design") || ["PDF", "CAD", "DWG"].includes(ext)) {
-    docType = "Engineering Spec";
-  }
-
-  const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
-
-  let fileUrl: string | undefined = undefined;
-  if (typeof window !== "undefined") {
-    try {
-      fileUrl = URL.createObjectURL(file);
-    } catch {
-      // ignore
-    }
-  }
-
-  const newDoc: CorpusDocument = {
-    id: `doc_${Date.now()}`,
+export async function addCorpusDocument(file: File, identity: ConsoleIdentity) {
+  if (!identity.local)
+    throw Error("Use the workspace library for live uploads.");
+  if (file.size > 1024 * 1024)
+    throw Error("Choose a file of 1 MB or less for this preview.");
+  const plainText = /\.(txt|md|csv)$/i.test(file.name);
+  const type = plainText ? "text/plain" : file.type;
+  const safePreviewType =
+    /^(text\/plain|application\/pdf|image\/(png|jpeg|gif|webp|avif))$/.test(
+      type,
+    )
+      ? type
+      : "application/octet-stream";
+  const fileUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(Error("Could not read this file."));
+    reader.readAsDataURL(new Blob([file], { type: safePreviewType }));
+  });
+  const id = crypto.randomUUID();
+  const text = plainText ? (await file.text()).slice(0, 24000) : "";
+  const chunks = text.match(/[\s\S]{1,1200}/g) ?? [];
+  const doc: CorpusDocument = {
+    id,
     name: file.name,
-    size: (file.size / (1024 * 1024)).toFixed(2) + " MB",
-    type: docType,
-    uploadedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    contentSnippet: `Ingested document: ${baseName}`,
+    type: safePreviewType,
+    uploadedAt: new Date().toLocaleDateString(),
+    size: (file.size / 1024).toFixed(1) + " KB",
     fileUrl,
-    chunks: [
-      {
-        id: `chk_${Date.now()}_1`,
-        text: `Extracted passage from ${file.name}: ${baseName} system design specification and technical parameters. Conforms to industrial intelligence schema.`,
-        section: "Section 1.0 System Architecture Overview",
-        page: 1,
-        score: 0.94,
-      },
-      {
-        id: `chk_${Date.now()}_2`,
-        text: `Operating requirements and operational constraints for ${baseName}. Includes interface definitions, Gateway routing specs, and memory allocation parameters.`,
-        section: "Section 2.2 Functional Specifications",
-        page: 2,
-        score: 0.89,
-      },
-      {
-        id: `chk_${Date.now()}_3`,
-        text: `Security, compliance, and verification policies for ${baseName}. Enforces zero-trust airgap boundary and cryptographic checksum verification.`,
-        section: "Section 3.5 Security & Audit Policy",
-        page: 3,
-        score: 0.85,
-      },
-    ],
+    state: "Local file",
+    chunks: chunks.map((part, index) => ({
+      id: `${id}:${index}`,
+      text: part,
+      section: "Local text excerpt",
+      page: 1,
+      score: 0.8,
+    })),
   };
-
-  const existing = getCorpusDocuments();
-  const updated = [newDoc, ...existing];
-  saveCorpusDocuments(updated);
-  return newDoc;
+  saveCorpusDocuments([doc, ...getCorpusDocuments(identity)], identity);
+  return doc;
 }
