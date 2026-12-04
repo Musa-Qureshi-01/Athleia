@@ -27,6 +27,7 @@ dist/
 build/
 .eggs/
 .venv/
+.venv-voice/
 venv/
 env/
 ENV/
@@ -96,6 +97,7 @@ pnpm-debug.log*
 .aws/
 *.pem
 *.key
+*.der
 *.p12
 *.pfx
 

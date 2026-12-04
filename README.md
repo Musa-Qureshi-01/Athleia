@@ -40,6 +40,10 @@ Axios.ai delivers an end-to-end suite of enterprise AI services tailored for ind
 
 ## High-Level System Architecture
 
+The [service inventory](docs/task11b/README.md) describes current gateway modules, standalone processes, durable workers and retired scaffolds. The [master ERD](docs/database/master-erd.md) describes persisted domain ownership and relationships.
+
+The [Task 12 release guide](docs/task12/README.md) documents staging and production topology, capacity assumptions, security checks and release gates.
+
 ```mermaid
 flowchart TD
     subgraph L1 [1. Access & User Interfaces]
@@ -98,6 +102,8 @@ flowchart TD
 ---
 
 ## Flexible Enterprise Deployment
+
+The [Task 13 release decision and production service inventory](docs/task13/README.md) track the controlled launch. Production promotion remains gated by security, provider and capacity evidence.
 
 Axios.ai is containerized using open standards, allowing seamless deployment across any infrastructure model:
 

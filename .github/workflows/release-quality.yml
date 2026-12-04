@@ -1,0 +1,127 @@
+name: Release quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      redis:
+        image: redis:7.4.11-alpine
+        ports: ["6379:6379"]
+      graph:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/axios-ci-fixture-password
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p axios-ci-fixture-password 'RETURN 1'"
+          --health-interval 10s --health-timeout 8s --health-retries 12
+    env:
+      AXIOS_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+      AXIOS_GRAPH_TEST_URI: bolt://127.0.0.1:7687
+      AXIOS_GRAPH_TEST_PASSWORD: axios-ci-fixture-password
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PostgreSQL test tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get update
+          sudo apt-get install -y postgresql-18 postgresql-18-pgvector
+          echo /usr/lib/postgresql/18/bin >> "$GITHUB_PATH"
+      - run: python -m pip install -r gateway/requirements-dev.txt
+      - run: python -m pytest -p pytest_asyncio.plugin tests/foundation tests/test_workos_auth.py tests/ingestion tests/retrieval -q -rs
+      - name: Apply and replay release migrations
+        shell: bash
+        run: |
+          dir="$(mktemp -d)"
+          initdb -D "$dir/db" -U release_ci --auth=trust
+          pg_ctl -D "$dir/db" -l "$dir/postgres.log" -o "-h 127.0.0.1 -p 55413" -w start
+          trap 'pg_ctl -D "$dir/db" -m fast stop' EXIT
+          export AXIOS_MIGRATION_DSN=postgresql://release_ci@127.0.0.1:55413/postgres
+          latest="$(find database/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | LC_ALL=C sort | tail -n 1)"
+          test -n "$latest"
+          python database/release_migrate.py --through "$latest"
+          python database/release_migrate.py --through "$latest"
+      - name: Resolve and scan Python dependencies
+        run: |
+          python -m pip install pip-audit
+          python -m pip_audit -r gateway/requirements.txt
+          python -m pip_audit -r services/mcp-service/requirements.txt
+
+  console:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  domain-services:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [compliance-service, maintenance-service, reasoning-service]
+    env:
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run isolated domain regressions
+        working-directory: services/${{ matrix.service }}
+        shell: bash
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt -r ../../gateway/requirements.txt
+          else
+            python -m pip install . -r ../../gateway/requirements.txt
+          fi
+          if [ '${{ matrix.service }}' = maintenance-service ]; then
+            export DATABASE_URL="sqlite+aiosqlite:///$(mktemp -d)/maintenance.db"
+          fi
+          PYTHONPATH="$GITHUB_WORKSPACE" python -m pytest -p pytest_asyncio.plugin tests -q -rs
+
+  images:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/Dockerfile.api -t axios-gateway:ci .
+      - run: docker build -t axios-console:ci client
+      - run: docker build -t axios-voice:ci services/voice-service
+      - run: docker build --no-cache -t axios-redis:ci - < infra/Dockerfile.redis
+      - run: docker build -f infra/Dockerfile.api --build-arg AXIOS_APP_DIR=services/data-intelligence-service -t axios-data-intelligence:ci .
+      - name: Gate high and critical image advisories
+        run: >-
+          bash infra/release/scan-images.sh release-evidence
+          gateway=axios-gateway:ci console=axios-console:ci voice=axios-voice:ci
+          data-intelligence=axios-data-intelligence:ci redis=axios-redis:ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-security-evidence
+          path: release-evidence/
+          retention-days: 30
