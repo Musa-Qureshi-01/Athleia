@@ -24,6 +24,47 @@
 
 **Axios AI** is an industrial and organizational knowledge infrastructure platform. It unifies engineering drawings, P&IDs, standard operating procedures (SOPs), maintenance records, compliance standards, telemetry streams, and enterprise metadata into a governed, citation-grounded workspace. Rather than operating as a standalone chatbot or generic RAG wrapper, Axios enforces multi-tenant PostgreSQL Row-Level Security (RLS), canonical equipment asset identity, graph-backed context traversal, and verifiable evidence chains across every query, voice turn, and agent workflow.
 
+---
+
+## Why I Built Axios
+
+**The information exists. The context doesn't.**
+
+Across industrial plants and modern enterprises, critical operational knowledge is trapped in disconnected silos—engineering drawings, OEM manuals, maintenance logs, compliance checklists, spreadsheets, and legacy databases. Generic AI tools sit outside this reality: they can summarize an isolated file, but they cannot reason across equipment history, relational metadata, and organizational permissions.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h2>19%</h2>
+      <p>of interaction workers' time spent searching for and gathering information.</p>
+      <sub><a href="https://www.mckinsey.com/mgi/media-center/social-media-productivity-payoff">McKinsey Global Institute, 2012</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h2>62%</h2>
+      <p>of surveyed workers struggle with excessive information search time.</p>
+      <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index, 2023</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h2>68%</h2>
+      <p>of surveyed workers struggle with the pace and volume of work.</p>
+      <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part">Microsoft &amp; LinkedIn, 2024</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h2>76%</h2>
+      <p>of surveyed workers report their preferred AI tools lack business context.</p>
+      <sub><a href="https://www.salesforce.com/news/stories/ai-tools-lack-job-context/">Salesforce &amp; YouGov, 2026</a></sub>
+    </td>
+  </tr>
+</table>
+
+I built Axios because organizations do not suffer from a shortage of documents or models—they suffer from missing continuity between them. In high-stakes industrial and engineering environments, every question depends on asset lineage, past failures, active procedures, and verified authority. Axios is designed as a persistent, context-aware intelligence layer that connects those signals into one verifiable memory before an answer is ever generated.
+
+*The goal is not better search. It's less search.*
+
+---
+
 ## Engineering Highlights
 
 | Metric | Verified Result | Scope & Evidence |
@@ -58,7 +99,7 @@
 17. [Repository Structure and Developer Experience](#repository-structure-and-developer-experience)
 18. [Technical Documentation Index](#technical-documentation-index)
 19. [Project Maturity and Release Status](#project-maturity-and-release-status)
-20. [Author and Recognition](#author-and-recognition)
+20. [Creator & Recognition](#creator--recognition)
 
 ---
 
@@ -77,6 +118,7 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 
 ## Presentation Deck
 
+- **Interactive Browser Slide Viewer (PowerPoint Online):** [Open Axios Pitch Deck in Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https://raw.githubusercontent.com/Musa-Qureshi-01/Athleia/main/docs/presentation/axios-deck.pptx) *(place `axios-deck.pptx` at `docs/presentation/axios-deck.pptx` on `main` to load the interactive PowerPoint slider directly in Chrome/Office Online)*
 - **Website:** [https://axiosia.xzy](https://axiosia.xzy) &middot; **Live Demo:** [https://main.d3eih13i37l72p.amplifyapp.com/](https://main.d3eih13i37l72p.amplifyapp.com/)
 
 <details>
@@ -91,7 +133,7 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 | **05** | **The Approach** | `01 Ingest -> 02 Understand -> 03 Connect -> 04 Retrieve & Reason -> 05 Act` — *"The graph gives the AI context before it gives an answer."* |
 | **06** | **The Product** | One shared knowledge layer powering Document Intelligence, AI Copilot, Smart Search, Knowledge Graph, Maintenance, Compliance, Lessons Learned, and RBAC. |
 | **07** | **What It Changes** | *The goal is not better search. It's less search.* Faster investigation, root-cause context, and compliance gap identification. |
-| **08** | **Validation & Recognition** | **2** testing organizations, **6** individual testers (non-paying validation); **The Startup Shutdown** (Winner), **BuildX '26 &times; IIT Kharagpur** (Grand Finalist), **ET AI Hackathon 2.0** (Finalist), **Telegraph Hackathon** (Finalist). |
+| **08** | **Validation & Recognition** | **2** testing organizations, **6** individual testers (non-paying validation); **The Startup Shutdown** (Winner), **OregonHack** (Winner, Top 10 of 700+ projects), **BuildX '26 &times; IIT Kharagpur** (Grand Finalist), **Telegraph Hackathon** (Finalist), **ET AI Hackathon 2.0** (Participant). |
 | **09** | **Closing** | *"From scattered information to connected intelligence."* — Musa Qureshi, Creator & Owner. |
 
 </details>
@@ -102,15 +144,15 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 
 | Capability | Primary Implementation | What It Does & How It Works | Persistence & Security | Status |
 | --- | --- | --- | --- | --- |
-| **Enterprise Search & Hybrid Retrieval** | `shared/knowledge/retrieval.py`, `retrievel-service` (`:8001`) | Seven-stage retrieval pipeline combining dense `pgvector`, sparse PostgreSQL FTS / BM25L, and exact tag matching via Reciprocal Rank Fusion (`k=60`) and cross-encoder reranking. | Queries `knowledge.live_passages` under PostgreSQL RLS (`workspace.read` / `query.run`). | **Staging Candidate** |
-| **Document Intelligence & Ingestion** | `shared/knowledge/ingestion.py`, `parsers/engine.py`, `Ingestion-service` (`:8003`) | Validates uploads (MIME magic bytes, extension, SHA-256 deduplication), stores originals in private S3/R2, runs a credential-free parser subprocess (`docling-slim`, `pdfplumber`, `RapidOCR`), and indexes versioned chunks. | `knowledge.documents`, `versions`, `chunks`, `artifacts`, `index_jobs`; `documents.upload` permission. | **Staging Candidate** |
-| **Workforce Assistant & Grounded Reasoning** | `shared/knowledge/chat.py`, `assistant-service` (`:8010`), `reasoning-service` (`:8002`) | Assembles authorized passage evidence first, routes inference across Gemini/Groq/OpenRouter/Bedrock, enforces zero-evidence abstention, and persists citations. | `knowledge.conversations`, `messages`, `citations`; requires `Idempotency-Key` UUID (`governance.reserve`). | **Limited Fixture Verified** |
-| **Knowledge Graph & Asset Intelligence** | `knowledge-service` (`:8005`), `shared/knowledge/graph.py` | Projects reviewed PostgreSQL facts and canonical `assets.registry` UUIDs into Neo4j (`GraphDocument`, `GraphFact`, `GraphEntity`) with bounded-depth tenant-partitioned traversal. | PostgreSQL `graph.*` + `assets.*` authoritative; Neo4j `5.26` projection synced via durable worker. | **Staging Candidate** |
-| **Predictive Maintenance & Telemetry** | `shared/operations/routes.py`, `maintenance-service` (`:8007`) | Records append-only equipment events, ingests batched sensor observations (up to 100/batch, idempotent event keys), and runs bounded trailing median/MAD advisory checks (120-point window). | `maintenance.*` & `telemetry.*` schemas with `operations.read` / `operations.write` RBAC and RLS. | **Advisory / Limited** |
-| **Compliance & Safety Intelligence** | `shared/operations/routes.py`, `compliance-service` (`:8006`) | Manages versioned regulatory/safety requirement revisions, links assessments to canonical assets and active evidence chunks, and records lock-protected human reviews and JSON audit reports. | `compliance.*` schemas; `operations.review` RBAC; evidence revocation hides dependent assessments. | **Advisory / Limited** |
+| **Enterprise Search & Hybrid Retrieval** | `shared/knowledge/retrieval.py`, `retrievel-service` | Seven-stage retrieval pipeline combining dense `pgvector`, sparse PostgreSQL FTS / BM25L, and exact tag matching via Reciprocal Rank Fusion (`k=60`) and cross-encoder reranking. | Queries `knowledge.live_passages` under PostgreSQL RLS (`workspace.read` / `query.run`). | **Staging Candidate** |
+| **Document Intelligence & Ingestion** | `shared/knowledge/ingestion.py`, `parsers/engine.py`, `Ingestion-service` | Validates uploads (MIME magic bytes, extension, SHA-256 deduplication), stores originals in private S3/R2, runs a credential-free parser subprocess (`docling-slim`, `pdfplumber`, `RapidOCR`), and indexes versioned chunks. | `knowledge.documents`, `versions`, `chunks`, `artifacts`, `index_jobs`; `documents.upload` permission. | **Staging Candidate** |
+| **Workforce Assistant & Grounded Reasoning** | `shared/knowledge/chat.py`, `assistant-service`, `reasoning-service` | Assembles authorized passage evidence first, routes inference across Gemini/Groq/OpenRouter/Bedrock, enforces zero-evidence abstention, and persists citations. | `knowledge.conversations`, `messages`, `citations`; requires `Idempotency-Key` UUID (`governance.reserve`). | **Limited Fixture Verified** |
+| **Knowledge Graph & Asset Intelligence** | `knowledge-service`, `shared/knowledge/graph.py` | Projects reviewed PostgreSQL facts and canonical `assets.registry` UUIDs into Neo4j (`GraphDocument`, `GraphFact`, `GraphEntity`) with bounded-depth tenant-partitioned traversal. | PostgreSQL `graph.*` + `assets.*` authoritative; Neo4j `5.26` projection synced via durable worker. | **Staging Candidate** |
+| **Predictive Maintenance & Telemetry** | `shared/operations/routes.py`, `maintenance-service` | Records append-only equipment events, ingests batched sensor observations (up to 100/batch, idempotent event keys), and runs bounded trailing median/MAD advisory checks (120-point window). | `maintenance.*` & `telemetry.*` schemas with `operations.read` / `operations.write` RBAC and RLS. | **Advisory / Limited** |
+| **Compliance & Safety Intelligence** | `shared/operations/routes.py`, `compliance-service` | Manages versioned regulatory/safety requirement revisions, links assessments to canonical assets and active evidence chunks, and records lock-protected human reviews and JSON audit reports. | `compliance.*` schemas; `operations.review` RBAC; evidence revocation hides dependent assessments. | **Advisory / Limited** |
 | **Real-Time Voice Intelligence** | `shared/workspace_services/voice.py`, `rtc.py`, `services/voice-service` | LiveKit WebRTC media rooms with Silero VAD, Deepgram `nova-3` STT, Axios hybrid retrieval/reasoning, and ElevenLabs `eleven_flash_v2_5` TTS streaming with interruption handling. | `voice.*` schema + Redis room bindings; `1.18 s` first audio on synthetic turn; single-use turn replay protection. | **Local Integration Candidate** |
 | **Enterprise Integrations** | `shared/integrations/connectors.py`, `routes.py` | PKCE OAuth connectors for exact GitHub file paths (`owner/repo/path`) and Google Drive file IDs (up to 1 MiB) with Fernet-encrypted tokens and revision-checked sync. | `integrations.*` schema; 15-minute source freshness lease; owner-only copies; `organization.manage` RBAC. | **Limited Staging** |
-| **MCP Gateway & Agent Workflows** | `services/mcp-service` (`:8011`), `shared/integrations/tools.py` | Stateless Streamable HTTP MCP server (`mcp==1.30.0`) exposing 4 typed read tools with SHA-256-hashed bearer grants; 4-step checkpointed LangGraph-style plans with 10-min admin approval expiry. | `integrations.mcp_grants`, `runs`, `run_steps`; 64 KiB cap, 8 concurrent dispatch slots. | **Limited Staging** |
+| **MCP Gateway & Agent Workflows** | `services/mcp-service`, `shared/integrations/tools.py` | Stateless Streamable HTTP MCP server (`mcp==1.30.0`) exposing 4 typed read tools with SHA-256-hashed bearer grants; 4-step checkpointed LangGraph-style plans with 10-min admin approval expiry. | `integrations.mcp_grants`, `runs`, `run_steps`; 64 KiB cap, 8 concurrent dispatch slots. | **Limited Staging** |
 | **Issues & Requests** | `shared/workspace_services/issues.py` | Operational ticketing linked to canonical assets, maintenance events, and source document ACLs with assignment and lifecycle state transitions. | `issues.*` schema; `documents.upload` / `workspace.read` RBAC + RLS. | **In-App Staging Candidate** |
 | **Notifications** | `shared/workspace_services/notifications.py`, `shared/notification-service` | In-app notification inbox, read/read-all state, per-principal preferences, and retryable SMTP delivery queue. | `notify.*` schema; `workspace.read` RBAC; live SMTP delivery pending staging credentials. | **In-App Staging Candidate** |
 | **Data Intelligence, Lineage & Governance** | `services/data-intelligence-service`, `shared/integrations/metadata.py` | Optional OpenMetadata `2.0.10` integration providing catalog search, SQL view lineage, data quality verdicts, glossary terms, asset-to-table links, and masked source credentials. | Isolated `om-db` Postgres + Elasticsearch `9.3.0`; disabled by default per org; graceful `503` degradation. | **Optional Staging Candidate** |
@@ -124,9 +166,9 @@ Axios separates **authoritative Gateway modules** (mounted directly in `gateway/
 
 ```mermaid
 flowchart LR
-    User["Desktop Browser<br/>(Next.js 16.5 Console)"] --> Caddy["Caddy 2.9 TLS Proxy<br/>(:80 / :443)"]
-    Caddy --> Edge["Nginx Unprivileged Edge<br/>(:8080, header & route filter)"]
-    Edge --> GW["API Gateway (:8000)<br/>Authority, Rate Limit, Circuit Breaker"]
+    User["Desktop Browser<br/>(Next.js 16.5 Console)"] --> Caddy["Caddy 2.9 TLS Proxy<br/>(HTTPS Termination)"]
+    Caddy --> Edge["Nginx Unprivileged Edge<br/>(Header & Route Filter)"]
+    Edge --> GW["API Gateway<br/>(Authority, Rate Limit, Circuit Breaker)"]
 
     subgraph Embedded["Gateway-Mounted Authoritative Routers"]
         AuthR["Foundation Auth & Org RBAC"]
@@ -138,13 +180,13 @@ flowchart LR
     GW --- Embedded
 
     subgraph Standalone["Standalone & Companion Services"]
-        Retr["Retrieval (:8001)"]
-        Reas["Reasoning (:8002)"]
-        Ing["Ingestion & Parser Worker (:8003)"]
-        Know["Knowledge & Graph (:8005)"]
-        Comp["Compliance (:8006) & Maint (:8007)"]
-        AuthS["Auth (:8008) & Assistant (:8010)"]
-        MCP["MCP Companion (:8011)"]
+        Retr["Retrieval Service"]
+        Reas["Reasoning Service"]
+        Ing["Ingestion & Parser Worker"]
+        Know["Knowledge & Graph Service"]
+        Comp["Compliance & Maintenance"]
+        AuthS["Auth & Workforce Assistant"]
+        MCP["MCP Companion"]
         Voice["LiveKit + Voice Agent"]
         DI["Data Intelligence Adapter"]
     end
@@ -166,7 +208,7 @@ flowchart LR
 ```
 
 ### Runtime & Deployment Distinction
-- **Local Development (`run_services.py`):** Launches 8 Python services on `127.0.0.1` (`8001` Retrieval, `8002` Reasoning, `8003` Ingestion, `8005` Knowledge, `8006` Compliance, `8007` Maintenance, `8008` Auth, `8010` Assistant, `8000` Gateway) plus optional `8011` MCP and Voice (`8012`), backed by Dockerized PostgreSQL, Redis, Neo4j, and LiveKit.
+- **Local Development (`run_services.py`):** Launches 8 Python services on localhost (Retrieval, Reasoning, Ingestion, Knowledge, Compliance, Maintenance, Auth, Assistant, and Gateway) plus optional MCP and Voice companions, backed by Dockerized PostgreSQL, Redis, Neo4j, and LiveKit.
 - **Prepared Linux Compose Topology (`infra/compose.release.yml` + `infra/compose.linux-vm.yml`):** Hardened non-root, `read_only: true` container stack with Caddy TLS, Nginx Edge, Gateway, Next.js Console (or Vercel), and self-hosted Redis on an internal-only `app` network. *This deployment topology is prepared and validated in local Compose fixtures; remote staging/production provisioning has not yet been executed.*
 - **Optional OpenMetadata (`infra/compose.data-intelligence.yml`):** Isolated on `om-private` network (`om-server`, `om-migrate`, `om-search`, `om-db`) so metadata indexing never contends with core API latency.
 
@@ -307,14 +349,14 @@ sequenceDiagram
 ```
 
 - **Production Startup Invariants:** In production mode, `gateway/app/main.py` aborts startup unless `AXIOS_CONSOLE_ORIGINS` uses HTTPS, `debug=false`, `AXIOS_OPERATOR_KEY` &ge; 32 chars, `AXIOS_REDIS_URL` uses `rediss://`, `AXIOS_RUNTIME_DSN` uses `sslmode=verify-full`, `AXIOS_OBJECT_BACKEND=s3`, and WorkOS keys are present.
-- **Edge & Container Hardening (`infra/compose.release.yml`, `infra/compose.linux-vm.yml`):** Caddy 2.9 terminates TLS and blocks `/metrics*`, `/__gateway*`, `/readyz`, and `/healthz` publicly; unprivileged Nginx (`1.28-alpine`) fronts `edge:8080`; application containers run non-root (`65532:65532`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, `pids_limit: 192`, with bounded `tmpfs` mounts.
+- **Edge & Container Hardening (`infra/compose.release.yml`, `infra/compose.linux-vm.yml`):** Caddy 2.9 terminates TLS and blocks `/metrics*`, `/__gateway*`, `/readyz`, and `/healthz` publicly; unprivileged Nginx (`1.28-alpine`) fronts the internal edge proxy; application containers run non-root (`65532:65532`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, `pids_limit: 192`, with bounded `tmpfs` mounts.
 - **Controlled Rollout & Rollback (`infra/release/rollout.sh`):** Validates `@sha256:` pinned image digests, scales `gateway=2`, gates on `/readyz` health checks, and automatically restores `previous.env` on health-gate failure. *Note: Automated local Compose rollout/rollback is implemented, while sustained remote production zero-downtime operation has not yet been demonstrated.*
 
 ---
 
 ## MCP, Integrations and Agent Workflows
 
-- **Model Context Protocol (`services/mcp-service`, `mcp==1.30.0`):** Exposes 4 typed, read-only tools (`evidence_search`, `document_list`, `knowledge_graph`, `asset_list`) over stateless Streamable HTTP (`127.0.0.1:8011/mcp`), delegating every call to the Gateway with SHA-256-hashed bearer grants (`64 KiB` body cap, 8 concurrent dispatch slots).
+- **Model Context Protocol (`services/mcp-service`, `mcp==1.30.0`):** Exposes 4 typed, read-only tools (`evidence_search`, `document_list`, `knowledge_graph`, `asset_list`) over stateless Streamable HTTP (`/mcp`), delegating every call to the Gateway with SHA-256-hashed bearer grants (`64 KiB` body cap, 8 concurrent dispatch slots).
 - **OAuth Connectors (`shared/integrations/connectors.py`):** Supports PKCE OAuth with Fernet-encrypted credentials (`AXIOS_CONNECT_ENCRYPTION_KEY`) for exact GitHub file paths and Google Drive file IDs (up to 1 MiB), enforcing a 15-minute source freshness check and token revocation on disconnect. *Live GitHub/Google OAuth consent flows still require staging credentials (`AXIOS_CONNECT_GITHUB_*`, `AXIOS_CONNECT_GOOGLE_*`).*
 - **Human-Gated Agent Runs:** User-defined plans are capped at 4 steps under transactional row locks; sync/mutating steps require an explicit administrator approval bound to `(run_id, step, argument_digest)` with a 10-minute expiry.
 
@@ -386,20 +428,20 @@ Enabled optionally via `--profile data-intelligence` (`infra/compose.data-intell
 ```text
 Athleia.ai/
 ├── client/                     # Next.js 16.5 App Router frontend (public site, auth, workspace)
-├── gateway/                    # FastAPI API Gateway (:8000), Authority policy, proxy, metrics
+├── gateway/                    # FastAPI API Gateway, Authority policy, proxy, metrics
 ├── services/                   # Standalone & companion Python services
-│   ├── Ingestion-service/      # Upload admission & parsing pipeline (:8003)
-│   ├── assistant-service/      # Workforce Copilot & LLM routing (:8010)
-│   ├── compliance-service/     # Compliance service (:8006)
+│   ├── Ingestion-service/      # Upload admission & parsing pipeline
+│   ├── assistant-service/      # Workforce Copilot & LLM routing
+│   ├── compliance-service/     # Compliance service
 │   ├── data-intelligence-service/ # Optional OpenMetadata adapter
-│   ├── knowledge-service/      # Knowledge & Neo4j Graph service (:8005)
-│   ├── maintenance-service/    # Maintenance & LangGraph service (:8007)
-│   ├── mcp-service/            # Isolated MCP Streamable HTTP companion (:8011)
-│   ├── reasoning-service/      # Grounded reasoning & evaluation (:8002)
-│   ├── retrievel-service/      # Hybrid retrieval service (:8001)
+│   ├── knowledge-service/      # Knowledge & Neo4j Graph service
+│   ├── maintenance-service/    # Maintenance & LangGraph service
+│   ├── mcp-service/            # Isolated MCP Streamable HTTP companion
+│   ├── reasoning-service/      # Grounded reasoning & evaluation
+│   ├── retrievel-service/      # Hybrid retrieval service
 │   └── voice-service/          # LiveKit / Deepgram / ElevenLabs / Silero voice agent
 ├── shared/                     # Shared authoritative domain packages
-│   ├── auth/                   # WorkOS dual-realm auth (:8008), RBAC, desktop-only policy
+│   ├── auth/                   # WorkOS dual-realm auth, RBAC, desktop-only policy
 │   ├── integrations/           # GitHub/Drive OAuth, MCP grants, OpenMetadata adapter logic
 │   ├── knowledge/              # Retrieval, ingestion, parsers, embeddings, graph, chat
 │   ├── operations/             # Canonical maintenance, telemetry & compliance routers
@@ -429,7 +471,7 @@ pytest tests/test_desktop_only_policy.py tests/test_workos_auth.py tests/foundat
 ```
 
 **Troubleshooting Notes:**
-- *Port conflicts or duplicate gateways:* `run_services.py` checks listening ports before launching; verify `:8000`–`:8011` are free if a previous process is bound.
+- *Port conflicts or duplicate gateways:* `run_services.py` checks listening ports before launching; stop any stale local service processes if a port is already bound.
 - *Maintenance LangGraph dependency:* Pinned to `langgraph==0.2.45` and `langchain-core==0.3.86` in `services/maintenance-service/pyproject.toml`.
 - *Docker resource pressure:* Co-locating OpenMetadata + Elasticsearch requires ~4.1 GiB dedicated RAM; leave `--profile data-intelligence` off when running core capacity tests on constrained hosts.
 - *Missing external provider keys:* Local synthetic fixtures run without live GitHub/Drive OAuth or SMTP credentials; copy `infra/.env.staging.example` when configuring remote staging.
@@ -457,12 +499,19 @@ pytest tests/test_desktop_only_policy.py tests/test_workos_auth.py tests/foundat
 
 ---
 
-## Author and Recognition
+## Creator & Recognition
 
-- **Creator & Owner:** Musa Qureshi
-- **Email:** [musaqureshi0000@gmail.com](mailto:musaqureshi0000@gmail.com)
-- **Portfolio:** [https://qureshimusa.vercel.app/](https://qureshimusa.vercel.app/)
-- **LinkedIn:** [https://linkedin.com/in/musaqureshi](https://linkedin.com/in/musaqureshi)
-- **Website:** [https://axiosia.xzy](https://axiosia.xzy)
-- **Live Demo:** [https://main.d3eih13i37l72p.amplifyapp.com/](https://main.d3eih13i37l72p.amplifyapp.com/)
-- **Recognition:** **The Startup Shutdown** (Winner) &middot; **BuildX '26 &times; IIT Kharagpur** (Grand Finalist) &middot; **ET AI Hackathon 2.0** (Finalist) &middot; **Telegraph Hackathon** (Finalist)
+**Musa Qureshi**  
+*Creator & Lead Engineer, Axios AI*
+
+[Portfolio](https://qureshimusa.vercel.app/) &middot; [LinkedIn](https://linkedin.com/in/musaqureshi) &middot; [Email](mailto:musaqureshi0000@gmail.com) &middot; [Website](https://axiosia.xzy) &middot; [Live Demo](https://main.d3eih13i37l72p.amplifyapp.com/)
+
+### Recognition
+
+| Competition | Achievement |
+| --- | --- |
+| The Startup Shutdown | **Winner** |
+| OregonHack *(International, 700+ projects)* | **Winner** (Top 10) |
+| BuildX '26 &times; IIT Kharagpur | **Grand Finalist** |
+| Telegraph Hackathon | Finalist |
+| ET AI Hackathon 2.0 | Participant |
