@@ -21,32 +21,32 @@
 
 **The information exists. The context doesn't.**
 
-Across industrial plants and modern enterprises, critical operational knowledge is trapped in disconnected silos—engineering drawings, OEM manuals, maintenance logs, compliance checklists, spreadsheets, and legacy databases. Generic AI tools sit outside this reality: they can summarize an isolated file, but they cannot reason across equipment history, relational metadata, and organizational permissions.
+Across industrial plants and modern enterprises, critical operational knowledge is trapped in disconnected silos: engineering drawings, OEM manuals, maintenance logs, compliance checklists, spreadsheets, and legacy databases. Generic AI tools sit outside this reality: they can summarize an isolated file, but they cannot reason across equipment history, relational metadata, and organizational permissions.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong><big>19%</big></strong> &mdash; of interaction workers' time spent searching for and gathering information.<br/>
+      <strong><big>19%</big></strong>: of interaction workers' time spent searching for and gathering information.<br/>
       <sub><a href="https://www.mckinsey.com/mgi/media-center/social-media-productivity-payoff">McKinsey Global Institute, 2012</a></sub>
     </td>
     <td width="50%" valign="top">
-      <strong><big>62%</big></strong> &mdash; of surveyed workers struggle with excessive information search time.<br/>
+      <strong><big>62%</big></strong>: of surveyed workers struggle with excessive information search time.<br/>
       <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index, 2023</a></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong><big>68%</big></strong> &mdash; of surveyed workers struggle with the pace and volume of work.<br/>
+      <strong><big>68%</big></strong>: of surveyed workers struggle with the pace and volume of work.<br/>
       <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part">Microsoft &amp; LinkedIn, 2024</a></sub>
     </td>
     <td width="50%" valign="top">
-      <strong><big>76%</big></strong> &mdash; of surveyed workers report their preferred AI tools lack business context.<br/>
+      <strong><big>76%</big></strong>: of surveyed workers report their preferred AI tools lack business context.<br/>
       <sub><a href="https://www.salesforce.com/news/stories/ai-tools-lack-job-context/">Salesforce &amp; YouGov, 2026</a></sub>
     </td>
   </tr>
 </table>
 
-I built Axios because organizations do not suffer from a shortage of documents or models—they suffer from missing continuity between them. In high-stakes industrial and engineering environments, every question depends on asset lineage, past failures, active procedures, and verified authority. Axios is designed as a persistent, context-aware intelligence layer that connects those signals into one verifiable memory before an answer is ever generated.
+I built Axios because organizations do not suffer from a shortage of documents or models; they suffer from missing continuity between them. In high-stakes industrial and engineering environments, every question depends on asset lineage, past failures, active procedures, and verified authority. Axios is designed as a persistent, context-aware intelligence layer that connects those signals into one verifiable memory before an answer is ever generated.
 
 *The goal is not better search. It's less search.*
 
@@ -115,63 +115,63 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 #### Slide 01
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-01.png" alt="Slide 01 — Axios AI" width="860" />
+  <img src="docs/presentation/slides/slide-01.png" alt="Slide 01: Axios AI" width="860" />
   <p><strong>1 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-02">Next &rarr;</a></p>
 </div>
 
 #### Slide 02
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-02.png" alt="Slide 02 — The Problem" width="860" />
+  <img src="docs/presentation/slides/slide-02.png" alt="Slide 02: The Problem" width="860" />
   <p><a href="#slide-01">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>2 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-03">Next &rarr;</a></p>
 </div>
 
 #### Slide 03
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-03.png" alt="Slide 03 — The Cost" width="860" />
+  <img src="docs/presentation/slides/slide-03.png" alt="Slide 03: The Cost" width="860" />
   <p><a href="#slide-02">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>3 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-04">Next &rarr;</a></p>
 </div>
 
 #### Slide 04
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-04.png" alt="Slide 04 — Why Search Fails" width="860" />
+  <img src="docs/presentation/slides/slide-04.png" alt="Slide 04: Why Search Fails" width="860" />
   <p><a href="#slide-03">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>4 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-05">Next &rarr;</a></p>
 </div>
 
 #### Slide 05
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-05.png" alt="Slide 05 — The Approach" width="860" />
+  <img src="docs/presentation/slides/slide-05.png" alt="Slide 05: The Approach" width="860" />
   <p><a href="#slide-04">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>5 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-06">Next &rarr;</a></p>
 </div>
 
 #### Slide 06
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-06.png" alt="Slide 06 — The Product" width="860" />
+  <img src="docs/presentation/slides/slide-06.png" alt="Slide 06: The Product" width="860" />
   <p><a href="#slide-05">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>6 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-07">Next &rarr;</a></p>
 </div>
 
 #### Slide 07
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-07.png" alt="Slide 07 — What It Changes" width="860" />
+  <img src="docs/presentation/slides/slide-07.png" alt="Slide 07: What It Changes" width="860" />
   <p><a href="#slide-06">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>7 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-08">Next &rarr;</a></p>
 </div>
 
 #### Slide 08
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-08.png" alt="Slide 08 — Validation & Recognition" width="860" />
+  <img src="docs/presentation/slides/slide-08.png" alt="Slide 08: Validation & Recognition" width="860" />
   <p><a href="#slide-07">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>8 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-09">Next &rarr;</a></p>
 </div>
 
 #### Slide 09
 
 <div align="center">
-  <img src="docs/presentation/slides/slide-09.png" alt="Slide 09 — Closing" width="860" />
+  <img src="docs/presentation/slides/slide-09.png" alt="Slide 09: Closing" width="860" />
   <p><a href="#slide-08">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>9 / 9</strong></p>
 </div>
 
@@ -259,7 +259,7 @@ Implemented in `shared/knowledge/retrieval.py` and `shared/knowledge/chat.py`, A
 
 1. **Query Understanding (`understand`):** Normalizes P&ID and instrumentation tags (`P & ID` &rarr; `pid`, `PT 101` &rarr; `PT-101`, `VLV-204`), expands domain aliases (`sop`, `ppe`, `vfd`, `dp`), corrects common industrial typos (`maintainance`, `presure`, `temprature`), and extracts up to 8 tag tokens and 32 non-stopword terms.
 2. **Retrieval Planning (`plan`):** Selects execution channels based on requested mode (`HYBRID`, `DENSE`, `SPARSE`, `EXACT`) and tag presence.
-3. **Authorization Scoping (`constraints` + RLS):** Every query binds `identity.bind_session` and queries `knowledge.live_passages`—a PostgreSQL view filtering strictly to active document revisions, active index generations, and caller-accessible tenant/workspace ACLs.
+3. **Authorization Scoping (`constraints` + RLS):** Every query binds `identity.bind_session` and queries `knowledge.live_passages`, a PostgreSQL view filtering strictly to active document revisions, active index generations, and caller-accessible tenant/workspace ACLs.
 4. **Hybrid Retrieval (`candidates`):** Executes parallel bounded lookups across dense `pgvector` cosine similarity, sparse PostgreSQL full-text search (and BM25L in standalone retrieval), and exact identifier/tag matching, bounded by `SLOTS = BoundedSemaphore(AXIOS_SEARCH_CONCURRENCY)`.
 5. **Reciprocal Rank Fusion (RRF):** Merges ranked channel lists using `AXIOS_SEARCH_RRF_K = 60`:
 
@@ -531,7 +531,7 @@ pytest tests/test_desktop_only_policy.py tests/test_workos_auth.py tests/foundat
 
 ## Project Maturity and Release Status
 
-- **Current Status:** **Staging Candidate — NO-GO for Public Production Release** (`docs/task14b/README.md`, `docs/task13b/README.md`).
+- **Current Status:** **Staging Candidate (NO-GO for Public Production Release)** (`docs/task14b/README.md`, `docs/task13b/README.md`).
 - **Implemented & Locally Verified:** Dual-realm WorkOS auth structure, desktop-only enforcement, Gateway policy engine, 23 SQL migrations with RLS, hybrid retrieval, isolated parser corpus, Neo4j graph projection, local LiveKit voice turn, and 6 matched 40 RPS local runs.
 - **Experimental / Advisory Only:** Predictive maintenance anomaly detection and RUL models (NASA C-MAPSS offline benchmarks only), preview Console routes (`investigations`), and optional OpenMetadata co-location.
 - **Pending Production Gates:** Dedicated remote staging provisioning, 30-minute and 2-hour sustained 40 RPS soaks from a separate load generator, live WorkOS/GitHub/Google Drive/SMTP staging verification, commercial ElevenLabs/Deepgram voice rights, and upstream container advisory closure. *10,000-user production capacity and formal security certifications are not claimed.*
