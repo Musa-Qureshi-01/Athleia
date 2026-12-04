@@ -1,16 +1,6 @@
 <div align="center">
-  <img src="client/public/axios-logo.png" alt="Axios Logo" width="140" />
-  <h1>Axios AI</h1>
+  <h1><img src="client/public/axios-logo.png" alt="Axios Logo" width="52" align="absmiddle" />&nbsp;&nbsp;Axios AI</h1>
   <p><strong>Intelligent Layer for Industrial Operation and Organizational Knowledge</strong></p>
-  <p>
-    <a href="https://axiosia.xzy">Website</a> &middot;
-    <a href="https://main.d3eih13i37l72p.amplifyapp.com/">Live App</a> &middot;
-    <a href="https://www.loom.com/share/de01322c54414b258f5ba9fececebea8">Demo Video</a> &middot;
-    <a href="#presentation-deck">Presentation Deck</a> &middot;
-    <a href="#high-level-system-architecture">Architecture</a> &middot;
-    <a href="#engineering-benchmarks-and-verification">Benchmarks</a> &middot;
-    <a href="#technical-documentation-index">Docs</a>
-  </p>
   <p>
     <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square" alt="Python 3.12" />
     <img src="https://img.shields.io/badge/FastAPI-0.165-009688?style=flat-square" alt="FastAPI 0.165" />
@@ -23,7 +13,7 @@
 
 ---
 
-**Axios AI** is an industrial and organizational knowledge infrastructure platform. It unifies engineering drawings, P&IDs, standard operating procedures (SOPs), maintenance records, compliance standards, telemetry streams, and enterprise metadata into a governed, citation-grounded workspace. Rather than operating as a standalone chatbot or generic RAG wrapper, Axios enforces multi-tenant PostgreSQL Row-Level Security (RLS), canonical equipment asset identity, graph-backed context traversal, and verifiable evidence chains across every query, voice turn, and agent workflow.
+<p><big><strong>Axios AI</strong> is an industrial and organizational knowledge infrastructure platform. It unifies engineering drawings, P&amp;IDs, standard operating procedures (SOPs), maintenance records, compliance standards, telemetry streams, and enterprise metadata into a governed, citation-grounded workspace. Rather than operating as a standalone chatbot or generic RAG wrapper, Axios enforces multi-tenant PostgreSQL Row-Level Security (RLS), canonical equipment asset identity, graph-backed context traversal, and verifiable evidence chains across every query, voice turn, and agent workflow.</big></p>
 
 ---
 
