@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="client/public/axios-logo.jpg" alt="Axios Logo" width="140" />
+  <img src="client/public/axios-logo.png" alt="Axios Logo" width="140" />
   <h1>Axios AI</h1>
   <p><strong>Intelligent Layer for Industrial Operation and Organizational Knowledge</strong></p>
   <p>
