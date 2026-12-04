@@ -120,7 +120,7 @@ class DBContactInquiry(Base):
 # Database Engine setup
 def get_db_url() -> str:
     url = settings.DATABASE_URL
-    if not url or "neon" in url:
+    if not url:
         # Guarantee 100% clean local SQLite if not configured or legacy neon string
         return "sqlite+aiosqlite:///./axios_auth.db"
     return url
