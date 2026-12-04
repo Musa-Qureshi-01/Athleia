@@ -2,13 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useSpring } from "framer-motion";
-import { ArrowRight, X, Sparkles, BookOpen, Mic, HelpCircle, ExternalLink } from "lucide-react";
+import { ArrowRight, X, BookOpen, Mic, HelpCircle, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface InstituteItem {
   id: string;
-  type: "Report" | "Podcast" | "Quiz";
+  type: "Architecture" | "Governance" | "Evaluation";
   title: string;
   cta: string;
   accentColor: string;
@@ -23,44 +23,44 @@ interface InstituteItem {
 
 const INSTITUTE_ITEMS: InstituteItem[] = [
   {
-    id: "report",
-    type: "Report",
-    title: "The Work AI Index",
-    cta: "View full report",
+    id: "retrieval",
+    type: "Architecture",
+    title: "Hybrid Vector & BM25 Retrieval",
+    cta: "Read architecture note",
     accentColor: "#FF7E4C",
-    badge: "Annual Benchmark",
+    badge: "Retrieval Pipeline",
     visual: {
-      title: "The Work AI",
-      subtitle: "Index 2026",
-      tag: "Global Enterprise Report",
+      title: "Hybrid Search",
+      subtitle: "Vector + BM25",
+      tag: "Axios Core Architecture",
       bgGradient: "from-neutral-900 via-[#182030] to-[#0D1525]",
     },
   },
   {
-    id: "podcast",
-    type: "Podcast",
-    title: "Intelligence: Real & Imagined",
-    cta: "Listen to episode",
+    id: "governance",
+    type: "Governance",
+    title: "Organizational RBAC & Tenant Isolation",
+    cta: "Inspect security model",
     accentColor: "#FF7E4C",
-    badge: "Episode 14 · 38 min",
+    badge: "Multi-Tenant RLS",
     visual: {
-      title: "Intelligence",
-      subtitle: "Real & Imagined",
-      tag: "Axios Work AI Podcast",
+      title: "Access Control",
+      subtitle: "RBAC & RLS",
+      tag: "Axios Security Layer",
       bgGradient: "from-[#1a1c24] via-[#241f2b] to-[#16202e]",
     },
   },
   {
-    id: "quiz",
-    type: "Quiz",
-    title: "The AI BS Questionnaire",
-    cta: "Take the quiz",
+    id: "sandbox",
+    type: "Evaluation",
+    title: "Isolated Evaluation Sandbox Architecture",
+    cta: "Explore sandbox mode",
     accentColor: "#FF7E4C",
-    badge: "3-Min Diagnostic",
+    badge: "Evaluation Preview",
     visual: {
-      title: "The AI BS",
-      subtitle: "Questionnaire",
-      tag: "Enterprise Signal vs Hype",
+      title: "Evaluation",
+      subtitle: "Isolated Sandbox",
+      tag: "Preview Environment",
       bgGradient: "from-[#111927] via-[#1a2333] to-[#131e1e]",
     },
   },
@@ -117,14 +117,14 @@ export function WorkAIInstituteSection() {
         {/* Top Content Row: Left "Work Ai INSTITUTE" + Main Heading + Right "Discover" Button */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 pb-10 sm:pb-14">
 
-          {/* Left Brand Identity: High-contrast Serif "Work Ai" + Bold Tracking "INSTITUTE" */}
+          {/* Left Brand Identity */}
           <div className="shrink-0 max-w-[200px]">
             <div className="flex flex-col">
               <span className="font-serif text-[34px] sm:text-[40px] font-normal tracking-tight text-white leading-none">
-                Work Ai
+                Axios
               </span>
               <span className="text-[10px] sm:text-[10.5px] font-mono font-bold tracking-[0.24em] text-white/60 uppercase mt-1.5">
-                INSTITUTE
+                ARCHITECTURE
               </span>
             </div>
           </div>
@@ -132,17 +132,17 @@ export function WorkAIInstituteSection() {
           {/* Middle Main Headline */}
           <div className="flex-1 max-w-2xl lg:px-6">
             <h2 className="text-[34px] sm:text-[44px] lg:text-[50px] font-bold text-white tracking-[-0.035em] leading-[1.08] font-sans">
-              We help you face<br />the future of work.
+              Engineered for grounded<br />industrial &amp; enterprise work.
             </h2>
           </div>
 
-          {/* Right Action Button: Crisp White Pill */}
+          {/* Right Action Button */}
           <div className="shrink-0 self-start lg:self-center">
             <button
               onClick={() => setActiveModalItem(INSTITUTE_ITEMS[0])}
               className="h-10 px-5 rounded-md bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-[13.5px] sm:text-[14px] transition-all shadow-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5"
             >
-              Discover Work AI Institute
+              Explore Architecture Notes
             </button>
           </div>
         </div>
@@ -307,7 +307,7 @@ export function WorkAIInstituteSection() {
                   {activeModalItem.title}
                 </h3>
                 <p className="text-sm text-neutral-400 mt-2 leading-relaxed">
-                  Produced by the Work AI Institute — delivering empirical research, field insights, and technical frameworks on how top global enterprises deploy AI with verified context and deterministic security.
+                  Technical architecture overview covering how Axios connects organizational knowledge, hybrid retrieval, and isolated evaluation access.
                 </p>
               </div>
 
@@ -315,18 +315,18 @@ export function WorkAIInstituteSection() {
               <div className="p-5 rounded-lg bg-white/[0.03] border border-white/10 space-y-4 my-6">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-md bg-[#FF7E4C]/20 border border-[#FF7E4C]/30 flex items-center justify-center text-[#FF7E4C]">
-                    {activeModalItem.type === "Report" && <BookOpen size={20} />}
-                    {activeModalItem.type === "Podcast" && <Mic size={20} />}
-                    {activeModalItem.type === "Quiz" && <HelpCircle size={20} />}
+                    {activeModalItem.type === "Architecture" && <BookOpen size={20} />}
+                    {activeModalItem.type === "Governance" && <Mic size={20} />}
+                    {activeModalItem.type === "Evaluation" && <HelpCircle size={20} />}
                   </div>
                   <div>
                     <h5 className="font-bold text-white text-[15px]">{activeModalItem.visual.title} {activeModalItem.visual.subtitle}</h5>
-                    <p className="text-xs text-neutral-400 font-mono">Published by Axios Work AI Institute • 2026 Edition</p>
+                    <p className="text-xs text-neutral-400 font-mono">Axios Platform Documentation</p>
                   </div>
                 </div>
 
                 <p className="text-xs text-neutral-300 leading-relaxed">
-                  Access comprehensive findings, raw benchmark charts, and executive interview transcripts directly from our research team.
+                  Explore the interactive Evaluation Preview or review the API Gateway documentation to see how these components are structured.
                 </p>
               </div>
 

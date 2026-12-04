@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, FileText, ArrowRight, Sparkles, Layers, Shield, Cpu, Lightbulb } from "lucide-react";
+import { BookOpen, FileText, ArrowRight, Layers, Shield, Cpu, Lightbulb } from "lucide-react";
 
 interface ResourceCard {
   id: string;

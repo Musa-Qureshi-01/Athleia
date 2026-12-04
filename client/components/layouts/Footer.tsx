@@ -1,21 +1,18 @@
 "use client";
 
+import { AxiosMark } from "@/components/ui/AxiosMark";
 import { useState } from "react";
 import Link from "next/link";
-import {
-  Globe,
-  ChevronDown,
-  Sparkles,
-  Check
-} from "lucide-react";
+import { Globe, ChevronDown, Copy, Check } from "lucide-react";
 
 export function Footer() {
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  const handleCopyPrompt = () => {
-    navigator.clipboard.writeText(
+  const handleCopyPrompt = async () => {
+    if (!navigator.clipboard) return;
+    try { await navigator.clipboard.writeText(
       "Summarize the enterprise architecture, security, and knowledge graph capabilities of Axios AI."
-    );
+    ); } catch { return; }
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 2500);
   };
@@ -31,8 +28,9 @@ export function Footer() {
           <div className="lg:col-span-3 p-8 sm:p-10 lg:p-12 space-y-8 bg-white flex flex-col justify-between">
             <div className="space-y-6">
               {/* Brand Wordmark matching Header */}
-              <Link href="/" className="inline-flex items-center group select-none">
-                <span className="text-[32px] sm:text-[34px] font-bold tracking-[-0.04em] text-[#1F45EC] lowercase leading-none font-sans hover:opacity-90 transition-opacity">
+              <Link href="/" className="inline-flex items-center gap-2 group select-none">
+                <AxiosMark />
+                <span className="text-[32px] sm:text-[34px] font-bold tracking-[-0.04em] text-[#2c5252] lowercase leading-none font-sans hover:opacity-90 transition-opacity">
                   axios
                 </span>
               </Link>
@@ -43,50 +41,11 @@ export function Footer() {
                   Ask AI for a summary about Axios
                 </span>
                 
-                {/* 5 AI Model Buttons */}
-                <div className="flex items-center gap-2.5">
-                  <button
-                    onClick={handleCopyPrompt}
-                    title="Ask ChatGPT about Axios"
-                    className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200/80 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <Sparkles size={15} />
-                  </button>
-                  <button
-                    onClick={handleCopyPrompt}
-                    title="Ask Claude about Axios"
-                    className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200/80 text-neutral-800 flex items-center justify-center transition-colors cursor-pointer font-serif font-bold text-[13px]"
-                  >
-                    C
-                  </button>
-                  <button
-                    onClick={handleCopyPrompt}
-                    title="Ask Gemini about Axios"
-                    className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200/80 text-neutral-800 flex items-center justify-center transition-colors cursor-pointer text-[13px] font-bold"
-                  >
-                    ✦
-                  </button>
-                  <button
-                    onClick={handleCopyPrompt}
-                    title="Ask Meta Llama about Axios"
-                    className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200/80 text-neutral-800 flex items-center justify-center transition-colors cursor-pointer text-[13px] font-bold"
-                  >
-                    ∞
-                  </button>
-                  <button
-                    onClick={handleCopyPrompt}
-                    title="Ask Mistral about Axios"
-                    className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200/80 text-neutral-800 flex items-center justify-center transition-colors cursor-pointer text-[13px] font-bold"
-                  >
-                    M
-                  </button>
-                </div>
-
-                {copiedPrompt && (
-                  <span className="text-[12px] font-mono text-emerald-600 flex items-center gap-1">
-                    <Check size={13} /> Prompt copied to clipboard!
-                  </span>
-                )}
+                <button type="button" onClick={handleCopyPrompt}
+                  className="inline-flex items-center gap-2 rounded-md border border-neutral-300 px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50">
+                  {copiedPrompt ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                  <span aria-live="polite">{copiedPrompt ? "Prompt copied" : "Copy prompt"}</span>
+                </button>
               </div>
 
               {/* Office Location */}
@@ -144,43 +103,34 @@ export function Footer() {
                 Platform
               </span>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/products/ingestion-pipeline" className="hover:text-black transition-colors block">Axios Enterprise Context</Link></li>
-                <li><Link href="/products/ingestion-pipeline" className="hover:text-black transition-colors block">Connectors &amp; Actions</Link></li>
-                <li><Link href="/api-docs" className="hover:text-black transition-colors block">APIs</Link></li>
-                <li><Link href="/api-docs" className="hover:text-black transition-colors block">API Lookbook</Link></li>
-                <li><Link href="/products/compliance-intelligence" className="hover:text-black transition-colors block">Axios Protect</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Axios Intelligence</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Auto routing</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Model hub</Link></li>
-                <li><Link href="/products/compliance-intelligence" className="hover:text-black transition-colors block">Usage controls</Link></li>
-                <li><Link href="/api-docs" className="hover:text-black transition-colors block">AI Gateway</Link></li>
+                <li><Link href="/platform" className="hover:text-black transition-colors block">Platform Overview</Link></li>
+                <li><Link href="/enterprise-context" className="hover:text-black transition-colors block">Enterprise Context</Link></li>
+                <li><Link href="/products/ingestion-pipeline" className="hover:text-black transition-colors block">Ingestion Pipeline</Link></li>
+                <li><Link href="/api-docs" className="hover:text-black transition-colors block">API Gateway &amp; Docs</Link></li>
               </ul>
             </div>
 
-            {/* Assistant Subcategory */}
+            {/* Intelligence Subcategory */}
             <div className="pt-2">
               <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                Assistant
+                Capabilities
               </span>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Proactive AI</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Content Creation</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Multiplayer</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Work Execution</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Data Analysis &amp; Research</Link></li>
+                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Workforce Copilot</Link></li>
+                <li><Link href="/products/knowledge-graph" className="hover:text-black transition-colors block">Knowledge Intelligence</Link></li>
+                <li><Link href="/products/maintenance-intelligence" className="hover:text-black transition-colors block">Maintenance Intelligence</Link></li>
+                <li><Link href="/products/compliance-intelligence" className="hover:text-black transition-colors block">Safety &amp; Compliance</Link></li>
               </ul>
             </div>
 
-            {/* Enterprise Search */}
+            {/* Evaluation */}
             <div className="pt-2">
               <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                Agents &amp; Search
+                Access
               </span>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/workspace/search" className="hover:text-black transition-colors block">Enterprise Search</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Agent Builder</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Agent Orchestration</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Agent Governance</Link></li>
+                <li><Link href="/login" className="hover:text-black transition-colors block">Evaluation Preview</Link></li>
+                <li><Link href="/pricing" className="hover:text-black transition-colors block">Deployment &amp; Licensing</Link></li>
               </ul>
             </div>
           </div>
@@ -193,41 +143,25 @@ export function Footer() {
 
             <div>
               <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                By Team
+                Industries
               </span>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">All Teams</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Engineering</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Sales</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Marketing</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Support</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">People / HR</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Retail</Link></li>
-                <li><Link href="/#industries" className="hover:text-black transition-colors block">Financial Services</Link></li>
+                <li><Link href="/#industries" className="hover:text-black transition-colors block">Industrial &amp; Manufacturing</Link></li>
+                <li><Link href="/#industries" className="hover:text-black transition-colors block">Energy &amp; Utilities</Link></li>
+                <li><Link href="/#industries" className="hover:text-black transition-colors block">Engineering &amp; Maintenance</Link></li>
+                <li><Link href="/#industries" className="hover:text-black transition-colors block">Safety &amp; Compliance</Link></li>
+                <li><Link href="/#industries" className="hover:text-black transition-colors block">Enterprise Operations</Link></li>
               </ul>
             </div>
 
             <div className="pt-2">
               <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                Use Cases
+                Core Workflows
               </span>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Enterprise AI</Link></li>
-                <li><Link href="/workspace/search" className="hover:text-black transition-colors block">Enterprise Search Software</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">AI Agent Orchestration</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Enterprise AI Software</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">AI Agent Builder</Link></li>
-              </ul>
-            </div>
-
-            <div className="pt-2">
-              <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                Comparisons
-              </span>
-              <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Axios vs ChatGPT Enterprise</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Axios vs Microsoft 365 Copilot</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Axios vs Claude Enterprise</Link></li>
+                <li><Link href="/#platform" className="hover:text-black transition-colors block">Knowledge Discovery</Link></li>
+                <li><Link href="/#platform" className="hover:text-black transition-colors block">Grounded Intelligence</Link></li>
+                <li><Link href="/#platform" className="hover:text-black transition-colors block">Operational Intelligence</Link></li>
               </ul>
             </div>
           </div>
@@ -240,30 +174,11 @@ export function Footer() {
 
             <div>
               <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Content Hub</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Product Videos</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Guides</Link></li>
-                <li><Link href="/#customers" className="hover:text-black transition-colors block">Customer Stories</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Blog</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Events</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Webinars</Link></li>
-                <li><Link href="/api-docs" className="hover:text-black transition-colors block">Developers</Link></li>
-                <li><Link href="/contact" className="hover:text-black transition-colors block">Help Center</Link></li>
-                <li><Link href="/products/workforce-copilot" className="hover:text-black transition-colors block">Download Axios</Link></li>
-                <li><Link href="/resources" className="hover:text-black transition-colors block">Product Drops</Link></li>
-                <li><Link href="/contact" className="hover:text-black transition-colors block">Axiosverse Community</Link></li>
-              </ul>
-            </div>
-
-            <div className="pt-2">
-              <span className="text-[14px] font-bold text-neutral-900 uppercase tracking-wider block mb-3 font-mono text-[11px]">
-                Customers
-              </span>
-              <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
-                <li><Link href="/#customers" className="hover:text-black transition-colors block">Booking.com</Link></li>
-                <li><Link href="/#customers" className="hover:text-black transition-colors block">Zillow</Link></li>
-                <li><Link href="/#customers" className="hover:text-black transition-colors block">TIME</Link></li>
-                <li><Link href="/#customers" className="hover:text-black transition-colors block">Databricks</Link></li>
+                <li><Link href="/resources" className="hover:text-black transition-colors block">Architecture Guides</Link></li>
+                <li><Link href="/enterprise-context" className="hover:text-black transition-colors block">Context &amp; Retrieval</Link></li>
+                <li><Link href="/api-docs" className="hover:text-black transition-colors block">API Documentation</Link></li>
+                <li><Link href="/security" className="hover:text-black transition-colors block">Security Architecture</Link></li>
+                <li><Link href="/get-a-demo" className="hover:text-black transition-colors block">Request a Demo</Link></li>
               </ul>
             </div>
           </div>
@@ -276,11 +191,10 @@ export function Footer() {
 
             <ul className="space-y-2.5 text-[15px] text-neutral-600 font-sans">
               <li><Link href="/about" className="hover:text-black transition-colors block">About</Link></li>
+              <li><Link href="/story" className="hover:text-black transition-colors block">Story</Link></li>
+              <li><Link href="/culture" className="hover:text-black transition-colors block">Culture</Link></li>
               <li><Link href="/careers" className="hover:text-black transition-colors block">Careers</Link></li>
-              <li><Link href="/resources" className="hover:text-black transition-colors block">Newsroom</Link></li>
-              <li><Link href="/contact" className="hover:text-black transition-colors block">Referrals</Link></li>
-              <li><Link href="/contact" className="hover:text-black transition-colors block">Partners</Link></li>
-              <li><Link href="/security" className="hover:text-black transition-colors block">Trust Center</Link></li>
+              <li><Link href="/axios-on-axios" className="hover:text-black transition-colors block">Axios on Axios</Link></li>
               <li><Link href="/contact" className="hover:text-black transition-colors block">Contact Us</Link></li>
             </ul>
           </div>
@@ -289,7 +203,7 @@ export function Footer() {
 
         {/* Bottom Bar: Copyright & Legal Policies */}
         <div className="px-8 sm:px-10 lg:px-12 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] sm:text-[14px] text-neutral-500 font-sans bg-white">
-          <span>&copy; {new Date().getFullYear()} Axios Technologies, Inc. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Axios. All rights reserved.</span>
           <div className="flex items-center gap-6 sm:gap-8">
             <Link href="/privacy" className="hover:text-neutral-900 transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-neutral-900 transition-colors">Terms of Service</Link>

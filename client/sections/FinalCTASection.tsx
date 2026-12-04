@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, CheckCircle2, Lock, Zap, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck, CheckCircle2, Lock, Zap } from "lucide-react";
 import Link from "next/link";
 
 export function FinalCTASection() {
@@ -19,7 +19,6 @@ export function FinalCTASection() {
             viewport={{ once: true }}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border-subtle bg-bg-primary text-text-secondary text-xs font-mono font-medium mb-6 shadow-2xs"
           >
-            <Sparkles size={13} className="text-accent" />
             <span>DEPLOY IN DAYS, NOT QUARTERS</span>
           </motion.div>
 

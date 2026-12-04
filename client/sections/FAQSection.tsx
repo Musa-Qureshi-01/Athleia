@@ -15,51 +15,51 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
+    id: "faq-what-is-axios",
+    category: "Platform Overview",
+    question: "What is Axios and what problems is it built to solve?",
+    answer:
+      "Axios is an Enterprise and Industrial Work AI platform designed to connect fragmented organizational knowledge, technical specifications, P&ID documentation, maintenance history, and operational procedures into a unified, permission-aware intelligence layer.",
+  },
+  {
+    id: "faq-retrieval",
+    category: "Architecture & Retrieval",
+    question: "How does Axios retrieve and ground answers in company documents?",
+    answer:
+      "Axios uses a hybrid retrieval pipeline combining dense semantic vector search with BM25 exact keyword matching and Reciprocal Rank Fusion. Responses are synthesized from retrieved passages with explicit source citations pointing back to document names, sections, and pages.",
+  },
+  {
     id: "faq-permissions",
-    category: "Security & Permissions",
-    question: "How does Axios ensure employees only see information they are authorized to access?",
+    category: "Security & Access Control",
+    question: "How are organizational permissions and tenant boundaries enforced?",
     answer:
-      "Axios mirrors source permissions at the document, user, and group level in real time with sub-second (14ms) synchronization latency. Every query is evaluated through an active ACL filter before documents are passed to retrieval or synthesis, ensuring employees only ever see what they are authorized to access in source systems like Slack, Jira, Confluence, Google Drive, and SharePoint.",
+      "Organizational accounts are governed by WorkOS-backed identity authentication, Role-Based Access Control (RBAC), and Row-Level Security (RLS) tenant boundaries managed by the Axios Organizational Service so users only access resources within their authorized organization and role.",
   },
   {
-    id: "faq-training",
-    category: "Privacy & Data Retention",
-    question: "Does Axios train on our private company data or prompts?",
+    id: "faq-evaluation",
+    category: "Evaluation Preview",
+    question: "How does the Evaluation Preview (Sandbox) work?",
     answer:
-      "Never. Axios maintains a contractual zero-data-retention and zero-model-training guarantee. Your organizational knowledge, engineering documents, telemetry, and employee prompts are never stored, logged, or utilized to train foundation models or third-party LLMs.",
+      "Evaluation Preview provides an isolated sandbox workspace with bounded query quotas and separate session tokens. Evaluation accounts and public intake forms are stored separately from core organizational authentication and runtime tables.",
   },
   {
-    id: "faq-deployment",
-    category: "Deployment & Architecture",
-    question: "Can Axios be deployed inside our own isolated VPC or on-premises environment?",
+    id: "faq-industrial",
+    category: "Industrial & Engineering Use Cases",
+    question: "What industrial workflows does Axios focus on?",
     answer:
-      "Yes. Axios offers full deployment flexibility, including dedicated single-tenant SaaS, customer-managed VPC on AWS, Microsoft Azure, or Google Cloud, and air-gapped on-premises Kubernetes deployments for defense, healthcare, and critical industrial operations.",
+      "Axios focuses on engineering and asset knowledge discovery, maintenance diagnostics support, safety SOP and compliance review, and workforce assistance across industrial, manufacturing, energy, and technical operations teams.",
   },
   {
-    id: "faq-cost",
-    category: "Cost & Token Optimization",
-    question: "How does Axios achieve up to 60% savings on enterprise token costs?",
+    id: "faq-status",
+    category: "Current Availability",
+    question: "Which capabilities are available today vs. under active development?",
     answer:
-      "Axios utilizes a proprietary semantic vector cache and dynamic multi-model routing engine. Frequently requested knowledge queries are served directly from semantic cache with zero LLM inference calls, while tasks are automatically routed to optimal small language models for triage and frontier reasoning models for complex synthesis.",
-  },
-  {
-    id: "faq-connectors",
-    category: "Integrations & Connectors",
-    question: "What enterprise tools and data sources can Axios connect to?",
-    answer:
-      "Axios supports 100+ native enterprise connectors out of the box, including Slack, Microsoft Teams, Jira, GitHub, GitLab, Google Drive, Notion, Confluence, Salesforce, ServiceNow, SAP, and legacy industrial document archives including CAD schematics, multi-layer P&ID drawings, and OEM manuals.",
-  },
-  {
-    id: "faq-implementation",
-    category: "Time to Value",
-    question: "How long does a standard enterprise deployment take to go live?",
-    answer:
-      "Enterprise rollouts typically reach full operational deployment within 10 to 14 days. With Okta/Azure AD SCIM automated identity provisioning and out-of-the-box cloud connectors, initial teams can begin receiving verified grounded answers on day one.",
+      "The core microservice architecture—including the API Gateway, hybrid retrieval, grounded reasoning, document ingestion, knowledge graph, compliance, maintenance, and dual auth services—is implemented for local and evaluation environments, while broader third-party connectors and production cloud hosting are in active development.",
   },
 ];
 
 export function FAQSection() {
-  const [openId, setOpenId] = useState<string | null>("faq-permissions");
+  const [openId, setOpenId] = useState<string | null>("faq-what-is-axios");
 
   const toggleItem = (id: string) => {
     setOpenId(openId === id ? null : id);
@@ -71,14 +71,14 @@ export function FAQSection() {
         
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="text-[12px] font-mono font-bold text-[#1F45EC] uppercase tracking-wider block mb-3">
+          <span className="text-[12px] font-mono font-bold text-[#2c5252] uppercase tracking-wider block mb-3">
             Frequently Asked Questions
           </span>
           <h2 className="text-[32px] sm:text-[44px] lg:text-[50px] font-bold tracking-[-0.035em] text-neutral-900 leading-[1.1] font-sans">
-            Everything you need to know about deploying Axios.
+            Frequently asked questions about Axios.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed font-sans">
-            Clear answers on real-time permission mirroring, multi-model cost routing, VPC isolation, and connector architecture.
+            Straightforward answers on Axios&apos;s architecture, hybrid retrieval, organizational permissions, and Evaluation Preview.
           </p>
         </div>
 
@@ -138,14 +138,14 @@ export function FAQSection() {
         {/* Additional Questions Card */}
         <div className="mt-8 p-6 rounded-md border border-neutral-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <HelpCircle size={20} className="text-[#1F45EC] shrink-0" />
+            <HelpCircle size={20} className="text-[#2c5252] shrink-0" />
             <p className="text-sm font-medium text-neutral-800 font-sans">
               Have specific architecture, compliance, or security requirements?
             </p>
           </div>
           <Link
             href="/contact"
-            className="text-xs font-semibold text-[#1F45EC] hover:text-[#1538D4] inline-flex items-center gap-1 shrink-0"
+            className="text-xs font-semibold text-[#2c5252] hover:text-[#224141] inline-flex items-center gap-1 shrink-0"
           >
             Speak with an AI solutions architect <ArrowRight size={13} />
           </Link>

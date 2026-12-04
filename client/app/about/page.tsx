@@ -5,13 +5,13 @@ import Link from "next/link";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowRight, Sparkles, Shield, Database, Cpu, Layers } from "lucide-react";
+import { ArrowRight, Shield, Database, Cpu, Layers } from "lucide-react";
 
 export default function AboutPage() {
   const [activeTab, setActiveTab] = useState<"after" | "before">("after");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200">
                 <div>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1F45EC] block">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2c5252] block">
                     The Architecture Transformation
                   </span>
                   <h3 className="text-lg font-bold text-neutral-900 mt-1">
@@ -65,7 +65,7 @@ export default function AboutPage() {
                   <button
                     onClick={() => setActiveTab("after")}
                     className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                      activeTab === "after" ? "bg-[#1F45EC] text-white shadow-xs font-semibold" : "text-neutral-600 hover:text-black"
+                      activeTab === "after" ? "bg-[#2c5252] text-white shadow-xs font-semibold" : "text-neutral-600 hover:text-black"
                     }`}
                   >
                     With Axios (Context Graph)
@@ -105,17 +105,17 @@ export default function AboutPage() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="p-5 rounded-lg border border-emerald-200 bg-emerald-50/40 space-y-2">
                       <div className="text-xs font-mono font-bold uppercase text-emerald-700">Unified Graph</div>
-                      <h4 className="font-bold text-neutral-900 text-[15px]">275+ Native Connectors</h4>
+                      <h4 className="font-bold text-neutral-900 text-[15px]">Enterprise &amp; Technical Context</h4>
                       <p className="text-xs text-neutral-600 leading-relaxed">
-                        Continuous ingestion across Jira, GitHub, Slack, Drive, and internal databases into a single grounded knowledge graph.
+                        Connects engineering specifications, SOPs, maintenance logs, and organizational documentation into a structured knowledge graph.
                       </p>
                     </div>
 
                     <div className="p-5 rounded-lg border border-emerald-200 bg-emerald-50/40 space-y-2">
-                      <div className="text-xs font-mono font-bold uppercase text-emerald-700">Strict Provenance</div>
-                      <h4 className="font-bold text-neutral-900 text-[15px]">Sub-14ms ACL Validation</h4>
+                      <div className="text-xs font-mono font-bold uppercase text-emerald-700">Access Control</div>
+                      <h4 className="font-bold text-neutral-900 text-[15px]">Organizational RBAC &amp; RLS</h4>
                       <p className="text-xs text-neutral-600 leading-relaxed">
-                        Every token and search result enforces the user&apos;s real-time enterprise permissions. If you can&apos;t see the file, AI never sees it.
+                        Search and reasoning enforce organizational role boundaries and tenant isolation. If you don&apos;t have access, it stays restricted.
                       </p>
                     </div>
 
@@ -146,7 +146,7 @@ export default function AboutPage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/story"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F45EC] hover:text-[#1538D4] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c5252] hover:text-[#224141] transition-colors"
                 >
                   <span>Our founding story</span>
                   <ArrowRight size={13} />

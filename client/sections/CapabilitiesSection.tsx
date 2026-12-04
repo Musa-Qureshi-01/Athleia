@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { PLATFORM_SERVICES, CAPABILITIES } from "@/lib/constants";
-import { Cpu, Server, ShieldCheck, Activity, Search, Database, Bell, Wrench, Bot, Layers } from "lucide-react";
+import { Cpu, Server, ShieldCheck, Activity, Search, Database, Bell, Wrench, MessagesSquare, Layers } from "lucide-react";
 
 export function CapabilitiesSection() {
   const ref = useRef(null);
@@ -13,7 +13,7 @@ export function CapabilitiesSection() {
     switch (port) {
       case "8000": return Server;
       case "8008": return ShieldCheck;
-      case "8010": return Bot;
+      case "8010": return MessagesSquare;
       case "8006": return ShieldCheck;
       case "8007": return Wrench;
       case "8001": return Search;

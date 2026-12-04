@@ -20,7 +20,7 @@ export default function TermsOfServicePage() {
   ];
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#1F45EC]/15 selection:text-[#1F45EC]">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#2c5252]/15 selection:text-[#2c5252]">
       {/* Top Navigation */}
       <div>
         <Link
@@ -50,7 +50,7 @@ export default function TermsOfServicePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-xs sm:text-[13px]">
           {points.map((pt, i) => (
             <div key={i} className="flex items-start gap-2.5">
-              <span className="font-mono text-[11px] font-bold text-[#1F45EC] shrink-0 mt-0.5">
+              <span className="font-mono text-[11px] font-bold text-[#2c5252] shrink-0 mt-0.5">
                 {String(i + 1).padStart(2, "0")}.
               </span>
               <div>

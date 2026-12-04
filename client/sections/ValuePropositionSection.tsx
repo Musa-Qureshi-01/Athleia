@@ -1,98 +1,85 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { ArrowRight, CheckCircle2, Lock, Shield, Zap, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock, Shield, Zap } from "lucide-react";
 
-interface Pillar {
-  id: string;
-  title: string;
-  headline: string;
-  description: string;
-  iconType: "corners" | "grid" | "lock" | "lightning";
-  visualDetails: {
-    type: "graph" | "synthesis" | "acl" | "efficiency";
-    title: string;
-    badge: string;
-    content: any;
-  };
-}
-
-const PILLARS: Pillar[] = [
+const PILLARS = [
   {
     id: "context",
     title: "Context.",
-    headline: "Integrated across enterprise tools your business runs on.",
-    description: "Axios indexes your institutional memory across code, tickets, SOPs, and telemetry into a continuously synchronized knowledge graph with sub-second change data capture.",
+    headline: "Connect engineering documents, asset records, and operational SOPs.",
+    description: "Axios structures organizational memory across technical specifications, maintenance logs, and enterprise documents into a unified knowledge graph (illustrative model).",
     iconType: "corners",
     visualDetails: {
       type: "graph",
-      title: "Active Enterprise Knowledge Graph",
-      badge: "3.4B+ Enterprise Nodes",
+      title: "Illustrative Organizational Knowledge Graph",
+      badge: "Illustrative Sample",
       content: [
-        { label: "Engineering Architecture RFCs", type: "Google Docs / Confluence", color: "bg-blue-500" },
-        { label: "SEC-9021 Vulnerability Ticket", type: "Jira / GitHub Issues", color: "bg-indigo-500" },
-        { label: "Production Kubernetes Telemetry", type: "Prometheus / Datadog", color: "bg-emerald-500" },
-        { label: "SOC-2 Type II Audit Framework", type: "Compliance Engine", color: "bg-amber-500" },
-        { label: "Global Technical Lead Directory", type: "IAM Roles & Okta Directory", color: "bg-purple-500" },
+        { label: "Engineering Architecture & Design Specs", type: "Technical Docs", color: "bg-blue-500" },
+        { label: "Pump Station P&ID & Asset Relationships", type: "Equipment & P&IDs", color: "bg-indigo-500" },
+        { label: "Scheduled Maintenance & Inspection Logs", type: "Maintenance History", color: "bg-emerald-500" },
+        { label: "Safety Procedures & Regulatory Checklists", type: "Safety & Compliance", color: "bg-amber-500" },
+        { label: "Organizational Roles & Tenant Boundaries", type: "Access Control", color: "bg-purple-500" },
       ],
     },
   },
   {
     id: "intelligence",
     title: "Intelligence.",
-    headline: "The right model and level of reasoning for every task.",
-    description: "Every response is synthesized with exact citation provenance. Our hybrid retrieval engine cross-references queries against authoritative enterprise sources, eliminating hallucinations.",
+    headline: "Hybrid semantic and keyword retrieval with source attribution.",
+    description: "Every response is designed to pair dense vector search with exact keyword matching, grounding answers in retrieved organizational passages with explicit citations.",
     iconType: "grid",
     visualDetails: {
       type: "synthesis",
-      title: "Multi-Model Grounded Synthesis",
-      badge: "Zero-Hallucination Guardrails",
+      title: "Grounded Retrieval & Synthesis Pipeline",
+      badge: "Illustrative Architecture",
       content: [
-        { title: "Query Intent Deconstruction", status: "Semantic Vector & BM25 Hybrid Graph Search" },
-        { title: "Deterministic Document Retrieval", status: "Top 12 authoritative passages fetched across permissions" },
-        { title: "Cross-Reference Verification", status: "100% Citation Provenance Verified before generation" },
-        { title: "Model Inference Routing", status: "Optimal cost & latency frontier model dynamically selected" },
+        { title: "Query Intent Analysis", status: "Dense Semantic Vector + BM25 Keyword Hybrid Retrieval" },
+        { title: "Permission-Filtered Context", status: "Top relevant passages filtered by organizational role" },
+        { title: "Source Attribution", status: "Responses reference retrieved document sections and pages" },
+        { title: "Gateway Model Routing", status: "Requests routed through the central Axios AI Gateway" },
       ],
     },
   },
   {
     id: "permissions",
     title: "Permissions.",
-    headline: "Secure, permission-aware access built in from day one.",
-    description: "AI in the enterprise is only as good as its access controls. Axios mirrors permissions at the document, channel, and user level in real time. Employees only ever see what they are authorized to access.",
+    headline: "Organizational access control built into the core architecture.",
+    description: "Axios enforces multi-tenant isolation and Role-Based Access Control (RBAC) with Row-Level Security (RLS), alongside isolated Evaluation Sandboxes for previews.",
     iconType: "lock",
     visualDetails: {
       type: "acl",
-      title: "Real-Time Identity & ACL Gatekeeper",
-      badge: "14ms ACL Sync Latency",
+      title: "Organizational RBAC & Tenant Isolation",
+      badge: "Illustrative Policy View",
       content: [
-        { role: "Executive VP", access: "All Operations + Strategic Financials", status: "Allowed", statusColor: "text-emerald-700 bg-emerald-50" },
-        { role: "Staff Engineer", access: "Engineering Repos + Cluster Telemetry", status: "Allowed", statusColor: "text-emerald-700 bg-emerald-50" },
-        { role: "External Contractor", access: "Restricted to Assigned Ticket SEC-9021", status: "Sandboxed", statusColor: "text-amber-700 bg-amber-50" },
-        { role: "Unauthorized Scope", access: "Confidential Payroll & Compensation", status: "Blocked (403)", statusColor: "text-rose-700 bg-rose-50" },
+        { role: "Organization Admin", access: "Tenant configuration & organizational user directory", status: "Authorized", statusColor: "text-emerald-700 bg-emerald-50" },
+        { role: "Engineering Member", access: "Indexed technical specs, SOPs & maintenance records", status: "Authorized", statusColor: "text-emerald-700 bg-emerald-50" },
+        { role: "Evaluation account", access: "Private personal workspace", status: "Authenticated", statusColor: "text-amber-700 bg-amber-50" },
+        { role: "Cross-Tenant Request", access: "External organization records & private schemas", status: "Blocked (RLS)", statusColor: "text-rose-700 bg-rose-50" },
       ],
     },
   },
   {
     id: "efficiency",
     title: "Efficiency.",
-    headline: "Pre-connected enterprise context reduces token waste.",
-    description: "AI adoption is accelerating, but AI costs are accelerating faster. Axios uses semantic vector caching and multi-model task routing to slash token expenditure by up to 60% without sacrificing quality.",
+    headline: "Focused context retrieval instead of oversized, noisy prompts.",
+    description: "By retrieving only relevant passages before inference, Axios aims to reduce unnecessary context overhead while keeping technical answers concise and verifiable.",
     iconType: "lightning",
     visualDetails: {
       type: "efficiency",
-      title: "Dynamic Token Caching & Cost Routing",
-      badge: "19.6B+ Tokens Saved YTD",
+      title: "Focused Context Retrieval Architecture",
+      badge: "Design Principle",
       content: [
-        { label: "Semantic Cache Hit Rate", value: "48.2%", note: "Zero LLM inference calls required" },
-        { label: "Model Routing Strategy", value: "Smart Hybrid", note: "Fast SLM for triage, Frontier for deep reasoning" },
-        { label: "Monthly Compute Saved", value: "$42,800+", note: "Across 2,500 active enterprise seats" },
+        { label: "Retrieval Scope", value: "Top-K Chunks", note: "Passages ranked via Reciprocal Rank Fusion" },
+        { label: "Routing Layer", value: "API Gateway", note: "Rate limiting, retries & circuit breaking" },
+        { label: "Sandbox Mode", value: "Quota-Bounded", note: "Dedicated evaluation limits per session" },
       ],
     },
   },
-];
+] as const;
 
 export function ValuePropositionSection() {
   const [selectedId, setSelectedId] = useState<string>("context");
@@ -102,20 +89,20 @@ export function ValuePropositionSection() {
     <section id="problem-statement" className="border-t border-neutral-200 bg-white font-sans overflow-hidden">
       <div className="max-w-[1120px] mx-auto border-x border-neutral-200">
         
-        {/* Top Row: Left 3-Line Heading + Right Token Savings Card (Matches Reference Exactly) */}
+        {/* Top Row: Left Heading + Right Focused Retrieval Card */}
         <div className="px-6 sm:px-12 lg:px-16 xl:pl-20 py-12 sm:py-16 lg:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-10 lg:gap-14">
           
           {/* Left: 3-Tier Bold Statement */}
           <div className="max-w-2xl">
-            <h2 className="text-[34px] sm:text-[46px] lg:text-[54px] font-bold tracking-[-0.038em] leading-[1.08] text-neutral-900 font-sans">
-              <span className="block text-neutral-900">AI adoption is accelerating.</span>
-              <span className="block text-neutral-700">AI costs are accelerating faster.</span>
-              <span className="block text-neutral-500">Axios is built for enterprise scale.</span>
+            <h2 className="text-[34px] sm:text-[46px] lg:text-[52px] font-bold tracking-[-0.038em] leading-[1.08] text-neutral-900 font-sans">
+              <span className="block text-neutral-900">Intelligence should scale.</span>
+              <span className="block text-neutral-700">Complexity shouldn&apos;t.</span>
+              <span className="block text-neutral-500">Built for focused enterprise context.</span>
             </h2>
           </div>
 
-          {/* Right: Metric Card with Diagonal Hatch Pattern & Dotted Trend Curve */}
-          <div className="relative rounded-lg border border-neutral-200/90 overflow-hidden p-6 sm:p-7 w-full lg:w-[480px] shrink-0 bg-white shadow-xs">
+          {/* Right: Context Architecture Card with Diagonal Hatch Pattern & Dotted Trend Curve */}
+          <div className="relative rounded-lg border border-neutral-200/90 overflow-hidden p-6 sm:p-7 w-full lg:w-[460px] shrink-0 bg-white shadow-xs">
             {/* Fine Diagonal Hatch Pattern */}
             <div
               className="absolute inset-0 pointer-events-none"
@@ -126,7 +113,7 @@ export function ValuePropositionSection() {
             />
 
             <div className="relative z-10 flex flex-col justify-between min-h-[120px]">
-              {/* Black Rounded Square Icon with Token Waves */}
+              {/* Black Rounded Square Icon */}
               <div className="w-9 h-9 rounded-md bg-black text-white flex items-center justify-center shrink-0 shadow-xs mb-3">
                 <svg
                   width="20"
@@ -144,15 +131,18 @@ export function ValuePropositionSection() {
                 </svg>
               </div>
 
-              {/* Text Label + Big Numeral */}
+              {/* Focused Context Explanation */}
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
                 <div>
                   <p className="text-[13px] sm:text-[14px] text-neutral-600 font-normal font-sans leading-tight">
-                    Average token<br /> savings YTD:
+                    Context architecture:
                   </p>
+                  <div className="text-[20px] sm:text-[24px] font-bold text-neutral-900 tracking-[-0.02em] font-sans leading-snug mt-1">
+                    Targeted hybrid retrieval
+                  </div>
                 </div>
-                <div className="text-[34px] sm:text-[42px] font-bold text-neutral-900 tracking-[-0.03em] font-sans tabular-nums leading-none">
-                  19,600,506,465
+                <div className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider shrink-0">
+                  Vector + BM25
                 </div>
               </div>
             </div>
@@ -246,7 +236,7 @@ export function ValuePropositionSection() {
           <div className="max-w-4xl mx-auto rounded-lg border border-neutral-200/90 bg-white shadow-sm p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-neutral-100 gap-2">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F45EC] font-semibold block">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#2c5252] font-semibold block">
                   {activePillar.title} Architecture Explorer
                 </span>
                 <h4 className="text-base font-bold text-neutral-900 mt-0.5">
@@ -268,7 +258,7 @@ export function ValuePropositionSection() {
               >
                 {activePillar.visualDetails.type === "graph" && (
                   <div className="space-y-2.5">
-                    {activePillar.visualDetails.content.map((node: any, idx: number) => (
+                    {activePillar.visualDetails.content.map((node, idx) => (
                       <div
                         key={idx}
                         className="flex items-center justify-between p-3.5 rounded-md bg-neutral-50/80 border border-neutral-200/70 text-xs sm:text-[13px]"
@@ -287,7 +277,7 @@ export function ValuePropositionSection() {
 
                 {activePillar.visualDetails.type === "synthesis" && (
                   <div className="space-y-3">
-                    {activePillar.visualDetails.content.map((step: any, idx: number) => (
+                    {activePillar.visualDetails.content.map((step, idx) => (
                       <div
                         key={idx}
                         className="p-3.5 rounded-md bg-neutral-50/80 border border-neutral-200/70 flex items-start gap-3.5 text-xs sm:text-[13px]"
@@ -306,7 +296,7 @@ export function ValuePropositionSection() {
 
                 {activePillar.visualDetails.type === "acl" && (
                   <div className="space-y-2.5">
-                    {activePillar.visualDetails.content.map((row: any, idx: number) => (
+                    {activePillar.visualDetails.content.map((row, idx) => (
                       <div
                         key={idx}
                         className="p-3.5 rounded-md bg-neutral-50/80 border border-neutral-200/70 flex items-center justify-between text-xs sm:text-[13px]"
@@ -325,7 +315,7 @@ export function ValuePropositionSection() {
 
                 {activePillar.visualDetails.type === "efficiency" && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {activePillar.visualDetails.content.map((stat: any, idx: number) => (
+                    {activePillar.visualDetails.content.map((stat, idx) => (
                       <div
                         key={idx}
                         className="p-4 rounded-md bg-neutral-50/80 border border-neutral-200/70 flex flex-col justify-between"
@@ -348,12 +338,12 @@ export function ValuePropositionSection() {
               <span className="text-neutral-500 font-sans">
                 {activePillar.description}
               </span>
-              <a
+              <Link
                 href="/products/workforce-copilot"
-                className="font-medium text-[#1F45EC] hover:text-[#1538D4] inline-flex items-center gap-1 shrink-0 ml-4"
+                className="font-medium text-[#2c5252] hover:text-[#224141] inline-flex items-center gap-1 shrink-0 ml-4"
               >
                 Learn more <ArrowRight size={12} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

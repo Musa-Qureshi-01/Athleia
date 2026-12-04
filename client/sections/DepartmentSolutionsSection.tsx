@@ -2,19 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Code2,
-  TrendingUp,
-  DollarSign,
-  Users2,
-  Wrench,
-  Headphones,
-  Scale,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  Bot
-} from "lucide-react";
+import { Code2, TrendingUp, DollarSign, Users2, Wrench, Headphones, Scale, ArrowRight, CheckCircle2, MessagesSquare } from "lucide-react";
 
 interface Department {
   id: string;
@@ -122,8 +110,7 @@ export function DepartmentSolutionsSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#EEF1FF] text-[#1844EB] text-xs font-mono font-medium mb-4">
-            <Sparkles size={13} />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#ebf2f2] text-[#1844EB] text-xs font-mono font-medium mb-4">
             <span>SOLUTIONS BY DEPARTMENT</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-900 leading-[1.12] mb-5">
@@ -228,7 +215,7 @@ export function DepartmentSolutionsSection() {
                 
                 <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-neutral-100">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-md bg-[#EEF1FF] text-[#1844EB] flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-md bg-[#ebf2f2] text-[#1844EB] flex items-center justify-center">
                       <Icon size={16} />
                     </div>
                     <span className="text-xs font-bold text-neutral-900">
@@ -249,9 +236,9 @@ export function DepartmentSolutionsSection() {
                 </div>
 
                 {/* AI Synthesized Answer */}
-                <div className="p-4 bg-[#EEF1FF]/50 border border-blue-200/60 rounded-md text-xs sm:text-sm text-neutral-800 leading-relaxed mb-4">
+                <div className="p-4 bg-[#ebf2f2]/50 border border-blue-200/60 rounded-md text-xs sm:text-sm text-neutral-800 leading-relaxed mb-4">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-[#1844EB] mb-2 font-mono">
-                    <Bot size={14} />
+                    <MessagesSquare size={14} />
                     <span>SYNTHESIS WITH PERMISSION ENFORCEMENT</span>
                   </div>
                   {current.sampleAnswer}

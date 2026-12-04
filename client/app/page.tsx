@@ -17,7 +17,7 @@ import { PreFooterBanner } from "@/sections/PreFooterBanner";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       {/* 1. Top Announcement Bar */}
       <TopAnnouncementBar />
 

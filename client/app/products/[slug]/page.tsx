@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PRODUCT_SERVICES, ProductService } from "@/lib/enterprise-data";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Zap, Bot, Layers, Wrench, Search, Cpu } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Zap, Layers, Wrench, Search, Cpu } from "lucide-react";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;

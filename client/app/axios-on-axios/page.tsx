@@ -5,7 +5,7 @@ import Link from "next/link";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowRight, Sparkles, Terminal, CheckCircle2, GitPullRequest, MessageSquare, FileText } from "lucide-react";
+import { ArrowRight, Terminal, CheckCircle2, GitPullRequest, MessageSquare, FileText } from "lucide-react";
 
 const USE_CASES = [
   {
@@ -35,7 +35,7 @@ export default function AxiosOnAxiosPage() {
   const [activeIdx, setActiveIdx] = useState(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -84,7 +84,7 @@ export default function AxiosOnAxiosPage() {
                       key={i}
                       onClick={() => setActiveIdx(i)}
                       className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
-                        activeIdx === i ? "bg-[#1F45EC] text-white font-semibold" : "text-white/70 hover:text-white"
+                        activeIdx === i ? "bg-[#2c5252] text-white font-semibold" : "text-white/70 hover:text-white"
                       }`}
                     >
                       Case {i + 1}
@@ -145,7 +145,7 @@ export default function AxiosOnAxiosPage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/enterprise-context"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F45EC] hover:text-[#1538D4] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c5252] hover:text-[#224141] transition-colors"
                 >
                   <span>Explore Enterprise Context</span>
                   <ArrowRight size={13} />

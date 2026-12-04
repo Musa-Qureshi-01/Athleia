@@ -2,24 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Building2,
-  Stethoscope,
-  Cpu,
-  ShoppingBag,
-  Factory,
-  Briefcase,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Radio,
-  FileSearch,
-  Sparkles,
-  Layers,
-  Wrench,
-  Search
-} from "lucide-react";
+import { Building2, Stethoscope, Cpu, ShoppingBag, Factory, Briefcase, ArrowRight, ShieldCheck, CheckCircle2, Radio, FileSearch, BookOpen, History, GitBranch, Layers, Wrench, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AxiosMark } from "@/components/ui/AxiosMark";
 
 interface IndustryTab {
   id: string;
@@ -47,261 +32,220 @@ interface IndustryTab {
 
 const INDUSTRIES: IndustryTab[] = [
   {
-    id: "financial",
-    name: "Financial Services",
-    icon: Building2,
-    heading: "Axios connects compliance policies, investment charters, and market filings for instant regulatory clearance.",
-    features: [
-      {
-        icon: ShieldCheck,
-        text: "Enforce strict role-based isolation of material non-public information (MNPI) across teams",
-      },
-      {
-        icon: FileSearch,
-        text: "Validate investment memos and syndicate allocations against internal fund covenants in real time",
-      },
-      {
-        icon: Sparkles,
-        text: "Synthesize cross-border regulatory policy updates with exact source audit provenance",
-      },
-    ],
-    testimonial: {
-      quote: "Axios has accelerated regulatory audit preparation and investment mandate verification across 34 jurisdictions.",
-      author: "Chief Compliance Officer",
-      role: "Tier-1 Asset Management Firm",
-    },
-    demo: {
-      query: "Verify if Fund VIII can participate in the mezzanine debt syndication for Apex Holdings under Basel III covenants.",
-      outputTitle: "Mandate Clearance Verified",
-      outputSummary: "Under Section 4.2 of Fund VIII Investment Charter, mezzanine allocations are capped at 15% of NAV ($142M currently available). No conflict detected with Syndicate Rule 8.4.",
-      affectedRoles: ["Investment Committee", "Risk Management", "Legal Counsel"],
-      actionItems: [
-        "Confirm remaining allocation limit within 48-hour syndication window",
-        "Generate automated FINRA 2210 compliance clearance packet",
-      ],
-      citations: [
-        { name: "Fund_VIII_Charter_Amended.pdf", app: "Veeva Vault" },
-        { name: "Apex_Holdings_Covenant_Termsheet.docx", app: "SharePoint" },
-      ],
-    },
-  },
-  {
-    id: "healthcare",
-    name: "Healthcare & Life Sciences",
-    icon: Stethoscope,
-    heading: "Axios unifies clinical trials, regulatory protocols, and patient safety data with HIPAA-grade compliance.",
-    features: [
-      {
-        icon: ShieldCheck,
-        text: "Automate PHI/PII redaction across electronic health records and trial master files",
-      },
-      {
-        icon: FileSearch,
-        text: "Cross-reference inclusion/exclusion criteria across active oncology and rare disease protocols",
-      },
-      {
-        icon: Sparkles,
-        text: "Accelerate IND and 510(k) submission drafts with verified scientific citations",
-      },
-    ],
-    testimonial: {
-      quote: "Our clinical researchers query years of trial history in seconds without leaving our validated enterprise environment.",
-      author: "VP of Clinical Operations",
-      role: "Global Biotech Enterprise",
-    },
-    demo: {
-      query: "Analyze hepatic safety exclusion criteria across all ongoing Phase II and Phase III oncology protocols.",
-      outputTitle: "Cross-Protocol Hepatic Safety Analysis",
-      outputSummary: "Identified 6 active protocols with uniform exclusion threshold: ALT/AST > 2.5x ULN (or > 5x ULN in patients with liver metastases). Protocol NCT04812 includes specific bilirubin safeguards.",
-      affectedRoles: ["Principal Investigators", "Trial Safety Board", "Regulatory Affairs"],
-      actionItems: [
-        "Standardize AST/ALT monitoring intervals across trial sites",
-        "Distribute updated patient screening checklist to clinical monitors",
-      ],
-      citations: [
-        { name: "Protocol_NCT04812_Amend3.pdf", app: "Box" },
-        { name: "Biomarker_Hepatic_Safety_Panel.xlsx", app: "Benchling" },
-      ],
-    },
-  },
-  {
-    id: "retail",
-    name: "Retail",
-    icon: ShoppingBag,
-    heading: "Axios links supplier contracts, merchandising plans, and logistics telemetry for agile omnichannel execution.",
-    features: [
-      {
-        icon: Radio,
-        text: "Detect supply chain SLA breaches and automated vendor penalty terms across distribution centers",
-      },
-      {
-        icon: FileSearch,
-        text: "Search visual planograms and merchandising directives instantly for field teams",
-      },
-      {
-        icon: Sparkles,
-        text: "Resolve inventory discrepancies between ERP and regional warehouse management systems",
-      },
-    ],
-    testimonial: {
-      quote: "Axios eliminates communication silos between store operations and regional logistics hubs during peak season.",
-      author: "Head of Omnichannel Operations",
-      role: "National Retailer",
-    },
-    demo: {
-      query: "Review supplier penalty terms for cold-chain dairy deliveries exceeding 4-hour transit delays across Midwest fulfillment centers.",
-      outputTitle: "Supplier SLA Penalty Analysis",
-      outputSummary: "Under Supplier Master Agreement #441 (Section 9.3), transit delays over 4 hours forfeit demurrage and incur a 2.5% invoice deduction per incident. Notice must be filed within 48 hours.",
-      affectedRoles: ["Logistics Operations", "Procurement Leads", "Store Managers"],
-      actionItems: [
-        "File automated demurrage credit notification to Vendor #441",
-        "Re-route backup refrigerated inventory from Chicago DC",
-      ],
-      citations: [
-        { name: "Midwest_Dairy_Master_Contract_2025.pdf", app: "SAP Ariba" },
-        { name: "ColdChain_Telemetry_Nov.csv", app: "Snowflake" },
-      ],
-    },
-  },
-  {
-    id: "technology",
-    name: "Technology",
-    icon: Cpu,
-    heading: "Axios synchronizes architecture RFCs, code repos, and production incident runbooks in real time.",
-    features: [
-      {
-        icon: Radio,
-        text: "Perform semantic code and PR review search linked directly to architectural decisions",
-      },
-      {
-        icon: Wrench,
-        text: "Instantly retrieve targeted mitigation playbooks during P0/P1 production incidents",
-      },
-      {
-        icon: Sparkles,
-        text: "Accelerate engineer onboarding by answering systems questions with verified internal links",
-      },
-    ],
-    testimonial: {
-      quote: "Our engineers resolve on-call incidents 42% faster because Axios brings the exact runbook to the engineer immediately.",
-      author: "VP of Engineering",
-      role: "High-Growth Cloud Platform",
-    },
-    demo: {
-      query: "Why did payment-service circuit breaker trip during the 02:00 UTC batch run, and what is the mitigation runbook?",
-      outputTitle: "Incident Triage & Mitigation",
-      outputSummary: "Circuit breaker tripped due to timeout spikes in Postgres replica pool during automated ledger reconciliation. Runbook #104: flush connection pool and temporarily throttle worker concurrency to 50%.",
-      affectedRoles: ["On-Call SRE", "Payments Core Engineering", "Database Administrators"],
-      actionItems: [
-        "Execute Runbook #104 pool flush script",
-        "Scale read replicas before 04:00 UTC secondary batch",
-      ],
-      citations: [
-        { name: "RFC-218-Payment-Circuit-Breakers.md", app: "GitHub" },
-        { name: "Runbook-104-Postgres-Mitigation.pdf", app: "Confluence" },
-      ],
-    },
-  },
-  {
-    id: "industrials",
-    name: "Industrials",
+    id: "industrial-manufacturing",
+    name: "Industrial & Manufacturing",
     icon: Factory,
-    heading: "Axios connects engineering specs, maintenance history, and operational data to keep complex workflows moving.",
+    heading: "Axios connects engineering specs, P&ID schematics, and maintenance history for plant and reliability teams.",
     features: [
       {
         icon: Radio,
-        text: "Connect operations, engineering, and maintenance context for faster decisions",
+        text: "Unify operations, engineering, and maintenance documentation in one searchable layer",
       },
       {
         icon: FileSearch,
-        text: "Troubleshoot issues, pull the right specs and procedures, and coordinate response during disruptions",
+        text: "Locate equipment isolation procedures, valve specs, and revision notes with citations",
       },
       {
-        icon: Sparkles,
-        text: "Capture institutional knowledge so best practices get reused across teams",
+        icon: BookOpen,
+        text: "Preserve institutional troubleshooting knowledge across shifts and facilities",
       },
     ],
     testimonial: {
-      quote: "Axios has put advanced AI that's easy to use into the hands of our engineering teams and plant operators, saving thousands of hours per month.",
-      author: "Director of Reliability Engineering",
-      role: "Global Industrial Operations",
+      quote: "Designed for manufacturing and process environments where technicians need exact procedure references rather than generic summaries.",
+      author: "Operational Focus",
+      role: "Plant & Reliability Workflows",
     },
     demo: {
-      query: "Summarize the latest technical change, identify who it affects, and outline what each team needs to do next.",
+      query: "Summarize Engineering Change Order ECO-8842 for valve MOV-401 and outline required calibration checks.",
       outputTitle: "Engineering Change Order ECO-8842 Summary",
-      outputSummary: "Upgraded digital electro-pneumatic positioner on high-pressure steam valve (MOV-401). Setpoint pressure tolerance narrowed from ±5% to ±1.5% to prevent thermal cavitation.",
-      affectedRoles: ["Plant Operations", "Instrumentation Specialists", "Reliability Engineering"],
+      outputSummary: "Illustrative workflow: Electro-pneumatic positioner update on high-pressure steam valve (MOV-401), narrowing setpoint tolerance from ±5% to ±1.5%.",
+      affectedRoles: ["Plant Operations", "Instrumentation", "Reliability Engineering"],
       actionItems: [
-        "Calibrate 4-20mA loop signaling on DCS rack 3B before shift transition",
-        "Sign off amended maintenance SOP-P401 in OpenText Documentum",
-        "Verify dual-sensor fail-safe interlock status on SCADA console",
+        "Verify 4-20mA loop calibration on DCS rack 3B before shift transition",
+        "Review amended maintenance SOP-P401 with shift supervisor",
       ],
       citations: [
-        { name: "PID-Drawing-Steam-Unit4-RevE.dwg", app: "AutoCAD Vault" },
-        { name: "Maintenance_SOP_P401_Amended.pdf", app: "OpenText" },
-        { name: "Fisher_Positioner_DVC6200_Manual.pdf", app: "Box" },
+        { name: "PID-Drawing-Steam-Unit4-RevE.pdf", app: "Engineering Specs" },
+        { name: "Maintenance_SOP_P401_Amended.pdf", app: "SOP Repository" },
       ],
     },
   },
   {
-    id: "consulting",
-    name: "Consulting",
-    icon: Briefcase,
-    heading: "Axios mobilizes firm-wide intellectual property, past pitch decks, and benchmark databases while safeguarding client confidentiality.",
+    id: "energy-utilities",
+    name: "Energy & Utilities",
+    icon: Cpu,
+    heading: "Axios helps grid, generation, and utility operators query asset manuals, outage runbooks, and safety procedures.",
     features: [
       {
         icon: ShieldCheck,
-        text: "Deliver cross-client air-gapped isolation with zero data leakage guarantees",
+        text: "Scope technical and grid documentation strictly by organizational role and facility boundary",
       },
       {
         icon: FileSearch,
-        text: "Generate proposal drafts with verified client capability citations and metrics",
+        text: "Search substation schematics, relay settings, and OEM equipment manuals using hybrid retrieval",
       },
       {
-        icon: Sparkles,
-        text: "Transfer engagement methodologies and financial models without starting from scratch",
+        icon: History,
+        text: "Surface relevant historical incident notes alongside current standard operating procedures",
       },
     ],
     testimonial: {
-      quote: "Our partners assemble complex RFP proposals in a fraction of the time with full confidence in client sanitization.",
-      author: "Senior Partner",
-      role: "Global Strategy Advisory",
+      quote: "Built to bridge field operations manuals, substation specifications, and regulatory compliance documentation.",
+      author: "Operational Focus",
+      role: "Generation & Grid Operations",
     },
     demo: {
-      query: "Retrieve past cloud migration frameworks for tier-1 European banks including typical phase timelines and cost-optimization benchmarks.",
-      outputTitle: "Cloud Migration Architecture Framework",
-      outputSummary: "Found 4 past engagements (2023-2025). The standard 3-phase cloud transformation framework achieved a median 31% reduction in run-rate compute costs over 18 months.",
-      affectedRoles: ["Engagement Partner", "Cloud Practice Lead", "Technical Architect"],
+      query: "Retrieve isolation boundary steps and pressure thresholds for Cooling Water Station 101 Pump P-101A.",
+      outputTitle: "Pump Station Isolation Context",
+      outputSummary: "Illustrative workflow: Centrifugal Pump P-101A is monitored by Pressure Transmitter PT-101 (150 PSI operating suction pressure) with isolation boundary at Valve VLV-302.",
+      affectedRoles: ["Control Room Operators", "Field Maintenance", "Safety Officer"],
       actionItems: [
-        "Import sanitized FinOps benchmark charts into client pitch deck",
-        "Schedule architecture review with EMEA transformation lead",
+        "Confirm lock-out/tag-out boundary at Valve VLV-302",
+        "Verify PT-101 pressure reading prior to maintenance clearance",
       ],
       citations: [
-        { name: "Cloud_Transformation_Playbook_v3.pptx", app: "Google Drive" },
-        { name: "FinOps_Benchmark_Database_Q2.xlsx", app: "Internal Hub" },
+        { name: "PND-4012_PUMP_STATION_PID.pdf", app: "P&ID Archive" },
+        { name: "SOP-804_Boiler_Feed_Manual.pdf", app: "Operations SOP" },
+      ],
+    },
+  },
+  {
+    id: "engineering-maintenance",
+    name: "Engineering & Maintenance",
+    icon: Wrench,
+    heading: "Axios connects asset relationships, inspection logs, and design specifications for faster root-cause triage.",
+    features: [
+      {
+        icon: Radio,
+        text: "Map parent-child asset hierarchies, components, and linked technical manuals",
+      },
+      {
+        icon: FileSearch,
+        text: "Cross-reference recurring vibration or thermal fault notes against OEM tolerances",
+      },
+      {
+        icon: GitBranch,
+        text: "Trace design changes and architecture specs back to the originating engineering document",
+      },
+    ],
+    testimonial: {
+      quote: "Connects asset knowledge graphs with maintenance history so engineers spend less time hunting through folders.",
+      author: "Operational Focus",
+      role: "Asset & Reliability Engineering",
+    },
+    demo: {
+      query: "Check prior bearing inspection notes and OEM alignment tolerances for Turbine Compressor C-302.",
+      outputTitle: "Compressor C-302 Maintenance Context",
+      outputSummary: "Illustrative workflow: Retrieved 2 prior inspection entries noting bearing housing checks and OEM shaft alignment specification tolerances.",
+      affectedRoles: ["Mechanical Reliability", "Rotating Equipment Lead", "Maintenance Planner"],
+      actionItems: [
+        "Inspect coupling alignment against OEM tolerance table in Section 4.1",
+        "Log updated inspection notes in maintenance work order",
+      ],
+      citations: [
+        { name: "C302_Compressor_OEM_Manual.pdf", app: "Asset Library" },
+        { name: "Q3_Rotating_Equipment_Log.md", app: "Maintenance" },
+      ],
+    },
+  },
+  {
+    id: "safety-compliance",
+    name: "Safety & Compliance",
+    icon: ShieldCheck,
+    heading: "Axios supports safety audits and policy reviews with source-attributed guidance and tenant isolation.",
+    features: [
+      {
+        icon: ShieldCheck,
+        text: "Enforce organizational RBAC and Row-Level Security across sensitive compliance documents",
+      },
+      {
+        icon: FileSearch,
+        text: "Compare internal SOPs against regulatory checklists with section-level provenance",
+      },
+      {
+        icon: ShieldCheck,
+        text: "Keep evaluation sandboxes strictly isolated from production organizational records",
+      },
+    ],
+    testimonial: {
+      quote: "Designed to keep human safety reviewers in control with verifiable document citations and strict access boundaries.",
+      author: "Operational Focus",
+      role: "HSE & Compliance Review",
+    },
+    demo: {
+      query: "Compare cooling water maintenance SOP-P401 against annual hydrostatic relief valve inspection checklist.",
+      outputTitle: "SOP Compliance Review Summary",
+      outputSummary: "Illustrative workflow: SOP-P401 references the 1.1x design MAWP relief valve test threshold; two documentation sign-off fields require annual supervisor attestation.",
+      affectedRoles: ["HSE Compliance Lead", "Plant Manager", "Quality Assurance"],
+      actionItems: [
+        "Confirm annual hydrostatic test record is attached to SOP-P401",
+        "Route updated checklist for safety supervisor sign-off",
+      ],
+      citations: [
+        { name: "SOP-804_Pressure_Safety_Checklist.pdf", app: "Compliance" },
+        { name: "Maintenance_SOP_P401_Amended.pdf", app: "Safety SOPs" },
+      ],
+    },
+  },
+  {
+    id: "enterprise-operations",
+    name: "Enterprise Operations",
+    icon: Briefcase,
+    heading: "Axios brings internal policies, technical documentation, and onboarding knowledge into one governed workspace.",
+    features: [
+      {
+        icon: ShieldCheck,
+        text: "Separate organizational tenant data cleanly with WorkOS-backed authentication",
+      },
+      {
+        icon: FileSearch,
+        text: "Answer cross-functional operational questions grounded in approved internal docs",
+      },
+      {
+        icon: Layers,
+        text: "Provide an isolated Evaluation Preview for teams assessing Axios before rollout",
+      },
+    ],
+    testimonial: {
+      quote: "Unifies engineering, operations, and internal documentation workflows under a single permission-aware interface.",
+      author: "Operational Focus",
+      role: "Cross-Functional Teams",
+    },
+    demo: {
+      query: "Summarize onboarding architecture overview for the Axios API Gateway and retrieval pipeline.",
+      outputTitle: "Platform Architecture Brief",
+      outputSummary: "Illustrative workflow: Traffic enters via the Central API Gateway (rate limiting, circuit breaking) and routes to hybrid Retrieval and grounded Reasoning services.",
+      affectedRoles: ["Platform Engineering", "IT Administration", "Operations Lead"],
+      actionItems: [
+        "Review role permissions in Organizational Service configuration",
+        "Verify evaluation sandbox boundaries before inviting pilot reviewers",
+      ],
+      citations: [
+        { name: "System_Architecture_&_Design_Specification.pdf", app: "Engineering" },
+        { name: "Gateway_Routing_Reference.md", app: "Platform Docs" },
       ],
     },
   },
 ];
 
 export function IndustrySolutionsSection() {
-  const [activeTab, setActiveTab] = useState<string>("industrials");
-  const current = INDUSTRIES.find((ind) => ind.id === activeTab) || INDUSTRIES[4];
+  const [activeTab, setActiveTab] = useState<string>("industrial-manufacturing");
+  const current = INDUSTRIES.find((ind) => ind.id === activeTab) || INDUSTRIES[0];
 
   return (
-    <section id="industries" className="bg-white border-t border-neutral-200 font-sans overflow-hidden scroll-mt-10">
-      <div className="max-w-[1120px] mx-auto border-x border-neutral-200 px-6 sm:px-12 lg:px-16 xl:pl-20 py-16 sm:py-20 lg:py-24">
+    <section id="industries" className="bg-white border-t border-neutral-200 font-sans overflow-hidden scroll-mt-16">
+      <div className="max-w-[1120px] mx-auto border-x border-neutral-200 px-6 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-12">
         
-        {/* Section Headline matching Reference Screenshot */}
-        <div className="mb-10 sm:mb-12">
-          <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] font-bold tracking-[-0.035em] text-neutral-900 leading-[1.1] font-sans">
+        {/* Section Headline */}
+        <div className="mb-5 sm:mb-6">
+          <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold tracking-[-0.035em] text-neutral-900 leading-[1.1] font-sans">
             Enterprise AI that speaks your industry&apos;s language.
           </h2>
         </div>
 
         {/* Industry Tabs Bar with Clean Hairline Underline */}
-        <div className="border-b border-neutral-200 mb-10 sm:mb-14 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-8 sm:gap-12 min-w-[680px]">
+        <div className="border-b border-neutral-200 mb-6 sm:mb-7 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-6 sm:gap-9 min-w-[640px]">
             {INDUSTRIES.map((ind) => {
               const isActive = activeTab === ind.id;
               return (
@@ -309,15 +253,15 @@ export function IndustrySolutionsSection() {
                   key={ind.id}
                   onClick={() => setActiveTab(ind.id)}
                   className={cn(
-                    "pb-3.5 text-[15px] sm:text-[16px] font-medium transition-colors relative cursor-pointer whitespace-nowrap",
-                    isActive ? "text-[#1F45EC]" : "text-neutral-500 hover:text-neutral-900"
+                    "pb-2.5 text-[14px] sm:text-[15px] font-medium transition-colors relative cursor-pointer whitespace-nowrap",
+                    isActive ? "text-[#2c5252]" : "text-neutral-500 hover:text-neutral-900"
                   )}
                 >
                   {ind.name}
                   {isActive && (
                     <motion.div
                       layoutId="industryTabUnderline"
-                      className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1F45EC]"
+                      className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#2c5252]"
                     />
                   )}
                 </button>
@@ -326,28 +270,28 @@ export function IndustrySolutionsSection() {
           </div>
         </div>
 
-        {/* 2-Column Responsive Layout matching Screenshot 5 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* 2-Column Responsive Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
-          {/* Left Column: Context Card + Testimonial Card (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Left Column: Context Card + Focus Card (5 cols) */}
+          <div className="lg:col-span-5 space-y-4">
             
             {/* Main Value Proposition Card */}
-            <div className="rounded-lg border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs">
-              <h3 className="text-[22px] sm:text-[26px] font-bold text-neutral-900 leading-[1.25] tracking-tight font-sans mb-8">
+            <div className="rounded-md border border-neutral-200/90 bg-white p-5 sm:p-6 shadow-xs">
+              <h3 className="text-[18px] sm:text-[20px] font-bold text-neutral-900 leading-[1.25] tracking-tight font-sans mb-4">
                 {current.heading}
               </h3>
 
               {/* 3 Bullet Features */}
-              <div className="space-y-6 divide-y divide-neutral-100">
+              <div className="space-y-3.5 divide-y divide-neutral-100">
                 {current.features.map((feat, idx) => {
                   const Icon = feat.icon;
                   return (
-                    <div key={idx} className={cn("flex items-start gap-4", idx > 0 && "pt-6")}>
-                      <div className="w-8 h-8 rounded-md bg-neutral-50 border border-neutral-200/80 flex items-center justify-center shrink-0 text-neutral-800 shadow-2xs mt-0.5">
-                        <Icon size={16} />
+                    <div key={idx} className={cn("flex items-start gap-3", idx > 0 && "pt-3.5")}>
+                      <div className="w-7 h-7 rounded-md bg-neutral-50 border border-neutral-200/80 flex items-center justify-center shrink-0 text-neutral-800 shadow-2xs mt-0.5">
+                        <Icon size={14} />
                       </div>
-                      <p className="text-[14px] sm:text-[15px] text-neutral-700 leading-relaxed font-sans">
+                      <p className="text-[13px] sm:text-[13.5px] text-neutral-700 leading-snug font-sans">
                         {feat.text}
                       </p>
                     </div>
@@ -356,12 +300,12 @@ export function IndustrySolutionsSection() {
               </div>
             </div>
 
-            {/* Testimonial Quote Box */}
-            <div className="rounded-lg border border-neutral-200/90 bg-[#FAFBFD] p-6 sm:p-8">
-              <p className="text-[14px] sm:text-[15px] text-neutral-700 italic leading-relaxed font-serif">
+            {/* Operational Focus Box */}
+            <div className="rounded-md border border-neutral-200/90 bg-[#FAFBFD] p-4 sm:p-5">
+              <p className="text-[13px] text-neutral-700 italic leading-relaxed font-serif">
                 &ldquo;{current.testimonial.quote}&rdquo;
               </p>
-              <div className="mt-4 pt-3 border-t border-neutral-200/60 flex items-center justify-between text-xs font-sans">
+              <div className="mt-2.5 pt-2 border-t border-neutral-200/60 flex items-center justify-between text-xs font-sans">
                 <span className="font-bold text-neutral-900">{current.testimonial.author}</span>
                 <span className="text-neutral-500">{current.testimonial.role}</span>
               </div>
@@ -370,11 +314,11 @@ export function IndustrySolutionsSection() {
           </div>
 
           {/* Right Column: Interactive Live Simulation Box (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="rounded-lg border border-neutral-200/90 bg-white shadow-md overflow-hidden flex flex-col">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="rounded-md border border-neutral-200/90 bg-white shadow-md overflow-hidden flex flex-col">
               
               {/* Top: 3D Fluid Ribbon Graphic Header with Search Bar */}
-              <div className="relative min-h-[140px] sm:min-h-[160px] flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-gradient-to-r from-[#1746ED] via-[#8637EB] to-[#EA5E8F]">
+              <div className="relative min-h-[100px] sm:min-h-[112px] flex items-center justify-center p-3.5 sm:p-4 overflow-hidden bg-gradient-to-r from-[#2c5252] via-[#8637EB] to-[#EA5E8F]">
                 <img
                   src="/hero-fluid-ribbon.png"
                   alt="Axios Fluid Ribbon"
@@ -385,10 +329,10 @@ export function IndustrySolutionsSection() {
                 <div className="absolute inset-0 bg-black/15 pointer-events-none" />
 
                 {/* Central Floating Search Pill */}
-                <div className="relative z-10 w-full max-w-[620px] bg-white/95 backdrop-blur-md rounded-md sm:rounded-lg shadow-xl border border-white/80 p-3.5 sm:p-4 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 overflow-hidden">
-                    <span className="text-neutral-400 font-medium text-lg leading-none">+</span>
-                    <span className="text-[13px] sm:text-[14px] text-neutral-800 font-sans truncate">
+                <div className="relative z-10 w-full max-w-[620px] bg-white/95 backdrop-blur-md rounded-md shadow-xl border border-white/80 p-3 sm:p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 overflow-hidden">
+                    <span className="text-neutral-400 font-medium text-base leading-none">+</span>
+                    <span className="text-[12.5px] sm:text-[13px] text-neutral-800 font-sans truncate">
                       {current.demo.query}
                     </span>
                   </div>
@@ -401,46 +345,44 @@ export function IndustrySolutionsSection() {
               </div>
 
               {/* Bottom: Generated Live AI Answer & Actions */}
-              <div className="p-6 sm:p-8 bg-[#FAFBFD]/60 flex-1">
+              <div className="p-4 sm:p-5 bg-[#FAFBFD]/60 flex-1">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
+                    exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2 }}
-                    className="space-y-6"
+                    className="space-y-4"
                   >
                     {/* Header */}
-                    <div className="flex items-center justify-between border-b border-neutral-200/70 pb-4">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-6 h-6 rounded-full overflow-hidden bg-[#1F45EC] p-0.5">
-                          <img src="/icon.png" alt="Axios" className="w-full h-full object-contain" />
-                        </div>
-                        <h4 className="text-[15px] font-bold text-neutral-900 font-sans">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-neutral-200/70 pb-3">
+                      <div className="flex min-w-0 items-start gap-2">
+                        <AxiosMark size={26} badge />
+                        <h4 className="min-w-0 break-words text-[14px] font-bold text-neutral-900 font-sans">
                           {current.demo.outputTitle}
                         </h4>
                       </div>
-                      <span className="text-[11px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                        Zero-Hallucination Verified
+                      <span className="text-[10.5px] font-mono font-medium text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded-md border border-neutral-200">
+                        Illustrative Workflow Preview
                       </span>
                     </div>
 
                     {/* Summary Text */}
-                    <p className="text-[14px] text-neutral-700 leading-relaxed font-sans bg-white p-4 rounded-md border border-neutral-200/80 shadow-2xs">
+                    <p className="text-[13px] text-neutral-700 leading-relaxed font-sans bg-white p-3 rounded-md border border-neutral-200/80 shadow-2xs">
                       {current.demo.outputSummary}
                     </p>
 
                     {/* Affected Roles Grid */}
                     <div>
-                      <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider block mb-2 font-semibold">
+                      <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5 font-semibold">
                         Impacted Roles &amp; Teams
                       </span>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {current.demo.affectedRoles.map((role, rIdx) => (
                           <span
                             key={rIdx}
-                            className="px-3 py-1 rounded-md bg-neutral-100 text-neutral-800 text-[12px] font-medium font-sans border border-neutral-200"
+                            className="px-2.5 py-0.5 rounded-md bg-neutral-100 text-neutral-800 text-[11.5px] font-medium font-sans border border-neutral-200"
                           >
                             {role}
                           </span>
@@ -450,16 +392,16 @@ export function IndustrySolutionsSection() {
 
                     {/* Action Items Checklist */}
                     <div>
-                      <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider block mb-2 font-semibold">
-                        Automated Action Checklist
+                      <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5 font-semibold">
+                        Suggested Next Steps
                       </span>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         {current.demo.actionItems.map((act, aIdx) => (
                           <div
                             key={aIdx}
-                            className="flex items-center gap-2.5 text-[13px] text-neutral-800 bg-white p-2.5 rounded-md border border-neutral-200/70 font-sans"
+                            className="flex items-center gap-2 text-[12.5px] text-neutral-800 bg-white p-2 rounded-md border border-neutral-200/70 font-sans"
                           >
-                            <CheckCircle2 size={15} className="text-[#1F45EC] shrink-0" />
+                            <CheckCircle2 size={14} className="text-[#2c5252] shrink-0" />
                             <span>{act}</span>
                           </div>
                         ))}
@@ -468,16 +410,16 @@ export function IndustrySolutionsSection() {
 
                     {/* Citations / Provenance */}
                     <div className="pt-2 border-t border-neutral-200/70 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2 text-neutral-500 font-mono text-[11px]">
+                      <div className="flex items-center gap-2 text-neutral-500 font-mono text-[10.5px] flex-wrap">
                         <span>Citations:</span>
                         {current.demo.citations.map((cite, cIdx) => (
-                          <span key={cIdx} className="underline text-neutral-700 hover:text-black cursor-pointer">
+                          <span key={cIdx} className="underline text-neutral-700">
                             {cite.name} ({cite.app})
                           </span>
                         ))}
                       </div>
-                      <span className="text-[11px] font-mono text-neutral-400">
-                        Latency: 1.2s
+                      <span className="text-[10.5px] font-mono text-neutral-400 shrink-0">
+                        Illustrative sample
                       </span>
                     </div>
                   </motion.div>

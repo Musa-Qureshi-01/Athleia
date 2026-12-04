@@ -4,7 +4,7 @@ import Link from "next/link";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowRight, Sparkles, Shield, GitCommit, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Shield, GitCommit, CheckCircle2 } from "lucide-react";
 
 const MILESTONES = [
   {
@@ -14,19 +14,19 @@ const MILESTONES = [
   },
   {
     year: "2024",
-    title: "Building the Live Knowledge Graph",
-    desc: "We engineered a distributed ingestion pipeline that doesn't just index text—it maps the relationships between people, projects, and permissions across 275+ enterprise applications with sub-14ms ACL evaluation.",
+    title: "Building the Knowledge & Asset Graph",
+    desc: "We designed a modular ingestion and retrieval pipeline that pairs hybrid vector + BM25 search with structured relationships across engineering specs, assets, and organizational roles.",
   },
   {
     year: "2026",
-    title: "The Agentic Substrate for Global Teams",
-    desc: "Axios powers autonomous workforce copilots and cross-department workflows for leading enterprises. Employees find verified truth in seconds; autonomous agents execute with full governance.",
+    title: "Enterprise & Industrial Work AI",
+    desc: "Axios unifies workforce assistance, technical document intelligence, maintenance context, and isolated evaluation sandboxes behind a governed API gateway.",
   },
 ];
 
 export default function StoryPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -64,7 +64,7 @@ export default function StoryPage() {
 
             {/* Transformation Milestones */}
             <div className="mt-12 pt-8 border-t border-neutral-200">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1F45EC] block mb-6">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2c5252] block mb-6">
                 The Journey &amp; Architecture Evolution
               </span>
 
@@ -72,11 +72,11 @@ export default function StoryPage() {
                 {MILESTONES.map((m, i) => (
                   <div
                     key={i}
-                    className="p-6 rounded-md border border-neutral-200/90 bg-[#FAFBFD] shadow-xs space-y-3 relative group hover:border-[#1F45EC]/40 transition-colors"
+                    className="p-6 rounded-md border border-neutral-200/90 bg-[#FAFBFD] shadow-xs space-y-3 relative group hover:border-[#2c5252]/40 transition-colors"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-[#1F45EC]">{m.year}</span>
-                      <div className="w-2 h-2 rounded-full bg-[#1F45EC]/60 group-hover:scale-125 transition-transform" />
+                      <span className="font-mono text-sm font-bold text-[#2c5252]">{m.year}</span>
+                      <div className="w-2 h-2 rounded-full bg-[#2c5252]/60 group-hover:scale-125 transition-transform" />
                     </div>
                     <h3 className="text-base font-bold text-neutral-900 leading-snug">{m.title}</h3>
                     <p className="text-xs text-neutral-600 leading-relaxed">{m.desc}</p>
@@ -99,7 +99,7 @@ export default function StoryPage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/culture"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F45EC] hover:text-[#1538D4] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c5252] hover:text-[#224141] transition-colors"
                 >
                   <span>Our culture &amp; values</span>
                   <ArrowRight size={13} />

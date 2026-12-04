@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { PRODUCT_SERVICES, ProductService } from "@/lib/enterprise-data";
-import { ArrowLeft, ArrowRight, Bot, ShieldCheck, Wrench, Layers, Search, Cpu, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessagesSquare, ShieldCheck, Wrench, Layers, Search, Cpu, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ServicesShowcaseSection() {
@@ -13,7 +13,7 @@ export function ServicesShowcaseSection() {
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
-      case "Bot": return Bot;
+      case "MessagesSquare": return MessagesSquare;
       case "ShieldCheck": return ShieldCheck;
       case "Wrench": return Wrench;
       case "Layers": return Layers;

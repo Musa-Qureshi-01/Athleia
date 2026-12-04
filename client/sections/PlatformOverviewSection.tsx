@@ -2,22 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Network,
-  BrainCircuit,
-  Bot,
-  Laptop,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-  Search,
-  Sparkles,
-  GitBranch,
-  FileCode,
-  Terminal,
-  MessageSquare,
-  Globe
-} from "lucide-react";
+import { Network, Workflow, MessagesSquare, Laptop, CheckCircle2, ArrowRight, ShieldCheck, Search, GitBranch, FileCode, Terminal, MessageSquare, Globe } from "lucide-react";
 
 interface PlatformPillar {
   id: string;
@@ -95,7 +80,7 @@ const PILLARS: PlatformPillar[] = [
       "Scores document freshness, authoritative ownership, and organizational trust tiers",
       "Dynamic intent classification routes queries to the optimal underlying model"
     ],
-    icon: BrainCircuit,
+    icon: Workflow,
     mockup: {
       badge: "SEMANTIC KNOWLEDGE GRAPH",
       header: "Context Resolution & Entity Disambiguation Engine",
@@ -141,7 +126,7 @@ const PILLARS: PlatformPillar[] = [
       "Pre-built agents for engineering triage, customer support, IT ticketing, and sales prep",
       "Deterministic tool calling with verifiable execution audit traces"
     ],
-    icon: Bot,
+    icon: MessagesSquare,
     mockup: {
       badge: "AUTONOMOUS WORKFLOW EXECUTION",
       header: "Multi-Step Enterprise Agent Action Plan",
@@ -165,7 +150,7 @@ const PILLARS: PlatformPillar[] = [
               <span>Step 2: Cross-checked 14 encryption controls with CISO policy</span>
             </div>
             <div className="flex items-center gap-2.5 p-2 bg-accent/10 border border-accent/30 rounded text-xs text-text-primary font-medium">
-              <Bot size={14} className="text-accent shrink-0 animate-spin" />
+              <MessagesSquare size={14} className="text-accent shrink-0" />
               <span>Step 3: Creating Jira ticket SEC-4091 with signed audit PDF...</span>
             </div>
           </div>
@@ -195,7 +180,7 @@ const PILLARS: PlatformPillar[] = [
             <div className="p-3 bg-bg-secondary rounded-lg border border-border-subtle flex flex-col items-center">
               <MessageSquare size={18} className="text-accent mb-1.5" />
               <span className="text-xs font-semibold text-text-primary">Slack / Teams</span>
-              <span className="text-[10px] font-mono text-emerald-600 mt-0.5">Active Bot</span>
+              <span className="text-[10px] font-mono text-emerald-600 mt-0.5">Active assistant</span>
             </div>
             <div className="p-3 bg-bg-secondary rounded-lg border border-border-subtle flex flex-col items-center">
               <Globe size={18} className="text-accent mb-1.5" />
@@ -232,7 +217,6 @@ export function PlatformOverviewSection() {
         {/* Section Header */}
         <div className="max-w-3xl mb-16 lg:mb-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border-subtle bg-bg-primary text-text-secondary text-xs font-mono font-medium mb-4 shadow-2xs">
-            <Sparkles size={14} className="text-accent" />
             <span>HOW AXIOS WORKS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-text-primary leading-[1.12] mb-5">

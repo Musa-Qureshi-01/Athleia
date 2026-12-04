@@ -4,7 +4,7 @@ import Link from "next/link";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowRight, ShieldCheck, Heart, Sparkles, Target, Zap } from "lucide-react";
+import { ArrowRight, ShieldCheck, Heart, Target, Zap } from "lucide-react";
 
 const PRINCIPLES = [
   {
@@ -35,7 +35,7 @@ const PRINCIPLES = [
 
 export default function CulturePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -68,13 +68,13 @@ export default function CulturePage() {
               {PRINCIPLES.map((p) => (
                 <div
                   key={p.num}
-                  className="p-6 sm:p-7 rounded-md border border-neutral-200/90 bg-[#FAFBFD] shadow-xs hover:border-[#1F45EC]/40 transition-all space-y-4 group"
+                  className="p-6 sm:p-7 rounded-md border border-neutral-200/90 bg-[#FAFBFD] shadow-xs hover:border-[#2c5252]/40 transition-all space-y-4 group"
                 >
                   <div className="flex items-center justify-between border-b border-neutral-200/70 pb-3">
-                    <span className="font-mono text-xs font-bold text-[#1F45EC]">
+                    <span className="font-mono text-xs font-bold text-[#2c5252]">
                       Principle {p.num}
                     </span>
-                    <div className="w-2 h-2 rounded-full bg-[#1F45EC]/40 group-hover:bg-[#1F45EC] transition-colors" />
+                    <div className="w-2 h-2 rounded-full bg-[#2c5252]/40 group-hover:bg-[#2c5252] transition-colors" />
                   </div>
 
                   <h3 className="text-lg font-bold text-neutral-900 tracking-tight">
@@ -109,7 +109,7 @@ export default function CulturePage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/careers"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F45EC] hover:text-[#1538D4] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c5252] hover:text-[#224141] transition-colors"
                 >
                   <span>Explore open positions</span>
                   <ArrowRight size={13} />

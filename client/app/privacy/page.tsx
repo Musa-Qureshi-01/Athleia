@@ -7,20 +7,20 @@ export default function PrivacyPolicyPage() {
   const points = [
     { title: "Zero Customer Data Retention", desc: "Axios never retains customer search queries or document contents for foundation model training." },
     { title: "Isolated Data Perimeters", desc: "Every customer operates within a dedicated tenant sandbox with cryptographically isolated data boundaries." },
-    { title: "End-to-End Encryption", desc: "All data in transit is encrypted using TLS 1.3, and at rest with AES-256 using customer-managed KMS keys." },
-    { title: "Real-Time Access Control", desc: "Permissions mirror your identity provider (WorkOS, Okta, Azure AD) with sub-second change propagation." },
-    { title: "No External Training Corpora", desc: "Customer documents, tickets, and code repositories are never exposed to public or third-party LLMs." },
-    { title: "Automated Data Minimization", desc: "Ephemeral indexing caches automatically expire and purge after evaluation or workspace termination." },
-    { title: "Role-Based Row-Level Security", desc: "Queries execute strictly under the caller's authorized enterprise role (RLS enforced at database layer)." },
-    { title: "Complete Audit Ledger", desc: "Every data access, retrieval, and inference request is recorded with tamper-proof SHA-256 audit hashes." },
-    { title: "Strict PHI & PII Redaction", desc: "Sensitive personal identifiers and health records are automatically masked before reasoning execution." },
-    { title: "Data Sovereignty & Localization", desc: "Enterprise deployments support on-premise VPCs, private AWS GovCloud, or sovereign geographic boundaries." },
-    { title: "Right to Immediate Erasure", desc: "Organizations can trigger complete data eradication with verifiable cryptographic deletion receipts." },
-    { title: "Compliance Oversight", desc: "Continuous automated monitoring against global privacy standards including GDPR, CCPA, and HIPAA." },
+    { title: "Transport & Storage Security", desc: "Traffic and persisted data rely on standard TLS transport and managed database encryption controls." },
+    { title: "Organizational Access Control", desc: "Identity and workspace access are governed by WorkOS-backed authentication and role-based permissions." },
+    { title: "No Public Model Training", desc: "Organizational documents and evaluation prompts are kept within your configured environment." },
+    { title: "Personal accounts", desc: "Personal account data and public intake forms are stored separately from organizational records." },
+    { title: "Role-Based Row-Level Security", desc: "Queries execute under the caller's authorized organizational role and tenant boundary." },
+    { title: "Gateway Observability", desc: "API Gateway middleware logs request identifiers and enforces rate limits across microservices." },
+    { title: "Data Minimization", desc: "Public intake forms collect only the contact details submitted for demos, careers, or inquiries." },
+    { title: "Tenant Separation", desc: "Multi-tenant organizational boundaries prevent cross-organization data visibility." },
+    { title: "Account & Session Termination", desc: "Users and administrators can clear active sessions or request removal of evaluation records." },
+    { title: "Governance Roadmap", desc: "Privacy and data-handling controls continue to evolve toward enterprise compliance standards." },
   ];
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#1F45EC]/15 selection:text-[#1F45EC]">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#2c5252]/15 selection:text-[#2c5252]">
       {/* Top Navigation */}
       <div>
         <Link
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-xs sm:text-[13px]">
           {points.map((pt, i) => (
             <div key={i} className="flex items-start gap-2.5">
-              <span className="font-mono text-[11px] font-bold text-[#1F45EC] shrink-0 mt-0.5">
+              <span className="font-mono text-[11px] font-bold text-[#2c5252] shrink-0 mt-0.5">
                 {String(i + 1).padStart(2, "0")}.
               </span>
               <div>

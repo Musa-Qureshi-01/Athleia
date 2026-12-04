@@ -7,20 +7,20 @@ export default function SecurityCompliancePage() {
   const points = [
     { title: "Physical & Logical VPC Isolation", desc: "Axios deploys inside customer-dedicated VPCs or air-gapped on-premise industrial plant hardware." },
     { title: "Zero Model Training Retention", desc: "Models process prompts in memory with zero persistence, zero cache leakage, and zero weights retraining." },
-    { title: "Cryptographic KMS Key Control", desc: "Customers manage their own root encryption keys with instant revocation control via AWS KMS or Azure Vault." },
-    { title: "Sub-Second Permission Mirroring", desc: "Access control lists (ACLs) synchronize continuously with corporate Active Directory, Okta, and WorkOS." },
-    { title: "Deterministic Citation Provenance", desc: "Every generated insight includes verifiable links to source documents, avoiding ungrounded hallucinations." },
-    { title: "Granular Role-Based Access (RBAC)", desc: "Enforces strict principle of least privilege across administrators, engineers, operators, and auditors." },
-    { title: "Continuous Threat Monitoring", desc: "24/7 automated intrusion detection, rate limiting, DDoS mitigation, and anomalous access alerts." },
-    { title: "Automated PHI / PII Redaction", desc: "Data pre-processing pipelines automatically strip sensitive personal and medical identifiers before reasoning." },
-    { title: "Tamper-Proof Audit Logging", desc: "Every user query, file upload, and agent operation is signed into an append-only cryptographic ledger." },
-    { title: "Container & Code Vulnerability Scans", desc: "Continuous SAST/DAST code scanning and container verification before production deployment." },
-    { title: "Emergency Plant Isolation Runbooks", desc: "Instant kill-switch functionality to disconnect plant networks and isolate telemetry streams on demand." },
-    { title: "Independent Security Attestation", desc: "Architecture aligned with AICPA SOC 2 Type II, FedRAMP, NIST CSF, and HIPAA healthcare standards." },
+    { title: "WorkOS Identity Layer", desc: "Organizational authentication integrates with WorkOS SSO, AuthKit, and corporate email/OTP flows." },
+    { title: "Tenant-Scoped RLS Policies", desc: "Row-Level Security boundaries isolate organizational records so tenants cannot access cross-org data." },
+    { title: "Source-Attributed Reasoning", desc: "Generated responses link back to retrieved document sections and pages for human verification." },
+    { title: "Granular Role-Based Access (RBAC)", desc: "Enforces role-based permissions across organizational administrators, engineers, and members." },
+    { title: "Gateway Rate Limiting & Resilience", desc: "Central API Gateway enforces per-window rate limits, circuit breakers, and security headers." },
+    { title: "Isolated Personal workspace", desc: "Personal sessions use a separate WorkOS application and account-specific usage limits." },
+    { title: "Form & Runtime Separation", desc: "Public demo, career, and contact tables have zero foreign keys to core auth or runtime tables." },
+    { title: "Password & OTP Hashing", desc: "Corporate credentials and verification codes are hashed prior to database persistence." },
+    { title: "Human-in-the-Loop Review", desc: "Industrial and safety workflows are designed to assist qualified engineers, not bypass human sign-off." },
+    { title: "Security & Compliance Roadmap", desc: "Formal third-party security attestations and production hardening are planned for future milestones." },
   ];
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#1F45EC]/15 selection:text-[#1F45EC]">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#FAF8F5] text-neutral-900 font-sans flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none selection:bg-[#2c5252]/15 selection:text-[#2c5252]">
       {/* Top Navigation */}
       <div>
         <Link
@@ -50,7 +50,7 @@ export default function SecurityCompliancePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-xs sm:text-[13px]">
           {points.map((pt, i) => (
             <div key={i} className="flex items-start gap-2.5">
-              <span className="font-mono text-[11px] font-bold text-[#1F45EC] shrink-0 mt-0.5">
+              <span className="font-mono text-[11px] font-bold text-[#2c5252] shrink-0 mt-0.5">
                 {String(i + 1).padStart(2, "0")}.
               </span>
               <div>

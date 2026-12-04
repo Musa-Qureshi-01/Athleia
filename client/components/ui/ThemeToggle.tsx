@@ -1,32 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+function subscribe(fn: () => void) {
+  window.addEventListener("axios-theme-changed", fn);
+  return () => window.removeEventListener("axios-theme-changed", fn);
+}
+
+function getTheme() {
+  const saved = localStorage.getItem("axios-theme");
+  return saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
-
+  const theme = useSyncExternalStore(subscribe, getTheme, () => null);
   useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("axios-theme");
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    const initial = (saved as "light" | "dark") || preferred;
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
-
+    if (theme) document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
   const toggle = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("axios-theme", next);
+    localStorage.setItem("axios-theme", theme === "light" ? "dark" : "light");
+    window.dispatchEvent(new Event("axios-theme-changed"));
   };
 
-  if (!mounted) {
+  if (!theme) {
     return <div className={cn("w-8 h-8", className)} />;
   }
 

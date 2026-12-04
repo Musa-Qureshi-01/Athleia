@@ -12,7 +12,7 @@ export function TopAnnouncementBar() {
   return (
     <aside
       aria-label="Announcement"
-      className="text-white text-[13px] sm:text-[14px] min-h-[44px] py-2.5 px-6 relative z-50 border-b border-white/10 font-sans tracking-tight flex items-center bg-[#02072F]"
+      className="text-white text-[13px] sm:text-[14px] min-h-[44px] py-2.5 px-6 relative z-50 border-b border-white/10 font-sans tracking-tight flex items-center bg-[#244242]"
       style={{
         backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px)",
         backgroundSize: "16px 16px",
@@ -20,13 +20,13 @@ export function TopAnnouncementBar() {
     >
       <div className="max-w-[1120px] w-full mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 pr-6 sm:pr-8 text-center text-xs sm:text-[13.5px] leading-normal">
         <span className="font-normal text-white/95">
-          Release 2026.3: Multi-format P&amp;ID schematic ingestion, vibration telemetry anomaly correlation, and automated regulatory compliance auditing.
+          Explore Axios search and source-grounded answers in your personal workspace.
         </span>
         <Link
-          href="/products/workforce-copilot"
+          href="/login"
           className="inline-flex items-center gap-1 font-medium text-white underline underline-offset-4 hover:text-white/80 transition-colors whitespace-nowrap group shrink-0"
         >
-          <span>See what&apos;s new</span>
+          <span>Open your personal workspace</span>
           <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

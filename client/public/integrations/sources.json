@@ -1,0 +1,18 @@
+{
+  "google-workspace": "https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_20dp.png",
+  "slack": "https://a.slack-edge.com/9cc0056/img/icons/favicon-32.png",
+  "jira": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/jira/jira-original.svg",
+  "confluence": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/confluence/confluence-original.svg",
+  "github": "https://github.githubassets.com/favicons/favicon.svg",
+  "notion": "https://www.notion.com/front-static/shared/logos/block-sticker.svg",
+  "granola": "https://www.granola.ai/favicon/favicon-96x96.png",
+  "fireflies": "https://fireflies.ai/icon.png?icon.3227koqampzl_.png",
+  "glean": "https://cdn.prod.website-files.com/6127a84dfe068e153ef20572/67189bfac8da27b3a70ddd93_256%20x%20256%20Glean%20Favicon.png",
+  "context7": "https://context7.com/favicon.ico",
+  "mem0": "https://framerusercontent.com/images/2ys67ADJdvcyGmQnhp8vKWSq8.svg",
+  "mysql": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg",
+  "snowflake": "https://www.vectorlogo.zone/logos/snowflake/snowflake-icon.svg",
+  "postgresql": "https://www.postgresql.org/favicon.ico",
+  "deepwiki": "https://www.google.com/s2/favicons?domain=deepwiki.com&sz=64",
+  "apple": "https://www.apple.com/favicon.ico"
+}

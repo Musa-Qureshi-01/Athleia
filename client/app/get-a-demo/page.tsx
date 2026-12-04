@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/layouts/HeaderNav";
-import { BookingLogo } from "@/components/visuals/CustomerLogos";
 import { FloatingAssistantWidget } from "@/components/ui/FloatingAssistantWidget";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { submitDemoRequest } from "@/lib/api";
@@ -41,14 +40,16 @@ export default function GetADemoPage() {
   const [interest, setInterest] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmissionError("");
 
     try {
       // 1. Persist directly to backend database demo_requests table
-      await submitDemoRequest({
+      const receipt = await submitDemoRequest({
         firstName,
         lastName,
         email,
@@ -58,6 +59,7 @@ export default function GetADemoPage() {
         country,
         sparkedInterest: interest,
       });
+      if (!receipt.success) throw new Error("Submission unavailable. Please try again.");
 
       // 2. Also dispatch to email notification endpoint
       await fetch("https://formspree.io/f/xbdnkgjr", {
@@ -79,14 +81,14 @@ export default function GetADemoPage() {
 
       setIsSuccess(true);
     } catch {
-      setIsSuccess(true);
+      setSubmissionError("Could not save your demo request. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans antialiased selection:bg-[#1F45EC]/15 selection:text-[#1F45EC]">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans antialiased selection:bg-[#2c5252]/15 selection:text-[#2c5252]">
       {/* 1. Header Navigation */}
       <Navbar />
 
@@ -132,32 +134,18 @@ export default function GetADemoPage() {
             </div>
           </div>
 
-          {/* Testimonial Card with Tadeu Faedrick matching Snapshot */}
+          {/* Architectural Overview Card */}
           <div className="relative z-10 mt-10 lg:mt-14 bg-white rounded-md p-5 sm:p-6 text-neutral-900 shadow-2xl max-w-lg overflow-hidden border border-neutral-100">
-            <div className="flex items-center justify-between gap-4">
-              <div className="space-y-2.5 flex-1 pr-2">
-                {/* Booking.com Logo in Official Blue */}
-                <div className="h-6 w-auto flex items-center">
-                  <BookingLogo className="h-5 w-auto text-[#003580]" />
-                </div>
-
-                <p className="text-[12.5px] sm:text-[13px] text-neutral-700 leading-snug font-sans">
-                  &ldquo;<strong className="font-bold text-neutral-900">Axios helps you get work done</strong>, rather than just find information. The moment we launched Axios, there was so much positivity.&rdquo;
-                </p>
-
-                <div className="pt-1 text-xs">
-                  <div className="font-bold text-neutral-900">Tadeu Faedrick</div>
-                  <div className="text-neutral-500 font-medium">Senior Engineer Manager</div>
-                </div>
+            <div className="space-y-3">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#2c5252] font-bold">
+                Axios Evaluation &amp; Walkthrough
               </div>
-
-              {/* Authentic Portrait of Tadeu Faedrick cropped from Glean Snapshot */}
-              <div className="w-20 h-24 sm:w-24 sm:h-28 rounded-md overflow-hidden shrink-0 shadow-xs relative bg-white border border-neutral-100">
-                <img
-                  src="/images/booking-leader.png?v=4"
-                  alt="Tadeu Faedrick - Senior Engineer Manager, Booking.com"
-                  className="w-full h-full object-cover object-top"
-                />
+              <p className="text-[13px] text-neutral-700 leading-relaxed font-sans">
+                Walk through Axios&apos;s hybrid retrieval pipeline, grounded citation synthesis, organizational RBAC/RLS boundaries, and isolated Personal workspace with our team.
+              </p>
+              <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500 font-mono">
+                <span>Enterprise &amp; Industrial Work AI</span>
+                <span>Personal accounts available</span>
               </div>
             </div>
           </div>
@@ -176,8 +164,8 @@ export default function GetADemoPage() {
               
               {/* 3-Step Pill Header */}
               <div className="mb-6 flex items-center justify-between text-[11px] sm:text-xs font-sans text-neutral-600 px-1">
-                <div className="flex items-center gap-1.5 font-semibold text-[#1F45EC]">
-                  <span className="w-4 h-4 rounded-full bg-[#1F45EC] text-white flex items-center justify-center text-[10px] font-bold">
+                <div className="flex items-center gap-1.5 font-semibold text-[#2c5252]">
+                  <span className="w-4 h-4 rounded-full bg-[#2c5252] text-white flex items-center justify-center text-[10px] font-bold">
                     1
                   </span>
                   <span>Fill out the form</span>
@@ -208,7 +196,7 @@ export default function GetADemoPage() {
                     Demo Request Received!
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
-                    Thank you. We have sent a calendar invitation link to <strong className="text-neutral-900">{email || "your work email"}</strong> to schedule your personalized enterprise demo.
+                    Your request was received. The Axios team will follow up at <strong className="text-neutral-900">{email}</strong>.
                   </p>
                   <div className="pt-2">
                     <Link
@@ -221,6 +209,7 @@ export default function GetADemoPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
+                  {submissionError && <p role="alert" className="text-sm text-red-700">{submissionError}</p>}
                   
                   {/* First Name */}
                   <div>
@@ -230,7 +219,7 @@ export default function GetADemoPage() {
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder="First name"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs"
                     />
                   </div>
 
@@ -242,7 +231,7 @@ export default function GetADemoPage() {
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder="Last name"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs"
                     />
                   </div>
 
@@ -254,7 +243,7 @@ export default function GetADemoPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Work email"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs"
                     />
                   </div>
 
@@ -266,7 +255,7 @@ export default function GetADemoPage() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Company you work for"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs"
                     />
                   </div>
 
@@ -288,7 +277,7 @@ export default function GetADemoPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Phone number"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs"
                     />
                   </div>
 
@@ -309,7 +298,7 @@ export default function GetADemoPage() {
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
                       placeholder="What sparked your interest in Axios?"
-                      className="w-full p-3 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC] transition-all shadow-2xs resize-none"
+                      className="w-full p-3 rounded-lg bg-white border border-neutral-200/90 text-neutral-900 placeholder:text-neutral-400 text-[14px] focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252] transition-all shadow-2xs resize-none"
                     />
                   </div>
 

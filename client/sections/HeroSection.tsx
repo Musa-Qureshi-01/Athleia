@@ -3,15 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  SlidersHorizontal,
-  Bot,
-  FileText,
-  AudioLines,
-  MoreHorizontal,
-  LayoutDashboard,
-  ArrowRight,
-} from "lucide-react";
+import { SlidersHorizontal, MessagesSquare, FileText, AudioLines, MoreHorizontal, PanelsTopLeft, ArrowRight } from "lucide-react";
 import { useAuthSession } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -40,12 +32,13 @@ const SEARCH_QUERIES = [
 
 export function HeroSection() {
   const { isAuthenticated } = useAuthSession();
-  const [displayText, setDisplayText] = useState("");
   const [queryIndex, setQueryIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [charIndex, setCharIndex] = useState(0);
   const [hasSearched, setHasSearched] = useState(false);
   const [customInput, setCustomInput] = useState<string | null>(null);
+
+  const displayText = customInput ?? SEARCH_QUERIES[queryIndex].substring(0, charIndex);
 
   // Typewriter effect simulation matching Glean's live demo
   useEffect(() => {
@@ -55,7 +48,6 @@ export function HeroSection() {
     let timer: NodeJS.Timeout;
 
     if (!isDeleting && charIndex <= currentTarget.length) {
-      setDisplayText(currentTarget.substring(0, charIndex));
       timer = setTimeout(() => {
         setCharIndex((prev) => prev + 1);
       }, 38); // Natural human keystroke speed
@@ -65,13 +57,14 @@ export function HeroSection() {
         setIsDeleting(true);
       }, 3000);
     } else if (isDeleting && charIndex > 0) {
-      setDisplayText(currentTarget.substring(0, charIndex));
       timer = setTimeout(() => {
         setCharIndex((prev) => prev - 1);
       }, 16); // Fast backspace
     } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setQueryIndex((prev) => (prev + 1) % SEARCH_QUERIES.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setQueryIndex((prev) => (prev + 1) % SEARCH_QUERIES.length);
+      }, 0);
     }
 
     return () => clearTimeout(timer);
@@ -79,7 +72,6 @@ export function HeroSection() {
 
   const handleManualInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCustomInput(e.target.value);
-    setDisplayText(e.target.value);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -101,18 +93,17 @@ export function HeroSection() {
             transition={{ duration: 0.35 }}
             className="text-[14px] sm:text-[15.5px] font-normal text-[#666666] tracking-tight mb-4 font-sans"
           >
-            Enterprise AI that understands your company
+            Enterprise AI that understands your company.
           </motion.p>
 
-          {/* Main Tagline: Guaranteed 2-line structure with extended horizontal width per user request */}
+          {/* Main Tagline */}
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.05 }}
-            className="text-[28px] sm:text-[36px] md:text-[42px] lg:text-[48px] xl:text-[50px] font-semibold text-neutral-900 tracking-[-0.035em] leading-[1.14] mb-8 font-display max-w-[1140px] mx-auto"
+            className="text-[28px] sm:text-[36px] md:text-[42px] lg:text-[46px] xl:text-[48px] font-semibold text-neutral-900 tracking-[-0.035em] leading-[1.14] mb-8 font-display max-w-[1040px] mx-auto"
           >
-            <span className="block md:whitespace-nowrap">An intelligence layer for organizational knowledge</span>
-            <span className="block md:whitespace-nowrap text-neutral-900">and industrial operations.</span>
+            An intelligence layer connecting organizational knowledge, engineering context and industrial operations.
           </motion.h1>
 
           {/* Primary Action Button: Boxy CTA with healthy roundness directly below headline */}
@@ -125,16 +116,16 @@ export function HeroSection() {
             {isAuthenticated ? (
               <Link
                 href="/workspace"
-                className="h-11 px-7 rounded-lg text-[14.5px] font-semibold bg-[#1F45EC] hover:bg-[#1538D4] text-white shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center cursor-pointer gap-2"
+                className="h-11 px-7 rounded-lg text-[14.5px] font-semibold bg-[#2c5252] hover:bg-[#224141] text-white shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center cursor-pointer gap-2"
               >
-                <LayoutDashboard size={16} />
+                <PanelsTopLeft size={16} strokeWidth={1.75} aria-hidden="true" />
                 <span>Go to Dashboard</span>
                 <ArrowRight size={15} />
               </Link>
             ) : (
               <Link
                 href="/get-a-demo"
-                className="h-11 px-7 rounded-lg text-[14.5px] font-semibold bg-[#1F45EC] hover:bg-[#1538D4] text-white shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center cursor-pointer"
+                className="h-11 px-7 rounded-lg text-[14.5px] font-semibold bg-[#2c5252] hover:bg-[#224141] text-white shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center cursor-pointer"
               >
                 Get a demo
               </Link>
@@ -175,7 +166,7 @@ export function HeroSection() {
                     placeholder="Ask anything across your company's tools..."
                   />
                   {customInput === null && (
-                    <span className="inline-block w-0.5 h-4 bg-[#1F45EC] ml-0.5 animate-pulse shrink-0" />
+                    <span className="inline-block w-0.5 h-4 bg-[#2c5252] ml-0.5 animate-pulse shrink-0" />
                   )}
                 </div>
 
@@ -230,7 +221,7 @@ export function HeroSection() {
                 </div>
 
                 <div className="text-[10px] sm:text-[10.5px] font-mono text-neutral-400 hidden md:block">
-                  275+ enterprise connectors
+                  Illustrative ecosystem targets
                 </div>
               </div>
 
@@ -245,9 +236,12 @@ export function HeroSection() {
                     className="mt-3 pt-3 border-t border-neutral-100 space-y-2.5"
                   >
                     <div className="p-3.5 rounded-md bg-blue-50/70 border border-blue-200/70 text-xs text-neutral-800 leading-relaxed">
-                      <div className="flex items-center gap-1.5 font-bold text-[#1F45EC] mb-1.5 font-mono text-[11px]">
-                        <Bot size={14} />
-                        <span>AXIOS WORKFORCE INTELLIGENCE</span>
+                      <div className="flex items-center justify-between gap-2 font-bold text-[#2c5252] mb-1.5 font-mono text-[11px]">
+                        <span className="flex items-center gap-1.5">
+                          <MessagesSquare size={14} />
+                          <span>AXIOS WORKFORCE ASSISTANT</span>
+                        </span>
+                        <span className="text-[10px] font-normal text-neutral-500 uppercase">Illustrative Preview</span>
                       </div>
                       <p className="mb-2.5 text-[11.5px] sm:text-[12px] leading-relaxed">
                         Identified Engineering Change Order <strong className="text-neutral-900 font-semibold">ECO-8842</strong> affecting high-pressure boiler feed pump <strong className="text-neutral-900 font-semibold">P-101A</strong>. The relief valve cracking pressure threshold was verified at 1.1x design MAWP. Action: calibrate 4-20mA positioner loop on DCS rack 3B and inspect mechanical seal oil pressure before unit startup.
@@ -255,15 +249,15 @@ export function HeroSection() {
 
                       <div className="flex flex-wrap gap-1.5 pt-1.5 border-t border-blue-200/40 text-[10.5px] font-mono text-neutral-600">
                         <span className="bg-white px-2 py-0.5 rounded border border-neutral-200 flex items-center gap-1">
-                          <FileText size={10} className="text-[#1F45EC]" />
+                          <FileText size={10} className="text-[#2c5252]" />
                           P&amp;ID: DWG-8842-Boiler-Feed-Unit3
                         </span>
                         <span className="bg-white px-2 py-0.5 rounded border border-neutral-200 flex items-center gap-1">
-                          <FileText size={10} className="text-[#1F45EC]" />
+                          <FileText size={10} className="text-[#2c5252]" />
                           SOP: SOP-P101A-Pump-Isolation-Rev4
                         </span>
                         <span className="bg-white px-2 py-0.5 rounded border border-neutral-200 flex items-center gap-1">
-                          <FileText size={10} className="text-[#1F45EC]" />
+                          <FileText size={10} className="text-[#2c5252]" />
                           Manual: API-610-Centrifugal-Pumps
                         </span>
                       </div>

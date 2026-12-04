@@ -4,25 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  Sparkles,
-  Search,
-  CheckCircle2,
-  Lock,
-  Layers,
-  Database,
-  Share2,
-  ExternalLink,
-  Bot,
-  Send,
-  Paperclip,
-  X,
-  MessageSquare,
-  FileText,
-  Users,
-  GitBranch,
-} from "lucide-react";
+import { ArrowRight, Search, CheckCircle2, Lock, Layers, Database, Share2, ExternalLink, Send, Paperclip, X, MessageSquare, FileText, Users, GitBranch } from "lucide-react";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
@@ -68,7 +50,7 @@ export default function EnterpriseContextPage() {
   const [activeTab, setActiveTab] = useState<"graph" | "chat">("chat");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       {/* 1. Top Announcement Bar */}
       <TopAnnouncementBar />
 
@@ -220,37 +202,37 @@ export default function EnterpriseContextPage() {
 
             </div>
 
-            {/* 3 Number Callout Bar (Matches Image 1 Exactly) */}
+            {/* 3 Architecture Callout Bar */}
             <div className="mt-14 sm:mt-18 pt-10 border-t border-neutral-200">
               <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-200">
                 
-                {/* 1st Metric: 275+ Connectors */}
+                {/* 1st Metric: Hybrid Retrieval */}
                 <div className="py-6 md:py-0 md:px-8 first:pl-0">
-                  <div className="text-[44px] sm:text-[54px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
-                    275+
+                  <div className="text-[36px] sm:text-[44px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
+                    Hybrid
                   </div>
                   <p className="text-[14px] sm:text-[15px] text-neutral-600 font-sans leading-relaxed">
-                    Connectors across apps, documents, tickets, chat, and code
+                    Dense vector embeddings paired with BM25 keyword search and Reciprocal Rank Fusion
                   </p>
                 </div>
 
-                {/* 2nd Metric: 1000+ Signals */}
+                {/* 2nd Metric: Knowledge Graph */}
                 <div className="py-6 md:py-0 md:px-8">
-                  <div className="text-[44px] sm:text-[54px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
-                    1000+
+                  <div className="text-[36px] sm:text-[44px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
+                    Graph
                   </div>
                   <p className="text-[14px] sm:text-[15px] text-neutral-600 font-sans leading-relaxed">
-                    Signals in the Enterprise Graph mapping people, content, and relationships
+                    Structured relationships connecting engineering specs, assets, and maintenance context
                   </p>
                 </div>
 
-                {/* 3rd Metric: Any AI front doors */}
+                {/* 3rd Metric: Gateway & APIs */}
                 <div className="py-6 md:py-0 md:px-8 last:pr-0">
-                  <div className="text-[44px] sm:text-[54px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
-                    Any
+                  <div className="text-[36px] sm:text-[44px] font-bold text-neutral-900 tracking-[-0.04em] font-sans leading-none mb-3">
+                    RBAC
                   </div>
                   <p className="text-[14px] sm:text-[15px] text-neutral-600 font-sans leading-relaxed">
-                    AI front doors that support Axios context via MCP, APIs, and custom integrations
+                    Organizational role-based access control and Row-Level Security tenant isolation
                   </p>
                 </div>
 
@@ -264,14 +246,14 @@ export default function EnterpriseContextPage() {
         {/* SECTION 2: Enterprise Graph — Context with depth and breadth              */}
         {/* ========================================================================= */}
         <section id="enterprise-graph" className="py-16 sm:py-24 bg-[#FAFAFC] border-b border-neutral-200 font-sans">
-          <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="max-w-[1120px] mx-auto px-6 sm:px-10 lg:px-14">
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
               
               {/* Left Column: Heading & Editorial Explanation (5 cols) */}
               <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
                 <span className="text-[12px] sm:text-[13px] font-mono font-medium text-neutral-500 uppercase tracking-wider block">
-                  Enterprise Graph
+                  Knowledge Graph (Illustrative)
                 </span>
 
                 <h2 className="text-[34px] sm:text-[44px] lg:text-[48px] font-bold text-neutral-900 tracking-[-0.035em] leading-[1.1] font-sans">
@@ -279,21 +261,21 @@ export default function EnterpriseContextPage() {
                 </h2>
 
                 <p className="text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-sans">
-                  Most AI tools see a slice of your data. Axios sees the full picture. With 275+ connectors, it builds an Enterprise Graph that captures not just content but the relationships between people, data, and activity across your organization.
+                  Generic AI tools see isolated text snippets. Axios is designed to connect technical specifications, asset hierarchies, maintenance logs, and organizational context into a unified graph.
                 </p>
 
                 {/* Value bullets */}
                 <div className="space-y-3 pt-3">
                   <div className="flex items-start gap-3 text-xs sm:text-[13.5px] text-neutral-700">
-                    <CheckCircle2 size={16} className="text-[#1F45EC] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[#2c5252] shrink-0 mt-0.5" />
                     <span>Discovers non-obvious cross-functional overlaps before duplicate work begins.</span>
                   </div>
                   <div className="flex items-start gap-3 text-xs sm:text-[13.5px] text-neutral-700">
-                    <CheckCircle2 size={16} className="text-[#1F45EC] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[#2c5252] shrink-0 mt-0.5" />
                     <span>Respects source permission models down to document-level ACLs.</span>
                   </div>
                   <div className="flex items-start gap-3 text-xs sm:text-[13.5px] text-neutral-700">
-                    <CheckCircle2 size={16} className="text-[#1F45EC] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[#2c5252] shrink-0 mt-0.5" />
                     <span>Surfaces who to talk to, what code to review, and what projects already exist.</span>
                   </div>
                 </div>
@@ -361,7 +343,7 @@ export default function EnterpriseContextPage() {
                               <span className="relative inline-block">
                                 <button
                                   onClick={() => setShowEntityPopup(!showEntityPopup)}
-                                  className="font-bold text-neutral-900 border-b-2 border-neutral-900 hover:text-[#1F45EC] hover:border-[#1F45EC] transition-colors cursor-pointer"
+                                  className="font-bold text-neutral-900 border-b-2 border-neutral-900 hover:text-[#2c5252] hover:border-[#2c5252] transition-colors cursor-pointer"
                                 >
                                   Dealer Inventory Signals
                                 </button>
@@ -524,7 +506,7 @@ export default function EnterpriseContextPage() {
                 <div className="pt-2">
                   <Link
                     href="/get-a-demo"
-                    className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#1F45EC] hover:text-[#1538D4] transition-colors group cursor-pointer"
+                    className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#2c5252] hover:text-[#224141] transition-colors group cursor-pointer"
                   >
                     <span>Explore Proactive AI</span>
                     <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
@@ -551,7 +533,7 @@ export default function EnterpriseContextPage() {
                 Context that goes to every AI front door.
               </h2>
               <p className="mt-3 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed">
-                Whether your teams use Axios Assistant, ChatGPT Enterprise, Claude, Microsoft Copilot, or internal custom agents, Axios serves as the verified context backbone via Model Context Protocol (MCP) and real-time streaming APIs.
+                Axios serves as an organizational context layer accessible through the Workforce Copilot, REST APIs, and planned external integrations.
               </p>
             </div>
 
@@ -560,13 +542,13 @@ export default function EnterpriseContextPage() {
               
               <div className="p-6 rounded-lg bg-white border border-neutral-200/90 shadow-xs space-y-3">
                 <div className="w-9 h-9 rounded-md bg-black text-white flex items-center justify-center font-bold text-xs">
-                  MCP
+                  API
                 </div>
                 <h3 className="font-bold text-[16px] text-neutral-900">
-                  Model Context Protocol
+                  Central API Gateway
                 </h3>
                 <p className="text-[13px] text-neutral-600 leading-relaxed">
-                  First-class MCP host and server support. Inject enterprise knowledge directly into external AI tools safely.
+                  Unified routing layer with rate limiting, circuit breakers, and service health monitoring.
                 </p>
               </div>
 
@@ -575,22 +557,22 @@ export default function EnterpriseContextPage() {
                   ACL
                 </div>
                 <h3 className="font-bold text-[16px] text-neutral-900">
-                  Sub-14ms ACL Filtering
+                  Role-Based Access Control
                 </h3>
                 <p className="text-[13px] text-neutral-600 leading-relaxed">
-                  Real-time permission evaluation ensures no prompt or assistant ever sees records unauthorized to the user.
+                  Organizational RBAC and tenant-level RLS policies gate access to protected workspaces and records.
                 </p>
               </div>
 
               <div className="p-6 rounded-lg bg-white border border-neutral-200/90 shadow-xs space-y-3">
                 <div className="w-9 h-9 rounded-md bg-black text-white flex items-center justify-center font-bold text-xs">
-                  SHA
+                  SRC
                 </div>
                 <h3 className="font-bold text-[16px] text-neutral-900">
-                  Verifiable Provenance
+                  Source Attribution
                 </h3>
                 <p className="text-[13px] text-neutral-600 leading-relaxed">
-                  Every answer carries cryptographic source citations back to source documents, runbooks, and plant CAD files.
+                  Synthesized answers include references back to retrieved documents, sections, and page numbers.
                 </p>
               </div>
 
@@ -620,7 +602,7 @@ export default function EnterpriseContextPage() {
             <div className="rounded-md bg-neutral-900 text-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-10">
               
               {/* Subtle ambient lighting */}
-              <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-gradient-to-br from-[#1F45EC]/30 to-purple-600/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-gradient-to-br from-[#2c5252]/30 to-purple-600/20 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10 max-w-2xl space-y-4">
                 <span className="text-[11px] sm:text-[12px] font-mono uppercase tracking-widest text-[#FF7E4C] font-bold block">

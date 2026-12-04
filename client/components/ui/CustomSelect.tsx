@@ -81,7 +81,7 @@ export function CustomSelect({
         className={cn(
           "w-full h-11 px-3.5 rounded-lg bg-white border text-left text-[14px] flex items-center justify-between transition-all shadow-2xs cursor-pointer",
           isOpen
-            ? "border-[#1F45EC] ring-1 ring-[#1F45EC] shadow-xs"
+            ? "border-[#2c5252] ring-1 ring-[#2c5252] shadow-xs"
             : "border-neutral-200/90 hover:border-neutral-300"
         )}
         aria-haspopup="listbox"
@@ -99,7 +99,7 @@ export function CustomSelect({
           size={14}
           className={cn(
             "text-neutral-400 transition-transform duration-200 shrink-0 ml-2",
-            isOpen && "rotate-180 text-[#1F45EC]"
+            isOpen && "rotate-180 text-[#2c5252]"
           )}
         />
       </button>
@@ -116,14 +116,14 @@ export function CustomSelect({
                 className={cn(
                   "px-3.5 py-2.5 text-[13.5px] flex items-center justify-between cursor-pointer transition-colors",
                   isSelected
-                    ? "bg-[#EEF1FF] text-[#1F45EC] font-semibold"
+                    ? "bg-[#ebf2f2] text-[#2c5252] font-semibold"
                     : "text-neutral-800 hover:bg-neutral-50 hover:text-black font-medium"
                 )}
                 role="option"
                 aria-selected={isSelected}
               >
                 <span className="truncate">{opt.label}</span>
-                {isSelected && <Check size={14} className="text-[#1F45EC] shrink-0 ml-2" />}
+                {isSelected && <Check size={14} className="text-[#2c5252] shrink-0 ml-2" />}
               </div>
             );
           })}

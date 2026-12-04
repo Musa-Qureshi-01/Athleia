@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Lock, Laptop, Bot, Cpu, ArrowRight } from "lucide-react";
+import { Lock, Laptop, MessagesSquare, Cpu, ArrowRight } from "lucide-react";
 
 interface DesktopOnlyBannerProps {
   serviceName: string;
@@ -52,7 +52,7 @@ export function DesktopOnlyBanner({ serviceName, description }: DesktopOnlyBanne
               href="/workspace/assistant"
               className="flex items-center gap-1.5 p-1.5 rounded bg-bg-primary border border-border-subtle hover:border-accent hover:text-accent transition-colors"
             >
-              <Bot size={13} className="text-accent shrink-0" />
+              <MessagesSquare size={13} className="text-accent shrink-0" />
               <span className="truncate">Workforce Copilot</span>
             </Link>
             <Link

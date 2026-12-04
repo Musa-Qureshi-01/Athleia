@@ -92,7 +92,7 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#1F45EC]/15 selection:text-[#1F45EC] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#2c5252]/15 selection:text-[#2c5252] font-sans antialiased">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -199,7 +199,7 @@ export default function CareersPage() {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Ada Lovelace"
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
 
@@ -213,7 +213,7 @@ export default function CareersPage() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="ada@example.com"
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
                       </div>
@@ -229,7 +229,7 @@ export default function CareersPage() {
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="+1 (555) 000-0000"
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
 
@@ -242,7 +242,7 @@ export default function CareersPage() {
                             value={linkedin}
                             onChange={(e) => setLinkedin(e.target.value)}
                             placeholder="https://linkedin.com/in/username"
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
                       </div>
@@ -270,7 +270,7 @@ export default function CareersPage() {
                             value={portfolio}
                             onChange={(e) => setPortfolio(e.target.value)}
                             placeholder="linkedin.com/in/... or github.com/..."
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
 
@@ -283,7 +283,7 @@ export default function CareersPage() {
                             value={role}
                             onChange={(e) => setRole(e.target.value)}
                             placeholder="e.g. Enterprise Account Executive, Product Lead, Systems Engineer"
-                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                            className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                           />
                         </div>
                       </div>
@@ -318,7 +318,7 @@ export default function CareersPage() {
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Tell us about a complex system you designed, a hard problem you solved, or why you want to build Axios..."
-                          className="w-full p-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#1F45EC] focus:ring-1 focus:ring-[#1F45EC]"
+                          className="w-full p-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
                         />
                       </div>
 

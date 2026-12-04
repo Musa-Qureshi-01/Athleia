@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function PlatformPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans antialiased selection:bg-[#1F45EC]/15 selection:text-[#1F45EC]">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans antialiased selection:bg-[#2c5252]/15 selection:text-[#2c5252]">
       <TopAnnouncementBar />
       <Navbar />
 
@@ -27,7 +27,7 @@ export default function PlatformPage() {
 
             <div className="relative z-10 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-mono font-medium uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#1F45EC]" />
+                <span className="w-2 h-2 rounded-full bg-[#2c5252]" />
                 Platform Architecture
               </span>
               <span className="text-[11px] font-mono text-white/50 tracking-wider hidden sm:inline">
