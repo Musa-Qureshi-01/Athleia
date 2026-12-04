@@ -119,23 +119,75 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 
 ## Presentation Deck
 
-- **Interactive Browser Slide Viewer (PowerPoint Online):** [Open Axios Pitch Deck in Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https://raw.githubusercontent.com/Musa-Qureshi-01/Athleia/main/docs/presentation/axios-deck.pptx) *(place `axios-deck.pptx` at `docs/presentation/axios-deck.pptx` on `main` to load the interactive PowerPoint slider directly in Chrome/Office Online)*
-- **Website:** [https://axiosia.xzy](https://axiosia.xzy) &middot; **Live App (Amplify):** [https://main.d3eih13i37l72p.amplifyapp.com/](https://main.d3eih13i37l72p.amplifyapp.com/) &middot; **Demo Video (Earlier Build):** [Watch Walkthrough on Loom](https://www.loom.com/share/de01322c54414b258f5ba9fececebea8)
+<div align="center">
+  <img src="docs/presentation/slides/preview.gif" alt="Axios AI Presentation Preview" width="880" />
+</div>
 
 <details>
-<summary><strong>Slide-by-Slide Pitch Deck Summary (Slides 01–09)</strong></summary>
+<summary><strong>View All Slides (01–09)</strong></summary>
 
-| Slide | Title | Core Narrative |
-| --- | --- | --- |
-| **01** | **Axios AI — Industrial Knowledge Intelligence** | *"Turning scattered enterprise knowledge into connected intelligence."* Unifies drawings, SOPs, maintenance, inspections, OEM manuals, compliance, spreadsheets, and operational history. |
-| **02** | **The Problem** | *The information exists. The context doesn't.* Engineers and operators reconstruct context manually across separate systems, owners, and formats. |
-| **03** | **The Cost** | Knowledge fragmentation forces teams to spend significant time searching across disconnected document systems; data foundations precede AI value. |
-| **04** | **Why Search Fails** | Generic search finds documents mentioning `Pump P-101`; Axios connects `P-101` to maintenance history, previous failures, procedures, inspection records, OEM docs, and operating context. |
-| **05** | **The Approach** | `01 Ingest -> 02 Understand -> 03 Connect -> 04 Retrieve & Reason -> 05 Act` — *"The graph gives the AI context before it gives an answer."* |
-| **06** | **The Product** | One shared knowledge layer powering Document Intelligence, AI Copilot, Smart Search, Knowledge Graph, Maintenance, Compliance, Lessons Learned, and RBAC. |
-| **07** | **What It Changes** | *The goal is not better search. It's less search.* Faster investigation, root-cause context, and compliance gap identification. |
-| **08** | **Validation & Recognition** | **2** testing organizations, **6** individual testers (non-paying validation); **The Startup Shutdown** (Winner), **OregonHack** (Winner, Top 10 of 700+ projects), **BuildX '26 &times; IIT Kharagpur** (Grand Finalist), **Telegraph Hackathon** (Finalist), **ET AI Hackathon 2.0** (Participant). |
-| **09** | **Closing** | *"From scattered information to connected intelligence."* — Musa Qureshi, Creator & Owner. |
+#### Slide 01
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-01.png" alt="Slide 01 — Axios AI" width="860" />
+  <p><strong>1 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-02">Next &rarr;</a></p>
+</div>
+
+#### Slide 02
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-02.png" alt="Slide 02 — The Problem" width="860" />
+  <p><a href="#slide-01">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>2 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-03">Next &rarr;</a></p>
+</div>
+
+#### Slide 03
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-03.png" alt="Slide 03 — The Cost" width="860" />
+  <p><a href="#slide-02">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>3 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-04">Next &rarr;</a></p>
+</div>
+
+#### Slide 04
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-04.png" alt="Slide 04 — Why Search Fails" width="860" />
+  <p><a href="#slide-03">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>4 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-05">Next &rarr;</a></p>
+</div>
+
+#### Slide 05
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-05.png" alt="Slide 05 — The Approach" width="860" />
+  <p><a href="#slide-04">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>5 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-06">Next &rarr;</a></p>
+</div>
+
+#### Slide 06
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-06.png" alt="Slide 06 — The Product" width="860" />
+  <p><a href="#slide-05">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>6 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-07">Next &rarr;</a></p>
+</div>
+
+#### Slide 07
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-07.png" alt="Slide 07 — What It Changes" width="860" />
+  <p><a href="#slide-06">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>7 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-08">Next &rarr;</a></p>
+</div>
+
+#### Slide 08
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-08.png" alt="Slide 08 — Validation & Recognition" width="860" />
+  <p><a href="#slide-07">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>8 / 9</strong> &nbsp;&middot;&nbsp; <a href="#slide-09">Next &rarr;</a></p>
+</div>
+
+#### Slide 09
+
+<div align="center">
+  <img src="docs/presentation/slides/slide-09.png" alt="Slide 09 — Closing" width="860" />
+  <p><a href="#slide-08">&larr; Previous</a> &nbsp;&middot;&nbsp; <strong>9 / 9</strong></p>
+</div>
 
 </details>
 
@@ -505,7 +557,14 @@ pytest tests/test_desktop_only_policy.py tests/test_workos_auth.py tests/foundat
 **Musa Qureshi**  
 *Creator & Lead Engineer, Axios AI*
 
-[Portfolio](https://qureshimusa.vercel.app/) &middot; [LinkedIn](https://linkedin.com/in/musaqureshi) &middot; [Email](mailto:musaqureshi0000@gmail.com) &middot; [Website](https://axiosia.xzy) &middot; [Live App](https://main.d3eih13i37l72p.amplifyapp.com/) &middot; [Demo Video](https://www.loom.com/share/de01322c54414b258f5ba9fececebea8)
+<p>
+  <a href="https://qureshimusa.vercel.app/"><img src="docs/assets/buttons/portfolio.svg" alt="Portfolio" width="128" height="36" /></a>&nbsp;
+  <a href="https://linkedin.com/in/musaqureshi"><img src="docs/assets/buttons/linkedin.svg" alt="LinkedIn" width="128" height="36" /></a>&nbsp;
+  <a href="mailto:musaqureshi0000@gmail.com"><img src="docs/assets/buttons/email.svg" alt="Email" width="128" height="36" /></a>&nbsp;
+  <a href="https://axiosia.xzy"><img src="docs/assets/buttons/website.svg" alt="Website" width="128" height="36" /></a>&nbsp;
+  <a href="https://main.d3eih13i37l72p.amplifyapp.com/"><img src="docs/assets/buttons/live-app.svg" alt="Live App" width="128" height="36" /></a>&nbsp;
+  <a href="https://www.loom.com/share/de01322c54414b258f5ba9fececebea8"><img src="docs/assets/buttons/demo-video.svg" alt="Demo Video" width="128" height="36" /></a>
+</p>
 
 ### Recognition
 

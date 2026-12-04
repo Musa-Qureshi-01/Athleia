@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 128 36" role="img" aria-label="Live App">
+  <rect x="0.5" y="0.5" width="127" height="35" rx="8" fill="#0F3D3E" stroke="#2D6A6C"/>
+  <g transform="translate(16, 10)" fill="none" stroke="#99F6E4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 2h4v4"/>
+    <path d="M7 9l7-7"/>
+    <path d="M14 9v3.5A1.5 1.5 0 0 1 12.5 14h-9A1.5 1.5 0 0 1 2 12.5v-9A1.5 1.5 0 0 1 3.5 2H7"/>
+  </g>
+  <text x="41" y="22.5" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.2">Live App</text>
+</svg>
