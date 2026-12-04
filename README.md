@@ -26,25 +26,21 @@ Across industrial plants and modern enterprises, critical operational knowledge 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h2>19%</h2>
-      <p>of interaction workers' time spent searching for and gathering information.</p>
+      <strong><big>19%</big></strong> &mdash; of interaction workers' time spent searching for and gathering information.<br/>
       <sub><a href="https://www.mckinsey.com/mgi/media-center/social-media-productivity-payoff">McKinsey Global Institute, 2012</a></sub>
     </td>
     <td width="50%" valign="top">
-      <h2>62%</h2>
-      <p>of surveyed workers struggle with excessive information search time.</p>
+      <strong><big>62%</big></strong> &mdash; of surveyed workers struggle with excessive information search time.<br/>
       <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index, 2023</a></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h2>68%</h2>
-      <p>of surveyed workers struggle with the pace and volume of work.</p>
+      <strong><big>68%</big></strong> &mdash; of surveyed workers struggle with the pace and volume of work.<br/>
       <sub><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part">Microsoft &amp; LinkedIn, 2024</a></sub>
     </td>
     <td width="50%" valign="top">
-      <h2>76%</h2>
-      <p>of surveyed workers report their preferred AI tools lack business context.</p>
+      <strong><big>76%</big></strong> &mdash; of surveyed workers report their preferred AI tools lack business context.<br/>
       <sub><a href="https://www.salesforce.com/news/stories/ai-tools-lack-job-context/">Salesforce &amp; YouGov, 2026</a></sub>
     </td>
   </tr>
