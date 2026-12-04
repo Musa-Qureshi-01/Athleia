@@ -4,7 +4,8 @@
   <p><strong>Intelligent Layer for Industrial Operation and Organizational Knowledge</strong></p>
   <p>
     <a href="https://axiosia.xzy">Website</a> &middot;
-    <a href="https://main.d3eih13i37l72p.amplifyapp.com/">Live Demo</a> &middot;
+    <a href="https://main.d3eih13i37l72p.amplifyapp.com/">Live App</a> &middot;
+    <a href="https://www.loom.com/share/de01322c54414b258f5ba9fececebea8">Demo Video</a> &middot;
     <a href="#presentation-deck">Presentation Deck</a> &middot;
     <a href="#high-level-system-architecture">Architecture</a> &middot;
     <a href="#engineering-benchmarks-and-verification">Benchmarks</a> &middot;
@@ -119,7 +120,7 @@ Axios connects **documents, canonical equipment assets, organizational knowledge
 ## Presentation Deck
 
 - **Interactive Browser Slide Viewer (PowerPoint Online):** [Open Axios Pitch Deck in Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https://raw.githubusercontent.com/Musa-Qureshi-01/Athleia/main/docs/presentation/axios-deck.pptx) *(place `axios-deck.pptx` at `docs/presentation/axios-deck.pptx` on `main` to load the interactive PowerPoint slider directly in Chrome/Office Online)*
-- **Website:** [https://axiosia.xzy](https://axiosia.xzy) &middot; **Live Demo:** [https://main.d3eih13i37l72p.amplifyapp.com/](https://main.d3eih13i37l72p.amplifyapp.com/)
+- **Website:** [https://axiosia.xzy](https://axiosia.xzy) &middot; **Live App (Amplify):** [https://main.d3eih13i37l72p.amplifyapp.com/](https://main.d3eih13i37l72p.amplifyapp.com/) &middot; **Demo Video (Earlier Build):** [Watch Walkthrough on Loom](https://www.loom.com/share/de01322c54414b258f5ba9fececebea8)
 
 <details>
 <summary><strong>Slide-by-Slide Pitch Deck Summary (Slides 01–09)</strong></summary>
@@ -504,7 +505,7 @@ pytest tests/test_desktop_only_policy.py tests/test_workos_auth.py tests/foundat
 **Musa Qureshi**  
 *Creator & Lead Engineer, Axios AI*
 
-[Portfolio](https://qureshimusa.vercel.app/) &middot; [LinkedIn](https://linkedin.com/in/musaqureshi) &middot; [Email](mailto:musaqureshi0000@gmail.com) &middot; [Website](https://axiosia.xzy) &middot; [Live Demo](https://main.d3eih13i37l72p.amplifyapp.com/)
+[Portfolio](https://qureshimusa.vercel.app/) &middot; [LinkedIn](https://linkedin.com/in/musaqureshi) &middot; [Email](mailto:musaqureshi0000@gmail.com) &middot; [Website](https://axiosia.xzy) &middot; [Live App](https://main.d3eih13i37l72p.amplifyapp.com/) &middot; [Demo Video](https://www.loom.com/share/de01322c54414b258f5ba9fececebea8)
 
 ### Recognition
 
