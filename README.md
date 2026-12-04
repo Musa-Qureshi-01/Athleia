@@ -1,6 +1,6 @@
 <div align="center">
   <h1><img src="client/public/axios-logo.png" alt="Axios Logo" width="120" align="absmiddle" />&nbsp;&nbsp;&nbsp;Axios AI</h1>
-  <p><strong>Intelligent Layer for Industrial Operation and Organizational Knowledge</strong></p>
+  <p><strong>Intelligence Layer for Industrial Operation and Organizational Knowledge</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square" alt="Python 3.12" />
     <img src="https://img.shields.io/badge/FastAPI-0.165-009688?style=flat-square" alt="FastAPI 0.165" />
