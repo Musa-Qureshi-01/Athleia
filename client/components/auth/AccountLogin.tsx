@@ -144,7 +144,7 @@ export function AccountLogin({ realm }: { realm: Realm }) {
         <div className="absolute top-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-base font-semibold hover:bg-black/5 hover:text-black transition-colors"
+            className="inline-flex items-center gap-2 text-base font-medium text-neutral-950/60 transition-opacity hover:text-neutral-950"
           >
             <ArrowLeft size={18} />
             <span>Back to website</span>
@@ -229,7 +229,7 @@ export function AccountLogin({ realm }: { realm: Realm }) {
         <div className="lg:hidden">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-base font-semibold hover:bg-black/5 hover:text-black transition-colors"
+            className="inline-flex items-center gap-2 text-base font-medium text-neutral-950/60 transition-opacity hover:text-neutral-950"
           >
             <ArrowLeft size={18} />
             <span>Back to website</span>
