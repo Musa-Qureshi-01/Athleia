@@ -1,0 +1,1637 @@
+{
+  "source_routes": [
+    {
+      "method": "GET",
+      "route_literal": "/livez",
+      "path": "gateway/app/health/runtime.py",
+      "handler": "live",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "route_literal": "/readyz",
+      "path": "gateway/app/health/runtime.py",
+      "handler": "ready",
+      "line": 73
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/knowledge/ready",
+      "path": "gateway/app/main.py",
+      "handler": "knowledge_ready",
+      "line": 172
+    },
+    {
+      "method": "GET",
+      "route_literal": "/",
+      "path": "gateway/app/main.py",
+      "handler": "root",
+      "line": 203
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/health",
+      "path": "gateway/app/router/gateway_router.py",
+      "handler": "gateway_health",
+      "line": 257
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/routes",
+      "path": "gateway/app/router/gateway_router.py",
+      "handler": "gateway_routes",
+      "line": 264
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/metrics",
+      "path": "gateway/app/router/gateway_router.py",
+      "handler": "gateway_metrics",
+      "line": 271
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/circuit-breakers",
+      "path": "gateway/app/router/gateway_router.py",
+      "handler": "gateway_circuit_breakers",
+      "line": 278
+    },
+    {
+      "method": "API_ROUTE",
+      "route_literal": "/{service_path:path}",
+      "path": "gateway/app/router/gateway_router.py",
+      "handler": "proxy_catch_all",
+      "line": 291
+    },
+    {
+      "method": "POST",
+      "route_literal": "/token",
+      "path": "shared/auth/evolution/router.py",
+      "handler": "issue_demo_token",
+      "line": 15
+    },
+    {
+      "method": "GET",
+      "route_literal": "/verify",
+      "path": "shared/auth/evolution/router.py",
+      "handler": "verify_demo_session",
+      "line": 21
+    },
+    {
+      "method": "GET",
+      "route_literal": "/status",
+      "path": "shared/auth/evolution/router.py",
+      "handler": "get_demo_status",
+      "line": 33
+    },
+    {
+      "method": "POST",
+      "route_literal": "/demo",
+      "path": "shared/auth/forms_router.py",
+      "handler": "submit_demo_request",
+      "line": 29
+    },
+    {
+      "method": "POST",
+      "route_literal": "/career",
+      "path": "shared/auth/forms_router.py",
+      "handler": "submit_career_application",
+      "line": 70
+    },
+    {
+      "method": "POST",
+      "route_literal": "/contact",
+      "path": "shared/auth/forms_router.py",
+      "handler": "submit_contact_inquiry",
+      "line": 112
+    },
+    {
+      "method": "GET",
+      "route_literal": "/evaluations",
+      "path": "shared/auth/forms_router.py",
+      "handler": "list_evaluation_accounts",
+      "line": 153
+    },
+    {
+      "method": "GET",
+      "route_literal": "/demo",
+      "path": "shared/auth/forms_router.py",
+      "handler": "list_demo_requests",
+      "line": 182
+    },
+    {
+      "method": "POST",
+      "route_literal": "/forms/evaluation",
+      "path": "shared/auth/foundation/evaluation_intake.py",
+      "handler": "evaluation",
+      "line": 26
+    },
+    {
+      "method": "GET",
+      "route_literal": "/auth/{realm}/authorize",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "authorize",
+      "line": 32
+    },
+    {
+      "method": "POST",
+      "route_literal": "/auth/{realm}/password",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "password_login",
+      "line": 82
+    },
+    {
+      "method": "POST",
+      "route_literal": "/auth/{realm}/verify-email",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "verify_email",
+      "line": 102
+    },
+    {
+      "method": "POST",
+      "route_literal": "/auth/{realm}/callback",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "callback",
+      "line": 125
+    },
+    {
+      "method": "GET",
+      "route_literal": "/auth/context",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "profile",
+      "line": 165
+    },
+    {
+      "method": "POST",
+      "route_literal": "/auth/logout",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "logout",
+      "line": 174
+    },
+    {
+      "method": "GET",
+      "route_literal": "/account/preferences",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "preferences",
+      "line": 190
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/account/preferences",
+      "path": "shared/auth/foundation/routes.py",
+      "handler": "save_preferences",
+      "line": 199
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "shared/auth/main.py",
+      "handler": "health_check",
+      "line": 45
+    },
+    {
+      "method": "GET",
+      "route_literal": "/api/v1/auth/health",
+      "path": "shared/auth/main.py",
+      "handler": "health_check",
+      "line": 45
+    },
+    {
+      "method": "POST",
+      "route_literal": "/login",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "login",
+      "line": 34
+    },
+    {
+      "method": "POST",
+      "route_literal": "/register",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "register",
+      "line": 39
+    },
+    {
+      "method": "POST",
+      "route_literal": "/verify-otp",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "verify_otp",
+      "line": 44
+    },
+    {
+      "method": "POST",
+      "route_literal": "/resend-otp",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "resend_otp",
+      "line": 50
+    },
+    {
+      "method": "GET",
+      "route_literal": "/me",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "get_current_user_profile",
+      "line": 56
+    },
+    {
+      "method": "GET",
+      "route_literal": "/user-profile",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "get_current_user_profile",
+      "line": 56
+    },
+    {
+      "method": "GET",
+      "route_literal": "/workos/authorize-url",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "get_workos_authorize_url",
+      "line": 68
+    },
+    {
+      "method": "POST",
+      "route_literal": "/workos/callback",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "workos_callback",
+      "line": 104
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "list_users",
+      "line": 162
+    },
+    {
+      "method": "GET",
+      "route_literal": "/pending",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "list_pending_users",
+      "line": 171
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{user_id}/role",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "update_user_role",
+      "line": 177
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{user_id}/status",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "update_user_status",
+      "line": 186
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/{user_id}",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "delete_user",
+      "line": 195
+    },
+    {
+      "method": "GET",
+      "route_literal": "/organization/members",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "list_tenant_members",
+      "line": 205
+    },
+    {
+      "method": "GET",
+      "route_literal": "/organization/permissions",
+      "path": "shared/auth/organizational/router.py",
+      "handler": "get_my_permissions",
+      "line": 216
+    },
+    {
+      "method": "GET",
+      "route_literal": "/connections",
+      "path": "shared/integrations/connectors.py",
+      "handler": "connections",
+      "line": 35
+    },
+    {
+      "method": "POST",
+      "route_literal": "/oauth/start",
+      "path": "shared/integrations/connectors.py",
+      "handler": "oauth_start",
+      "line": 64
+    },
+    {
+      "method": "POST",
+      "route_literal": "/oauth/finish",
+      "path": "shared/integrations/connectors.py",
+      "handler": "oauth_finish",
+      "line": 93
+    },
+    {
+      "method": "POST",
+      "route_literal": "/connections/{source_id}/sync",
+      "path": "shared/integrations/connectors.py",
+      "handler": "synchronize",
+      "line": 284
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/connections/{source_id}",
+      "path": "shared/integrations/connectors.py",
+      "handler": "disconnect",
+      "line": 291
+    },
+    {
+      "method": "GET",
+      "route_literal": "/connection",
+      "path": "shared/integrations/metadata.py",
+      "handler": "connection",
+      "line": 124
+    },
+    {
+      "method": "POST",
+      "route_literal": "/connection",
+      "path": "shared/integrations/metadata.py",
+      "handler": "register",
+      "line": 136
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/connection",
+      "path": "shared/integrations/metadata.py",
+      "handler": "unregister",
+      "line": 153
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/credential",
+      "path": "shared/integrations/metadata.py",
+      "handler": "connect",
+      "line": 163
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/credential",
+      "path": "shared/integrations/metadata.py",
+      "handler": "disconnect",
+      "line": 192
+    },
+    {
+      "method": "POST",
+      "route_literal": "/read",
+      "path": "shared/integrations/metadata.py",
+      "handler": "read",
+      "line": 225
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ask",
+      "path": "shared/integrations/metadata.py",
+      "handler": "ask",
+      "line": 235
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/asset-link",
+      "path": "shared/integrations/metadata.py",
+      "handler": "link",
+      "line": 278
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/asset-link/{metadata_id}/{asset_id}",
+      "path": "shared/integrations/metadata.py",
+      "handler": "unlink",
+      "line": 295
+    },
+    {
+      "method": "GET",
+      "route_literal": "/mcp",
+      "path": "shared/integrations/routes.py",
+      "handler": "mcp_status",
+      "line": 56
+    },
+    {
+      "method": "POST",
+      "route_literal": "/mcp/grants",
+      "path": "shared/integrations/routes.py",
+      "handler": "grant",
+      "line": 81
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/mcp/grants/{grant_id}",
+      "path": "shared/integrations/routes.py",
+      "handler": "revoke_grant",
+      "line": 116
+    },
+    {
+      "method": "POST",
+      "route_literal": "/mcp/dispatch",
+      "path": "shared/integrations/routes.py",
+      "handler": "dispatch",
+      "line": 130
+    },
+    {
+      "method": "GET",
+      "route_literal": "/runs",
+      "path": "shared/integrations/routes.py",
+      "handler": "runs",
+      "line": 207
+    },
+    {
+      "method": "POST",
+      "route_literal": "/runs",
+      "path": "shared/integrations/routes.py",
+      "handler": "create_run",
+      "line": 220
+    },
+    {
+      "method": "POST",
+      "route_literal": "/runs/{run_id}/approve",
+      "path": "shared/integrations/routes.py",
+      "handler": "approve",
+      "line": 258
+    },
+    {
+      "method": "POST",
+      "route_literal": "/runs/{run_id}/step",
+      "path": "shared/integrations/routes.py",
+      "handler": "step",
+      "line": 301
+    },
+    {
+      "method": "POST",
+      "route_literal": "/runs/{run_id}/cancel",
+      "path": "shared/integrations/routes.py",
+      "handler": "cancel",
+      "line": 380
+    },
+    {
+      "method": "GET",
+      "route_literal": "/models",
+      "path": "shared/knowledge/chat.py",
+      "handler": "models",
+      "line": 48
+    },
+    {
+      "method": "GET",
+      "route_literal": "/conversations",
+      "path": "shared/knowledge/chat.py",
+      "handler": "conversations",
+      "line": 54
+    },
+    {
+      "method": "GET",
+      "route_literal": "/conversations/{cid}",
+      "path": "shared/knowledge/chat.py",
+      "handler": "history",
+      "line": 78
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/conversations/{cid}",
+      "path": "shared/knowledge/chat.py",
+      "handler": "archive",
+      "line": 98
+    },
+    {
+      "method": "POST",
+      "route_literal": "/chat",
+      "path": "shared/knowledge/chat.py",
+      "handler": "chat",
+      "line": 170
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/uploads",
+      "path": "shared/knowledge/routes.py",
+      "handler": "start_upload",
+      "line": 65
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/ingest/uploads/{version}/content",
+      "path": "shared/knowledge/routes.py",
+      "handler": "put_content",
+      "line": 95
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/documents/upload",
+      "path": "shared/knowledge/routes.py",
+      "handler": "multipart_upload",
+      "line": 105
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/documents",
+      "path": "shared/knowledge/routes.py",
+      "handler": "documents",
+      "line": 160
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/documents/{document}",
+      "path": "shared/knowledge/routes.py",
+      "handler": "details",
+      "line": 171
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/versions/{version}/download",
+      "path": "shared/knowledge/routes.py",
+      "handler": "download",
+      "line": 185
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/versions/{version}/reprocess",
+      "path": "shared/knowledge/routes.py",
+      "handler": "reprocess",
+      "line": 208
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/versions/{version}/structure",
+      "path": "shared/knowledge/routes.py",
+      "handler": "structure",
+      "line": 217
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/versions/{version}/figure/{index}",
+      "path": "shared/knowledge/routes.py",
+      "handler": "figure",
+      "line": 236
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/versions/{version}/preview",
+      "path": "shared/knowledge/routes.py",
+      "handler": "preview",
+      "line": 262
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/ingest/documents/{document}",
+      "path": "shared/knowledge/routes.py",
+      "handler": "change",
+      "line": 278
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/collections",
+      "path": "shared/knowledge/routes.py",
+      "handler": "create_collection",
+      "line": 294
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/collections",
+      "path": "shared/knowledge/routes.py",
+      "handler": "collections",
+      "line": 311
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/ingest/access",
+      "path": "shared/knowledge/routes.py",
+      "handler": "grant",
+      "line": 327
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/documents/{document}/access",
+      "path": "shared/knowledge/routes.py",
+      "handler": "grants",
+      "line": 343
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/jobs/{job}/retry",
+      "path": "shared/knowledge/routes.py",
+      "handler": "retry",
+      "line": 358
+    },
+    {
+      "method": "POST",
+      "route_literal": "/retrieve/search",
+      "path": "shared/knowledge/routes.py",
+      "handler": "retrieve",
+      "line": 383
+    },
+    {
+      "method": "POST",
+      "route_literal": "/retrieve/suggest",
+      "path": "shared/knowledge/routes.py",
+      "handler": "suggest",
+      "line": 401
+    },
+    {
+      "method": "POST",
+      "route_literal": "/reason/reason",
+      "path": "shared/knowledge/routes.py",
+      "handler": "reason",
+      "line": 432
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/entities/{entity}/neighbors",
+      "path": "shared/knowledge/routes.py",
+      "handler": "neighbors",
+      "line": 506
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/graph",
+      "path": "shared/knowledge/routes.py",
+      "handler": "explore_graph",
+      "line": 556
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/ingest/graph/review",
+      "path": "shared/knowledge/routes.py",
+      "handler": "review_graph",
+      "line": 599
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/versions/{version}/identifiers",
+      "path": "shared/knowledge/routes.py",
+      "handler": "identifiers",
+      "line": 642
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/ingest/entities/{entity}/asset",
+      "path": "shared/knowledge/routes.py",
+      "handler": "resolve_asset",
+      "line": 660
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/ingest/collections/{cid}",
+      "path": "shared/knowledge/routes.py",
+      "handler": "update_collection",
+      "line": 676
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/collections/{cid}/access",
+      "path": "shared/knowledge/routes.py",
+      "handler": "collection_grants",
+      "line": 686
+    },
+    {
+      "method": "GET",
+      "route_literal": "/ingest/jobs/{job}",
+      "path": "shared/knowledge/routes.py",
+      "handler": "job_details",
+      "line": 701
+    },
+    {
+      "method": "POST",
+      "route_literal": "/ingest/jobs/{job}/cancel",
+      "path": "shared/knowledge/routes.py",
+      "handler": "cancel",
+      "line": 712
+    },
+    {
+      "method": "POST",
+      "route_literal": "",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "create_notification",
+      "line": 15
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "list_notifications",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "route_literal": "/unread/count",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "get_unread_count",
+      "line": 51
+    },
+    {
+      "method": "GET",
+      "route_literal": "/{notification_id}",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "get_notification",
+      "line": 56
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{notification_id}/read",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "mark_read",
+      "line": 63
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/read-all",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "mark_all_read",
+      "line": 70
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/clear-all",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "clear_all_notifications",
+      "line": 75
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/{notification_id}",
+      "path": "shared/notification-service/app/api/v1/notification_router.py",
+      "handler": "delete_notification",
+      "line": 81
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "shared/notification-service/app/main.py",
+      "handler": "health_check",
+      "line": 27
+    },
+    {
+      "method": "WEBSOCKET",
+      "route_literal": "/ws/notifications",
+      "path": "shared/notification-service/app/websocket/router.py",
+      "handler": "websocket_notifications_endpoint",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "route_literal": "/maintenance/assets",
+      "path": "shared/operations/routes.py",
+      "handler": "assets",
+      "line": 126
+    },
+    {
+      "method": "GET",
+      "route_literal": "/maintenance/assets/{asset}",
+      "path": "shared/operations/routes.py",
+      "handler": "asset_profile",
+      "line": 135
+    },
+    {
+      "method": "POST",
+      "route_literal": "/maintenance/assets/{asset}/events",
+      "path": "shared/operations/routes.py",
+      "handler": "add_event",
+      "line": 158
+    },
+    {
+      "method": "GET",
+      "route_literal": "/telemetry/channels",
+      "path": "shared/operations/routes.py",
+      "handler": "channels",
+      "line": 171
+    },
+    {
+      "method": "POST",
+      "route_literal": "/telemetry/channels",
+      "path": "shared/operations/routes.py",
+      "handler": "add_channel",
+      "line": 185
+    },
+    {
+      "method": "GET",
+      "route_literal": "/telemetry/channels/{channel}/observations",
+      "path": "shared/operations/routes.py",
+      "handler": "observations",
+      "line": 205
+    },
+    {
+      "method": "POST",
+      "route_literal": "/telemetry/channels/{channel}/observations",
+      "path": "shared/operations/routes.py",
+      "handler": "add_observations",
+      "line": 213
+    },
+    {
+      "method": "GET",
+      "route_literal": "/maintenance/assessments",
+      "path": "shared/operations/routes.py",
+      "handler": "maintenance_assessments",
+      "line": 234
+    },
+    {
+      "method": "POST",
+      "route_literal": "/maintenance/assessments",
+      "path": "shared/operations/routes.py",
+      "handler": "analyze",
+      "line": 244
+    },
+    {
+      "method": "GET",
+      "route_literal": "/compliance/requirements",
+      "path": "shared/operations/routes.py",
+      "handler": "requirements",
+      "line": 299
+    },
+    {
+      "method": "POST",
+      "route_literal": "/compliance/requirements",
+      "path": "shared/operations/routes.py",
+      "handler": "add_requirement",
+      "line": 308
+    },
+    {
+      "method": "GET",
+      "route_literal": "/compliance/assessments",
+      "path": "shared/operations/routes.py",
+      "handler": "compliance_assessments",
+      "line": 320
+    },
+    {
+      "method": "POST",
+      "route_literal": "/compliance/assessments",
+      "path": "shared/operations/routes.py",
+      "handler": "add_assessment",
+      "line": 335
+    },
+    {
+      "method": "GET",
+      "route_literal": "/compliance/assessments/{assessment}/report",
+      "path": "shared/operations/routes.py",
+      "handler": "assessment_report",
+      "line": 349
+    },
+    {
+      "method": "POST",
+      "route_literal": "/compliance/assessments/{assessment}/reviews",
+      "path": "shared/operations/routes.py",
+      "handler": "review",
+      "line": 374
+    },
+    {
+      "method": "POST",
+      "route_literal": "/organizations/invitations",
+      "path": "shared/organizational_service/router.py",
+      "handler": "invite",
+      "line": 27
+    },
+    {
+      "method": "POST",
+      "route_literal": "/organizations/invitations/accept",
+      "path": "shared/organizational_service/router.py",
+      "handler": "accept",
+      "line": 43
+    },
+    {
+      "method": "GET",
+      "route_literal": "/organizations/members",
+      "path": "shared/organizational_service/router.py",
+      "handler": "members",
+      "line": 53
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/organizations/members/{principal_id}",
+      "path": "shared/organizational_service/router.py",
+      "handler": "member",
+      "line": 67
+    },
+    {
+      "method": "GET",
+      "route_literal": "/organizations/settings",
+      "path": "shared/organizational_service/router.py",
+      "handler": "configuration",
+      "line": 85
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/organizations/settings",
+      "path": "shared/organizational_service/router.py",
+      "handler": "org_settings",
+      "line": 92
+    },
+    {
+      "method": "GET",
+      "route_literal": "/organizations/audit",
+      "path": "shared/organizational_service/router.py",
+      "handler": "audit",
+      "line": 109
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "list_issues",
+      "line": 104
+    },
+    {
+      "method": "GET",
+      "route_literal": "/assignees",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "assignees",
+      "line": 124
+    },
+    {
+      "method": "POST",
+      "route_literal": "",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "open_issue",
+      "line": 131
+    },
+    {
+      "method": "GET",
+      "route_literal": "/{issue}",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "inspect",
+      "line": 137
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{issue}",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "update",
+      "line": 165
+    },
+    {
+      "method": "POST",
+      "route_literal": "/{issue}/comments",
+      "path": "shared/workspace_services/issues.py",
+      "handler": "comment",
+      "line": 223
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "shared/workspace_services/notifications.py",
+      "handler": "inbox",
+      "line": 45
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{notice}/read",
+      "path": "shared/workspace_services/notifications.py",
+      "handler": "mark_read",
+      "line": 70
+    },
+    {
+      "method": "POST",
+      "route_literal": "/read-all",
+      "path": "shared/workspace_services/notifications.py",
+      "handler": "mark_all",
+      "line": 82
+    },
+    {
+      "method": "GET",
+      "route_literal": "/preferences",
+      "path": "shared/workspace_services/notifications.py",
+      "handler": "get_preferences",
+      "line": 93
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/preferences",
+      "path": "shared/workspace_services/notifications.py",
+      "handler": "preferences",
+      "line": 106
+    },
+    {
+      "method": "GET",
+      "route_literal": "/rtc/status",
+      "path": "shared/workspace_services/rtc.py",
+      "handler": "ready",
+      "line": 64
+    },
+    {
+      "method": "POST",
+      "route_literal": "/rtc",
+      "path": "shared/workspace_services/rtc.py",
+      "handler": "open_room",
+      "line": 72
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/rtc/{room}",
+      "path": "shared/workspace_services/rtc.py",
+      "handler": "close_room",
+      "line": 97
+    },
+    {
+      "method": "POST",
+      "route_literal": "/rtc/{room}/turn",
+      "path": "shared/workspace_services/rtc.py",
+      "handler": "agent_turn",
+      "line": 112
+    },
+    {
+      "method": "GET",
+      "route_literal": "/status",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "status",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "route_literal": "/transcribe",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "transcribe",
+      "line": 54
+    },
+    {
+      "method": "GET",
+      "route_literal": "/preferences",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "get_preference",
+      "line": 100
+    },
+    {
+      "method": "PUT",
+      "route_literal": "/preferences",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "set_preference",
+      "line": 109
+    },
+    {
+      "method": "GET",
+      "route_literal": "/sessions",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "sessions",
+      "line": 121
+    },
+    {
+      "method": "POST",
+      "route_literal": "/sessions",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "start_session",
+      "line": 132
+    },
+    {
+      "method": "GET",
+      "route_literal": "/sessions/{session_id}",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "transcript",
+      "line": 169
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/sessions/{session_id}",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "expire",
+      "line": 174
+    },
+    {
+      "method": "POST",
+      "route_literal": "/answer",
+      "path": "shared/workspace_services/voice.py",
+      "handler": "answer",
+      "line": 186
+    },
+    {
+      "method": "POST",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/chat_router.py",
+      "handler": "chat_completion",
+      "line": 19
+    },
+    {
+      "method": "POST",
+      "route_literal": "/stream",
+      "path": "services/assistant-service/app/api/v1/chat_router.py",
+      "handler": "chat_stream",
+      "line": 127
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/conversation_router.py",
+      "handler": "list_conversations",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/conversation_router.py",
+      "handler": "create_conversation",
+      "line": 18
+    },
+    {
+      "method": "GET",
+      "route_literal": "/{conversation_id}",
+      "path": "services/assistant-service/app/api/v1/conversation_router.py",
+      "handler": "get_conversation",
+      "line": 26
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/{conversation_id}",
+      "path": "services/assistant-service/app/api/v1/conversation_router.py",
+      "handler": "update_conversation",
+      "line": 36
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/{conversation_id}",
+      "path": "services/assistant-service/app/api/v1/conversation_router.py",
+      "handler": "delete_conversation",
+      "line": 53
+    },
+    {
+      "method": "POST",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/feedback_router.py",
+      "handler": "submit_feedback",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/assistant-service/app/api/v1/health_router.py",
+      "handler": "health_check",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "route_literal": "/metrics",
+      "path": "services/assistant-service/app/api/v1/health_router.py",
+      "handler": "get_metrics",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "route_literal": "/internal/knowledge/generate",
+      "path": "services/assistant-service/app/api/v1/knowledge_router.py",
+      "handler": "generate",
+      "line": 26
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/model_router.py",
+      "handler": "list_models",
+      "line": 7
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/preference_router.py",
+      "handler": "get_preferences",
+      "line": 9
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/preference_router.py",
+      "handler": "update_preferences",
+      "line": 14
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/memory",
+      "path": "services/assistant-service/app/api/v1/preference_router.py",
+      "handler": "clear_memory",
+      "line": 23
+    },
+    {
+      "method": "GET",
+      "route_literal": "",
+      "path": "services/assistant-service/app/api/v1/tool_router.py",
+      "handler": "list_tools",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/assistant-service/app/main.py",
+      "handler": "health_check_root",
+      "line": 56
+    },
+    {
+      "method": "GET",
+      "route_literal": "/",
+      "path": "services/assistant-service/app/main.py",
+      "handler": "root",
+      "line": 60
+    },
+    {
+      "method": "POST",
+      "route_literal": "/scan",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "trigger_compliance_scan",
+      "line": 34
+    },
+    {
+      "method": "GET",
+      "route_literal": "/findings",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "get_compliance_findings",
+      "line": 72
+    },
+    {
+      "method": "PATCH",
+      "route_literal": "/findings/{finding_id}/status",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "update_finding_status",
+      "line": 92
+    },
+    {
+      "method": "GET",
+      "route_literal": "/rules",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "get_compliance_rules",
+      "line": 106
+    },
+    {
+      "method": "GET",
+      "route_literal": "/scans",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "get_scan_history",
+      "line": 116
+    },
+    {
+      "method": "GET",
+      "route_literal": "/dashboard",
+      "path": "services/compliance-service/app/api/v1/compliance_router.py",
+      "handler": "get_compliance_dashboard_overview",
+      "line": 126
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/compliance-service/app/api/v1/health_router.py",
+      "handler": "health_check",
+      "line": 12
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/health",
+      "path": "services/compliance-service/app/api/v1/health_router.py",
+      "handler": "health_check",
+      "line": 12
+    },
+    {
+      "method": "POST",
+      "route_literal": "/internal/metadata/read",
+      "path": "services/data-intelligence-service/app/main.py",
+      "handler": "read",
+      "line": 258
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/Ingestion-service/app/api/v1/health.py",
+      "handler": "health_check",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "route_literal": "/documents",
+      "path": "services/Ingestion-service/app/api/v1/upload.py",
+      "handler": "list_documents",
+      "line": 30
+    },
+    {
+      "method": "POST",
+      "route_literal": "/documents/upload",
+      "path": "services/Ingestion-service/app/api/v1/upload.py",
+      "handler": "upload_document",
+      "line": 38
+    },
+    {
+      "method": "GET",
+      "route_literal": "/documents/{document_id}",
+      "path": "services/Ingestion-service/app/api/v1/upload.py",
+      "handler": "get_document_status",
+      "line": 199
+    },
+    {
+      "method": "GET",
+      "route_literal": "/documents/{document_id}/normalized",
+      "path": "services/Ingestion-service/app/api/v1/upload.py",
+      "handler": "get_normalized_document",
+      "line": 244
+    },
+    {
+      "method": "GET",
+      "route_literal": "/",
+      "path": "services/Ingestion-service/app/main.py",
+      "handler": "root",
+      "line": 63
+    },
+    {
+      "method": "POST",
+      "route_literal": "/import",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "import_knowledge_package",
+      "line": 42
+    },
+    {
+      "method": "POST",
+      "route_literal": "/import/markdown",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "import_markdown_document",
+      "line": 79
+    },
+    {
+      "method": "GET",
+      "route_literal": "/export",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "export_knowledge_package",
+      "line": 96
+    },
+    {
+      "method": "GET",
+      "route_literal": "/packages/detail",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "get_package",
+      "line": 115
+    },
+    {
+      "method": "POST",
+      "route_literal": "/search",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "search_knowledge",
+      "line": 125
+    },
+    {
+      "method": "POST",
+      "route_literal": "/packages/lifecycle",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "transition_lifecycle",
+      "line": 143
+    },
+    {
+      "method": "GET",
+      "route_literal": "/packages/audit",
+      "path": "services/knowledge-service/app/api/v1/packages_router.py",
+      "handler": "get_package_audit_logs",
+      "line": 169
+    },
+    {
+      "method": "POST",
+      "route_literal": "/internal/graph/window",
+      "path": "services/knowledge-service/app/graph/api.py",
+      "handler": "window",
+      "line": 29
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/knowledge-service/app/main.py",
+      "handler": "health_check",
+      "line": 59
+    },
+    {
+      "method": "GET",
+      "route_literal": "/__gateway/health",
+      "path": "services/knowledge-service/app/main.py",
+      "handler": "health_check",
+      "line": 59
+    },
+    {
+      "method": "POST",
+      "route_literal": "/analyze",
+      "path": "services/maintenance-service/app/api/v1/maintenance_router.py",
+      "handler": "analyze_maintenance",
+      "line": 23
+    },
+    {
+      "method": "GET",
+      "route_literal": "/findings",
+      "path": "services/maintenance-service/app/api/v1/maintenance_router.py",
+      "handler": "get_findings",
+      "line": 94
+    },
+    {
+      "method": "GET",
+      "route_literal": "/dashboard",
+      "path": "services/maintenance-service/app/api/v1/maintenance_router.py",
+      "handler": "get_dashboard",
+      "line": 103
+    },
+    {
+      "method": "GET",
+      "route_literal": "/equipment/{equipment_id}/health",
+      "path": "services/maintenance-service/app/api/v1/maintenance_router.py",
+      "handler": "get_equipment_health",
+      "line": 110
+    },
+    {
+      "method": "GET",
+      "route_literal": "/recommendations",
+      "path": "services/maintenance-service/app/api/v1/maintenance_router.py",
+      "handler": "get_recommendations",
+      "line": 123
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/maintenance-service/app/main.py",
+      "handler": "health_check",
+      "line": 25
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/reasoning-service/app/api/v1/health.py",
+      "handler": "health_check",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "route_literal": "/reason",
+      "path": "services/reasoning-service/app/api/v1/reason.py",
+      "handler": "reason_over_knowledge",
+      "line": 23
+    },
+    {
+      "method": "GET",
+      "route_literal": "/",
+      "path": "services/reasoning-service/app/main.py",
+      "handler": "root",
+      "line": 59
+    },
+    {
+      "method": "GET",
+      "route_literal": "/health",
+      "path": "services/retrievel-service/app/api/v1/health.py",
+      "handler": "health_check",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "route_literal": "/index",
+      "path": "services/retrievel-service/app/api/v1/index.py",
+      "handler": "index_document",
+      "line": 18
+    },
+    {
+      "method": "DELETE",
+      "route_literal": "/index/{document_id}",
+      "path": "services/retrievel-service/app/api/v1/index.py",
+      "handler": "purge_document_index",
+      "line": 39
+    },
+    {
+      "method": "POST",
+      "route_literal": "/search",
+      "path": "services/retrievel-service/app/api/v1/search.py",
+      "handler": "search_knowledge",
+      "line": 22
+    },
+    {
+      "method": "GET",
+      "route_literal": "/",
+      "path": "services/retrievel-service/app/main.py",
+      "handler": "root",
+      "line": 59
+    }
+  ],
+  "frontend_pages": [
+    "about",
+    "api-docs",
+    "auth/callback",
+    "axios-on-axios",
+    "careers",
+    "company/about",
+    "company/axios-on-axios",
+    "company/careers",
+    "company/culture",
+    "company/story",
+    "contact",
+    "culture",
+    "customers",
+    "demo",
+    "enterprise-context",
+    "get-a-demo",
+    "login/enterprise",
+    "login/evaluation",
+    "login/org",
+    "login/organization",
+    "login",
+    ".",
+    "platform",
+    "pricing",
+    "privacy",
+    "products/[slug]",
+    "products/compliance-intelligence",
+    "products/enterprise-context",
+    "products/ingestion-pipeline",
+    "products/maintenance-intelligence",
+    "products/workforce-copilot",
+    "resources",
+    "security",
+    "story",
+    "terms",
+    "workspace/admin",
+    "workspace/apps",
+    "workspace/assistant",
+    "workspace/catalog",
+    "workspace/compliance",
+    "workspace/data-intelligence/[section]",
+    "workspace/data-intelligence",
+    "workspace/documents",
+    "workspace/favorites",
+    "workspace/integrations/connect",
+    "workspace/integrations",
+    "workspace/intelligence",
+    "workspace/investigations",
+    "workspace/issues",
+    "workspace/knowledge",
+    "workspace/maintenance",
+    "workspace/notifications",
+    "workspace/overview",
+    "workspace",
+    "workspace/recent",
+    "workspace/search",
+    "workspace/settings",
+    "workspace/telemetry",
+    "workspace/voice"
+  ],
+  "service_directories": {
+    "assistant-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "compliance-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "data-intelligence-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "Ingestion-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "issues-raise-feature": {
+      "application_entry": false,
+      "has_python_source": false
+    },
+    "knowledge-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "maintenance-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "mcp-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "reasoning-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "retrievel-service": {
+      "application_entry": true,
+      "has_python_source": true
+    },
+    "voice-service": {
+      "application_entry": true,
+      "has_python_source": true
+    }
+  },
+  "worker_paths": [
+    "shared/knowledge/worker.py",
+    "shared/workspace_services/delivery.py",
+    "services/knowledge-service/app/graph/worker.py"
+  ],
+  "migrations": [
+    "003_01_foundation.sql",
+    "003_02_authority.sql",
+    "003_03_runtime.sql",
+    "003_04_legacy.sql",
+    "004_01_resources.sql",
+    "004_02_lifecycle.sql",
+    "004_03_processing.sql",
+    "004_04_contracts.sql",
+    "004_05_provenance.sql",
+    "005_01_ingestion.sql",
+    "006_01_evidence.sql",
+    "006_02_assets.sql",
+    "008_01_graph.sql",
+    "008_02_cutover.sql",
+    "009_01_evaluation_intake.sql",
+    "010_01_operations.sql",
+    "010_02_assessment_evidence.sql",
+    "011_01_integrations.sql",
+    "012_01_workspace_services.sql",
+    "012_02_notification_delivery.sql",
+    "012_03_ticket_events.sql",
+    "013_01_authenticated_ingress.sql",
+    "014_01_data_intelligence.sql"
+  ],
+  "compose": [
+    "infra/compose.data-intelligence-sync.yml",
+    "infra/compose.data-intelligence.yml",
+    "infra/compose.existing.yml",
+    "infra/compose.graph.yml",
+    "infra/compose.observability.yml",
+    "infra/compose.paging.yml",
+    "infra/compose.release.yml",
+    "infra/compose.verification.yml",
+    "infra/compose.voice.yml",
+    "infra/compose.yml"
+  ]
+}

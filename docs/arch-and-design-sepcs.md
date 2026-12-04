@@ -515,3 +515,11 @@ The service shall always prioritize:
 - Consistency
 
 These principles take precedence over implementation convenience.
+
+## Optional structured data intelligence
+
+OpenMetadata owns the structured catalog, lineage, profiling, quality and glossary for each opted-in organization. The Axios Integration Service owns connection registration and user credential binding. The private Data Intelligence adapter exposes verified metadata reads to the Console and authorized MCP tools. Document indexing, retrieval, Graphify, Neo4j and Voice retain their separate runtime paths. [Data Intelligence architecture](task14/architecture.md)
+
+## Release verification
+
+[Task 14A verification and availability](task14a/README.md) is the current local release assessment. It indexes the active and legacy service surfaces, functional coverage, open security gates and the evidence needed before a controlled release.

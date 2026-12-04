@@ -1,0 +1,46 @@
+{
+  "dataset": "NASA C-MAPSS FD001 simulator",
+  "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+  "numpy": "2.5.5",
+  "degradation_detection_proxy": {
+    "definition": "last 20 cycles on 20 held-out run-to-failure training engines",
+    "feature": "sensor 7",
+    "trailing_mad": {
+      "precision": 0.3103448275862069,
+      "recall": 0.0225,
+      "false_alarm_rate": 0.005190760446405399,
+      "median_lead_cycles_among_detected": 3,
+      "detected_engines": 5,
+      "counts": {
+        "tp": 9,
+        "fp": 20,
+        "fn": 391,
+        "tn": 3833
+      }
+    },
+    "trained_percentile_limits": {
+      "precision": 0.4711168164313222,
+      "recall": 0.9175,
+      "false_alarm_rate": 0.1069296651959512,
+      "median_lead_cycles_among_detected": 19.0,
+      "detected_engines": 20,
+      "counts": {
+        "tp": 367,
+        "fp": 412,
+        "fn": 33,
+        "tn": 3441
+      }
+    }
+  },
+  "rul_offline_only": {
+    "test_engines": 100,
+    "lifetime_median": {
+      "mae_cycles": 31.05,
+      "rmse_cycles": 39.84858843171236
+    },
+    "ridge_regression": {
+      "mae_cycles": 26.050117799396645,
+      "rmse_cycles": 31.379190206949154
+    }
+  }
+}

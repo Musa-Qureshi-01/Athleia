@@ -1,0 +1,41 @@
+{
+  "documents": {
+    "pump": ["Feed pump operating envelope", ["P-101 delivers process water at a discharge pressure of 420 kPa. The low suction interlock operates at 80 kPa.", "The feed pump seal flush must remain open during startup. Inspect the mechanical seal for leakage.", "For P-101 vibration above 7 mm/s, notify the shift supervisor and inspect bearing alignment."]],
+    "standby": ["Standby pump specification", ["P-102 is the standby pump. Its rated discharge pressure is 350 kPa.", "Exercise the spare transfer pump once each month and enter the result in the duty log."]],
+    "drive": ["Variable frequency drive manual", ["VFD-12 regulates motor speed using a variable frequency drive. Minimum continuous frequency is 25 Hz.", "The drive cooling fan alarm indicates restricted airflow in the cabinet. Clean the intake filter."]],
+    "pressure": ["Pressure instrument calibration", ["PT-202 is a pressure transmitter with a calibrated span of 0 to 600 kPa.", "Calibrate the pressure instrument against the reference gauge every six months and record as-found readings."]],
+    "safety": ["Protective equipment procedure", ["Personal protective equipment for the wash station includes splash goggles and chemical-resistant gloves.", "Replace damaged eye protection before entering the wash bay."]],
+    "cold": ["Cold room temperature limits", ["TT-204 reports cold room temperature. Refrigerated inventory must remain between 2 and 8 degrees Celsius.", "If chilled storage becomes too warm, move stock to the backup room before resetting the controller."]],
+    "packing": ["Shipping and packaging standard", ["Seal cartons with woven tape. Place the packing list inside a clear pouch on the shipping case.", "Cold chain dispatch requires an insulated box and a calibrated temperature logger."]],
+    "belt": ["Conveyor service handbook", ["CV-18 belt tracking is adjusted with the tail pulley. Uneven loading causes edge wear.", "Inspect the conveyor take-up assembly for belt tension during scheduled maintenance."]],
+    "drawing": ["Station piping and instrumentation diagram", ["Piping instrumentation diagram PID-34 shows the feed header and isolation valve XV-12 upstream of P-101.", "The drawing legend uses dashed lines for electrical control signals and solid lines for process piping."]],
+    "filter": ["Air filter inspection standard", ["Differential pressure across filter F-21 must stay below 15 kPa. A high reading signals a clogged element.", "Replace the filter cartridge during the scheduled maintenance window."]],
+    "accounts": ["Supplier invoice approval", ["Accounts payable routes invoices above 5000 dollars to the procurement manager.", "Match the purchase order and delivery receipt before releasing payment."]],
+    "water": ["Wash water sampling plan", ["The quality laboratory measures water conductivity every Tuesday and Thursday.", "Label the sample bottle with the collection date, station and technician."]],
+    "training": ["Shift handover log", ["Outgoing operators record pending maintenance permits and open alarms in the shift handover register.", "The incoming shift lead acknowledges unresolved work orders before assuming control."]],
+    "motor": ["Motor bearing guidance", ["Motor bearing temperature exceeding 85 degrees Celsius requires a lubrication inspection.", "Misalignment and loose mounts contribute to rotating equipment vibration."]]
+  },
+  "queries": [
+    ["exact tag","PT-202",{"pressure:0":3}],
+    ["factual","What is the rated discharge pressure of P-102?",{"standby:0":3}],
+    ["technical","minimum speed setting in Hz for the variable frequency drive",{"drive:0":3}],
+    ["abbreviation","PPE for the wash station",{"safety:0":3,"safety:1":1}],
+    ["spelling","presure instrument calibration interval",{"pressure:1":3,"pressure:0":1}],
+    ["identifier variation","TT204",{"cold:0":3}],
+    ["technical","P&ID feed header isolation valve",{"drawing:0":3}],
+    ["paraphrase","Which knob arrangement keeps the moving belt centered?",{"belt:0":3,"belt:1":1}],
+    ["paraphrase","Who signs off expensive vendor bills?",{"accounts:0":3,"accounts:1":1}],
+    ["multi-document","Compare discharge pressures of P-101 and P-102",{"pump:0":3,"standby:0":3}],
+    ["multi-document","Compare cold storage limits and cold chain dispatch requirements",{"cold:0":3,"packing:1":3,"cold:1":1}],
+    ["ambiguous","temperature",{"cold:0":3,"motor:0":3,"packing:1":2}],
+    ["ambiguous","maintenance",{"training:0":2,"belt:1":2,"filter:1":2}],
+    ["navigational","Shipping and packaging standard",{"packing:0":3,"packing:1":2}],
+    ["factual","when is water conductivity sampled",{"water:0":3}],
+    ["technical","dashed lines on the drawing legend",{"drawing:1":3}],
+    ["technical","how to respond when the drive cooling fan alarm appears",{"drive:1":3}],
+    ["natural language","what should operators record when changing shifts",{"training:0":3,"training:1":2}],
+    ["technical","filter differential pressure limit",{"filter:0":3}],
+    ["unanswerable","ZX-99999",{}],
+    ["unanswerable","interstellar pulsar ephemeris",{}]
+  ]
+}

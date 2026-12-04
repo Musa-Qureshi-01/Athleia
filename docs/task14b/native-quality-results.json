@@ -1,0 +1,12 @@
+[
+  {
+    "name": "fixture_expected_rows",
+    "status": "Success",
+    "observed_at_utc": "2026-12-04T06:47:37.9340000Z"
+  },
+  {
+    "name": "fixture_failure_example",
+    "status": "Failed",
+    "observed_at_utc": "2026-12-04T06:47:38.0450000Z"
+  }
+]

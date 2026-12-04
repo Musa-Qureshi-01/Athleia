@@ -1,0 +1,12 @@
+services:
+  verify-load:
+    profiles: [verify-load]
+    image: grafana/k6:1.3.0
+    environment:
+      AXIOS_LOAD_ORIGIN: http://edge:8080
+      AXIOS_GRAPH_DEGRADATION: "1"
+    volumes:
+      - ./release/capacity.k6.js:/workload.js:ro
+      - ${AXIOS_CAPACITY_ROOT:?Set the disposable fixture directory}/actors.json:/fixtures/actors.json:ro
+      - ${AXIOS_CAPACITY_ROOT:?Set the disposable fixture directory}/results:/results
+    networks: [app]

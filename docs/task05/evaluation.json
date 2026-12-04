@@ -1,0 +1,261 @@
+[
+  {
+    "file": "shift.txt",
+    "bytes": 2777,
+    "elapsed_s": 1.955,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 5,
+    "fields_found": 5,
+    "fields_total": 5,
+    "blocks": 3,
+    "chunks": 5,
+    "max_chunk_tokens": 252,
+    "parser": "utf8",
+    "parser_cpu_s": 0.4785,
+    "parser_peak_rss_mib": 18.48,
+    "figures": 0,
+    "pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "file": "service.md",
+    "bytes": 105,
+    "elapsed_s": 7.067,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 5,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 5,
+    "chunks": 5,
+    "max_chunk_tokens": 7,
+    "parser": "docling",
+    "parser_cpu_s": 5.3626,
+    "parser_peak_rss_mib": 174.2,
+    "figures": 0,
+    "pages": [
+      1
+    ]
+  },
+  {
+    "file": "procedure.html",
+    "bytes": 181,
+    "elapsed_s": 6.793,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 4,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 4,
+    "max_chunk_tokens": 6,
+    "parser": "docling",
+    "parser_cpu_s": 5.094,
+    "parser_peak_rss_mib": 173.68,
+    "figures": 0,
+    "pages": [
+      1
+    ]
+  },
+  {
+    "file": "readings.csv",
+    "bytes": 51,
+    "elapsed_s": 1.582,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 1,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 1,
+    "chunks": 1,
+    "max_chunk_tokens": 16,
+    "parser": "csv",
+    "parser_cpu_s": 0.5144,
+    "parser_peak_rss_mib": 21.5,
+    "figures": 0,
+    "pages": [
+      1
+    ],
+    "table_cells_correct": 9,
+    "table_cells_total": 9
+  },
+  {
+    "file": "inspection.docx",
+    "bytes": 36832,
+    "elapsed_s": 6.729,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 4,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 4,
+    "max_chunk_tokens": 16,
+    "parser": "docling",
+    "parser_cpu_s": 5.0975,
+    "parser_peak_rss_mib": 178.17,
+    "figures": 0,
+    "pages": [
+      1
+    ],
+    "table_cells_correct": 9,
+    "table_cells_total": 9
+  },
+  {
+    "file": "handover.pptx",
+    "bytes": 29125,
+    "elapsed_s": 7.082,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 4,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 4,
+    "max_chunk_tokens": 7,
+    "parser": "docling",
+    "parser_cpu_s": 5.3982,
+    "parser_peak_rss_mib": 174.78,
+    "figures": 0,
+    "pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "file": "measurements.xlsx",
+    "bytes": 5461,
+    "elapsed_s": 6.865,
+    "state": "indexed",
+    "error": null,
+    "merged_ranges_correct": 1,
+    "citation_spans_correct": 3,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 3,
+    "chunks": 3,
+    "max_chunk_tokens": 16,
+    "parser": "docling",
+    "parser_cpu_s": 5.1558,
+    "parser_peak_rss_mib": 174.59,
+    "figures": 0,
+    "pages": [
+      1,
+      2
+    ],
+    "table_cells_correct": 9,
+    "table_cells_total": 9
+  },
+  {
+    "file": "manual.pdf",
+    "bytes": 2201,
+    "elapsed_s": 2.665,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 5,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 6,
+    "chunks": 5,
+    "max_chunk_tokens": 16,
+    "parser": "pdfplumber-pdfium",
+    "parser_cpu_s": 1.4726,
+    "parser_peak_rss_mib": 83.09,
+    "figures": 1,
+    "pages": [
+      1,
+      2
+    ],
+    "table_cells_correct": 9,
+    "table_cells_total": 9
+  },
+  {
+    "file": "schematic.pdf",
+    "bytes": 1723,
+    "elapsed_s": 2.675,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 2,
+    "fields_found": 3,
+    "fields_total": 3,
+    "blocks": 3,
+    "chunks": 2,
+    "max_chunk_tokens": 5,
+    "parser": "pdfplumber-pdfium",
+    "parser_cpu_s": 1.4891,
+    "parser_peak_rss_mib": 70.61,
+    "figures": 1,
+    "pages": [
+      1
+    ]
+  },
+  {
+    "file": "scanned-log.pdf",
+    "bytes": 17869,
+    "elapsed_s": 7.058,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 3,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 3,
+    "max_chunk_tokens": 3,
+    "parser": "pdfplumber-pdfium",
+    "parser_cpu_s": 5.8268,
+    "parser_peak_rss_mib": 347.36,
+    "figures": 1,
+    "pages": [
+      1
+    ],
+    "ocr_character_errors": 0,
+    "ocr_reference_chars": 51
+  },
+  {
+    "file": "scan.jpg",
+    "bytes": 24814,
+    "elapsed_s": 7.08,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 3,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 3,
+    "max_chunk_tokens": 3,
+    "parser": "rapidocr-ppocr",
+    "parser_cpu_s": 5.8761,
+    "parser_peak_rss_mib": 353.79,
+    "figures": 1,
+    "pages": [
+      1
+    ],
+    "ocr_character_errors": 2,
+    "ocr_reference_chars": 51
+  },
+  {
+    "file": "scan.png",
+    "bytes": 17321,
+    "elapsed_s": 7.472,
+    "state": "indexed",
+    "error": null,
+    "citation_spans_correct": 3,
+    "fields_found": 4,
+    "fields_total": 4,
+    "blocks": 4,
+    "chunks": 3,
+    "max_chunk_tokens": 3,
+    "parser": "rapidocr-ppocr",
+    "parser_cpu_s": 6.1121,
+    "parser_peak_rss_mib": 352.63,
+    "figures": 1,
+    "pages": [
+      1
+    ],
+    "ocr_character_errors": 0,
+    "ocr_reference_chars": 51
+  }
+]

@@ -1,0 +1,866 @@
+{
+  "tempo_prometheus": [
+    {
+      "arm": "active-40",
+      "traces": {
+        "gateway.assistant:200": {
+          "request": {
+            "n": 9,
+            "p50_ms": 618.07,
+            "p95_ms": 1888.43
+          },
+          "redis.admission": {
+            "n": 9,
+            "p50_ms": 7.38,
+            "p95_ms": 28.08
+          },
+          "gateway.ingress_admission": {
+            "n": 9,
+            "p50_ms": 6.06,
+            "p95_ms": 72.07
+          },
+          "gateway.session_verification": {
+            "n": 9,
+            "p50_ms": 3.81,
+            "p95_ms": 47.52
+          },
+          "database.runtime_transaction": {
+            "n": 9,
+            "p50_ms": 323.25,
+            "p95_ms": 1471.98
+          },
+          "gateway.workspace_authorization": {
+            "n": 9,
+            "p50_ms": 59.87,
+            "p95_ms": 306.61
+          },
+          "database_spans_per_request": {
+            "n": 9,
+            "p50_ms": 4,
+            "p95_ms": 4
+          }
+        },
+        "gateway.ingestion:503": {
+          "request": {
+            "n": 2,
+            "p50_ms": 149.22,
+            "p95_ms": 227.17
+          },
+          "redis.admission": {
+            "n": 2,
+            "p50_ms": 6.73,
+            "p95_ms": 9.54
+          },
+          "gateway.ingress_admission": {
+            "n": 2,
+            "p50_ms": 7.58,
+            "p95_ms": 12.75
+          },
+          "gateway.session_verification": {
+            "n": 2,
+            "p50_ms": 4.47,
+            "p95_ms": 8.18
+          },
+          "database.runtime_transaction": {
+            "n": 2,
+            "p50_ms": 129.4,
+            "p95_ms": 194.87
+          },
+          "gateway.workspace_authorization": {
+            "n": 2,
+            "p50_ms": 53.35,
+            "p95_ms": 78.14
+          },
+          "database_spans_per_request": {
+            "n": 2,
+            "p50_ms": 2.0,
+            "p95_ms": 2
+          }
+        },
+        "gateway.ingestion:202": {
+          "request": {
+            "n": 2,
+            "p50_ms": 464.33,
+            "p95_ms": 689.62
+          },
+          "redis.admission": {
+            "n": 2,
+            "p50_ms": 13.82,
+            "p95_ms": 20.47
+          },
+          "gateway.ingress_admission": {
+            "n": 2,
+            "p50_ms": 14.22,
+            "p95_ms": 17.49
+          },
+          "gateway.session_verification": {
+            "n": 2,
+            "p50_ms": 4.39,
+            "p95_ms": 5.72
+          },
+          "database.runtime_transaction": {
+            "n": 2,
+            "p50_ms": 417.57,
+            "p95_ms": 621.57
+          },
+          "gateway.workspace_authorization": {
+            "n": 2,
+            "p50_ms": 142.05,
+            "p95_ms": 232.78
+          },
+          "database_spans_per_request": {
+            "n": 2,
+            "p50_ms": 3.0,
+            "p95_ms": 3
+          }
+        },
+        "gateway.ingestion:404": {
+          "request": {
+            "n": 1,
+            "p50_ms": 752.18,
+            "p95_ms": 752.18
+          },
+          "redis.admission": {
+            "n": 1,
+            "p50_ms": 177.52,
+            "p95_ms": 177.52
+          },
+          "gateway.ingress_admission": {
+            "n": 1,
+            "p50_ms": 224.95,
+            "p95_ms": 224.95
+          },
+          "gateway.session_verification": {
+            "n": 1,
+            "p50_ms": 47.43,
+            "p95_ms": 47.43
+          },
+          "database.runtime_transaction": {
+            "n": 1,
+            "p50_ms": 410.35,
+            "p95_ms": 410.35
+          },
+          "gateway.workspace_authorization": {
+            "n": 1,
+            "p50_ms": 206.09,
+            "p95_ms": 206.09
+          },
+          "database_spans_per_request": {
+            "n": 1,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:200": {
+          "request": {
+            "n": 15,
+            "p50_ms": 371.99,
+            "p95_ms": 856.23
+          },
+          "redis.admission": {
+            "n": 15,
+            "p50_ms": 14.82,
+            "p95_ms": 41.04
+          },
+          "gateway.ingress_admission": {
+            "n": 15,
+            "p50_ms": 11.9,
+            "p95_ms": 48.01
+          },
+          "gateway.session_verification": {
+            "n": 15,
+            "p50_ms": 5.98,
+            "p95_ms": 50.59
+          },
+          "database.runtime_transaction": {
+            "n": 15,
+            "p50_ms": 314.29,
+            "p95_ms": 724.6
+          },
+          "gateway.workspace_authorization": {
+            "n": 15,
+            "p50_ms": 99.5,
+            "p95_ms": 352.79
+          },
+          "database_spans_per_request": {
+            "n": 15,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:201": {
+          "request": {
+            "n": 4,
+            "p50_ms": 511.09,
+            "p95_ms": 711.33
+          },
+          "redis.admission": {
+            "n": 4,
+            "p50_ms": 21.74,
+            "p95_ms": 23.8
+          },
+          "gateway.ingress_admission": {
+            "n": 4,
+            "p50_ms": 14.57,
+            "p95_ms": 36.83
+          },
+          "gateway.session_verification": {
+            "n": 4,
+            "p50_ms": 5.02,
+            "p95_ms": 34.98
+          },
+          "database.runtime_transaction": {
+            "n": 4,
+            "p50_ms": 416.51,
+            "p95_ms": 542.52
+          },
+          "gateway.workspace_authorization": {
+            "n": 4,
+            "p50_ms": 141.3,
+            "p95_ms": 220.3
+          },
+          "database_spans_per_request": {
+            "n": 4,
+            "p50_ms": 2.0,
+            "p95_ms": 2
+          }
+        }
+      },
+      "database": {
+        "database_connections_in_use": 7.0,
+        "database_waiters": 0.0
+      }
+    },
+    {
+      "arm": "active-repeat-40",
+      "traces": {
+        "gateway.assistant:200": {
+          "request": {
+            "n": 14,
+            "p50_ms": 474.7,
+            "p95_ms": 583.09
+          },
+          "redis.admission": {
+            "n": 14,
+            "p50_ms": 4.71,
+            "p95_ms": 12.31
+          },
+          "gateway.ingress_admission": {
+            "n": 14,
+            "p50_ms": 3.68,
+            "p95_ms": 9.41
+          },
+          "gateway.session_verification": {
+            "n": 14,
+            "p50_ms": 1.52,
+            "p95_ms": 2.53
+          },
+          "database.runtime_transaction": {
+            "n": 14,
+            "p50_ms": 192.77,
+            "p95_ms": 287.04
+          },
+          "gateway.workspace_authorization": {
+            "n": 14,
+            "p50_ms": 34.11,
+            "p95_ms": 53.13
+          },
+          "database_spans_per_request": {
+            "n": 14,
+            "p50_ms": 4.0,
+            "p95_ms": 4
+          }
+        },
+        "gateway.ingestion:202": {
+          "request": {
+            "n": 3,
+            "p50_ms": 163.64,
+            "p95_ms": 245.24
+          },
+          "redis.admission": {
+            "n": 3,
+            "p50_ms": 6.11,
+            "p95_ms": 7.87
+          },
+          "gateway.ingress_admission": {
+            "n": 3,
+            "p50_ms": 3.09,
+            "p95_ms": 4.99
+          },
+          "gateway.session_verification": {
+            "n": 3,
+            "p50_ms": 1.32,
+            "p95_ms": 1.81
+          },
+          "database.runtime_transaction": {
+            "n": 3,
+            "p50_ms": 152.13,
+            "p95_ms": 229.95
+          },
+          "gateway.workspace_authorization": {
+            "n": 3,
+            "p50_ms": 32.96,
+            "p95_ms": 45.35
+          },
+          "database_spans_per_request": {
+            "n": 3,
+            "p50_ms": 3,
+            "p95_ms": 3
+          }
+        },
+        "gateway.ingestion:503": {
+          "request": {
+            "n": 3,
+            "p50_ms": 156.6,
+            "p95_ms": 248.42
+          },
+          "redis.admission": {
+            "n": 3,
+            "p50_ms": 9.14,
+            "p95_ms": 20.48
+          },
+          "gateway.ingress_admission": {
+            "n": 3,
+            "p50_ms": 7.08,
+            "p95_ms": 21.67
+          },
+          "gateway.session_verification": {
+            "n": 3,
+            "p50_ms": 5.97,
+            "p95_ms": 7.98
+          },
+          "database.runtime_transaction": {
+            "n": 3,
+            "p50_ms": 135.17,
+            "p95_ms": 203.23
+          },
+          "gateway.workspace_authorization": {
+            "n": 3,
+            "p50_ms": 67.11,
+            "p95_ms": 83.19
+          },
+          "database_spans_per_request": {
+            "n": 3,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        },
+        "gateway.ingestion:404": {
+          "request": {
+            "n": 1,
+            "p50_ms": 84.47,
+            "p95_ms": 84.47
+          },
+          "redis.admission": {
+            "n": 1,
+            "p50_ms": 7.83,
+            "p95_ms": 7.83
+          },
+          "gateway.ingress_admission": {
+            "n": 1,
+            "p50_ms": 5.56,
+            "p95_ms": 5.56
+          },
+          "gateway.session_verification": {
+            "n": 1,
+            "p50_ms": 1.67,
+            "p95_ms": 1.67
+          },
+          "database.runtime_transaction": {
+            "n": 1,
+            "p50_ms": 70.73,
+            "p95_ms": 70.73
+          },
+          "gateway.workspace_authorization": {
+            "n": 1,
+            "p50_ms": 32.59,
+            "p95_ms": 32.59
+          },
+          "database_spans_per_request": {
+            "n": 1,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:200": {
+          "request": {
+            "n": 22,
+            "p50_ms": 103.1,
+            "p95_ms": 253.85
+          },
+          "redis.admission": {
+            "n": 22,
+            "p50_ms": 5.67,
+            "p95_ms": 12.06
+          },
+          "gateway.ingress_admission": {
+            "n": 22,
+            "p50_ms": 3.76,
+            "p95_ms": 14.85
+          },
+          "gateway.session_verification": {
+            "n": 22,
+            "p50_ms": 1.42,
+            "p95_ms": 3.04
+          },
+          "database.runtime_transaction": {
+            "n": 22,
+            "p50_ms": 91.82,
+            "p95_ms": 216.08
+          },
+          "gateway.workspace_authorization": {
+            "n": 22,
+            "p50_ms": 33.34,
+            "p95_ms": 73.33
+          },
+          "database_spans_per_request": {
+            "n": 22,
+            "p50_ms": 2.0,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:201": {
+          "request": {
+            "n": 5,
+            "p50_ms": 100.46,
+            "p95_ms": 121.38
+          },
+          "redis.admission": {
+            "n": 5,
+            "p50_ms": 4.88,
+            "p95_ms": 12.0
+          },
+          "gateway.ingress_admission": {
+            "n": 5,
+            "p50_ms": 4.55,
+            "p95_ms": 5.92
+          },
+          "gateway.session_verification": {
+            "n": 5,
+            "p50_ms": 1.0,
+            "p95_ms": 1.71
+          },
+          "database.runtime_transaction": {
+            "n": 5,
+            "p50_ms": 88.6,
+            "p95_ms": 102.05
+          },
+          "gateway.workspace_authorization": {
+            "n": 5,
+            "p50_ms": 38.9,
+            "p95_ms": 42.59
+          },
+          "database_spans_per_request": {
+            "n": 5,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        }
+      },
+      "database": {
+        "database_connections_in_use": 8.0,
+        "database_waiters": 0.0
+      }
+    },
+    {
+      "arm": "disabled-40",
+      "traces": {
+        "gateway.assistant:200": {
+          "request": {
+            "n": 11,
+            "p50_ms": 431.82,
+            "p95_ms": 467.67
+          },
+          "redis.admission": {
+            "n": 11,
+            "p50_ms": 3.72,
+            "p95_ms": 13.36
+          },
+          "gateway.ingress_admission": {
+            "n": 11,
+            "p50_ms": 2.67,
+            "p95_ms": 53.16
+          },
+          "gateway.session_verification": {
+            "n": 11,
+            "p50_ms": 0.82,
+            "p95_ms": 22.95
+          },
+          "database.runtime_transaction": {
+            "n": 11,
+            "p50_ms": 152.63,
+            "p95_ms": 185.57
+          },
+          "gateway.workspace_authorization": {
+            "n": 11,
+            "p50_ms": 25.92,
+            "p95_ms": 165.6
+          },
+          "database_spans_per_request": {
+            "n": 11,
+            "p50_ms": 4,
+            "p95_ms": 4
+          }
+        },
+        "gateway.ingestion:202": {
+          "request": {
+            "n": 3,
+            "p50_ms": 137.96,
+            "p95_ms": 164.49
+          },
+          "redis.admission": {
+            "n": 3,
+            "p50_ms": 4.68,
+            "p95_ms": 4.85
+          },
+          "gateway.ingress_admission": {
+            "n": 3,
+            "p50_ms": 2.46,
+            "p95_ms": 4.29
+          },
+          "gateway.session_verification": {
+            "n": 3,
+            "p50_ms": 0.95,
+            "p95_ms": 3.3
+          },
+          "database.runtime_transaction": {
+            "n": 3,
+            "p50_ms": 128.87,
+            "p95_ms": 148.55
+          },
+          "gateway.workspace_authorization": {
+            "n": 3,
+            "p50_ms": 27.73,
+            "p95_ms": 31.4
+          },
+          "database_spans_per_request": {
+            "n": 3,
+            "p50_ms": 3,
+            "p95_ms": 3
+          }
+        },
+        "gateway.ingestion:503": {
+          "request": {
+            "n": 6,
+            "p50_ms": 69.84,
+            "p95_ms": 80.89
+          },
+          "redis.admission": {
+            "n": 6,
+            "p50_ms": 3.82,
+            "p95_ms": 6.39
+          },
+          "gateway.ingress_admission": {
+            "n": 6,
+            "p50_ms": 3.97,
+            "p95_ms": 11.0
+          },
+          "gateway.session_verification": {
+            "n": 6,
+            "p50_ms": 0.72,
+            "p95_ms": 1.63
+          },
+          "database.runtime_transaction": {
+            "n": 6,
+            "p50_ms": 62.1,
+            "p95_ms": 69.56
+          },
+          "gateway.workspace_authorization": {
+            "n": 6,
+            "p50_ms": 25.8,
+            "p95_ms": 30.97
+          },
+          "database_spans_per_request": {
+            "n": 6,
+            "p50_ms": 2.0,
+            "p95_ms": 3
+          }
+        },
+        "gateway.principal:201": {
+          "request": {
+            "n": 2,
+            "p50_ms": 85.0,
+            "p95_ms": 113.2
+          },
+          "redis.admission": {
+            "n": 2,
+            "p50_ms": 4.58,
+            "p95_ms": 5.69
+          },
+          "gateway.ingress_admission": {
+            "n": 2,
+            "p50_ms": 3.06,
+            "p95_ms": 3.82
+          },
+          "gateway.session_verification": {
+            "n": 2,
+            "p50_ms": 1.19,
+            "p95_ms": 1.71
+          },
+          "database.runtime_transaction": {
+            "n": 2,
+            "p50_ms": 72.81,
+            "p95_ms": 96.9
+          },
+          "gateway.workspace_authorization": {
+            "n": 2,
+            "p50_ms": 29.07,
+            "p95_ms": 40.43
+          },
+          "database_spans_per_request": {
+            "n": 2,
+            "p50_ms": 2.0,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:200": {
+          "request": {
+            "n": 10,
+            "p50_ms": 67.35,
+            "p95_ms": 209.12
+          },
+          "redis.admission": {
+            "n": 10,
+            "p50_ms": 3.88,
+            "p95_ms": 11.31
+          },
+          "gateway.ingress_admission": {
+            "n": 10,
+            "p50_ms": 5.14,
+            "p95_ms": 8.87
+          },
+          "gateway.session_verification": {
+            "n": 10,
+            "p50_ms": 1.17,
+            "p95_ms": 2.75
+          },
+          "database.runtime_transaction": {
+            "n": 10,
+            "p50_ms": 57.56,
+            "p95_ms": 188.3
+          },
+          "gateway.workspace_authorization": {
+            "n": 10,
+            "p50_ms": 20.13,
+            "p95_ms": 62.66
+          },
+          "database_spans_per_request": {
+            "n": 10,
+            "p50_ms": 2.0,
+            "p95_ms": 3
+          }
+        }
+      },
+      "database": {
+        "database_connections_in_use": 3.0,
+        "database_waiters": 0.0
+      }
+    },
+    {
+      "arm": "disabled-repeat-40",
+      "traces": {
+        "gateway.assistant:200": {
+          "request": {
+            "n": 10,
+            "p50_ms": 460.65,
+            "p95_ms": 554.6
+          },
+          "redis.admission": {
+            "n": 10,
+            "p50_ms": 5.05,
+            "p95_ms": 9.98
+          },
+          "gateway.ingress_admission": {
+            "n": 10,
+            "p50_ms": 4.0,
+            "p95_ms": 6.87
+          },
+          "gateway.session_verification": {
+            "n": 10,
+            "p50_ms": 1.54,
+            "p95_ms": 2.8
+          },
+          "database.runtime_transaction": {
+            "n": 10,
+            "p50_ms": 182.23,
+            "p95_ms": 246.43
+          },
+          "gateway.workspace_authorization": {
+            "n": 10,
+            "p50_ms": 34.85,
+            "p95_ms": 51.36
+          },
+          "database_spans_per_request": {
+            "n": 10,
+            "p50_ms": 4.0,
+            "p95_ms": 4
+          }
+        },
+        "gateway.ingestion:503": {
+          "request": {
+            "n": 5,
+            "p50_ms": 111.35,
+            "p95_ms": 207.06
+          },
+          "redis.admission": {
+            "n": 5,
+            "p50_ms": 6.77,
+            "p95_ms": 10.56
+          },
+          "gateway.ingress_admission": {
+            "n": 5,
+            "p50_ms": 3.7,
+            "p95_ms": 12.88
+          },
+          "gateway.session_verification": {
+            "n": 5,
+            "p50_ms": 1.18,
+            "p95_ms": 9.34
+          },
+          "database.runtime_transaction": {
+            "n": 5,
+            "p50_ms": 101.18,
+            "p95_ms": 169.67
+          },
+          "gateway.workspace_authorization": {
+            "n": 5,
+            "p50_ms": 43.22,
+            "p95_ms": 105.49
+          },
+          "database_spans_per_request": {
+            "n": 5,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        },
+        "gateway.ingestion:202": {
+          "request": {
+            "n": 4,
+            "p50_ms": 153.11,
+            "p95_ms": 197.6
+          },
+          "redis.admission": {
+            "n": 4,
+            "p50_ms": 3.95,
+            "p95_ms": 6.8
+          },
+          "gateway.ingress_admission": {
+            "n": 4,
+            "p50_ms": 2.92,
+            "p95_ms": 5.09
+          },
+          "gateway.session_verification": {
+            "n": 4,
+            "p50_ms": 1.18,
+            "p95_ms": 1.81
+          },
+          "database.runtime_transaction": {
+            "n": 4,
+            "p50_ms": 141.71,
+            "p95_ms": 183.39
+          },
+          "gateway.workspace_authorization": {
+            "n": 4,
+            "p50_ms": 26.13,
+            "p95_ms": 46.18
+          },
+          "database_spans_per_request": {
+            "n": 4,
+            "p50_ms": 3.0,
+            "p95_ms": 3
+          }
+        },
+        "gateway.ingestion:404": {
+          "request": {
+            "n": 2,
+            "p50_ms": 92.85,
+            "p95_ms": 119.52
+          },
+          "redis.admission": {
+            "n": 2,
+            "p50_ms": 6.11,
+            "p95_ms": 6.81
+          },
+          "gateway.ingress_admission": {
+            "n": 2,
+            "p50_ms": 3.91,
+            "p95_ms": 4.64
+          },
+          "gateway.session_verification": {
+            "n": 2,
+            "p50_ms": 2.22,
+            "p95_ms": 2.86
+          },
+          "database.runtime_transaction": {
+            "n": 2,
+            "p50_ms": 80.4,
+            "p95_ms": 103.05
+          },
+          "gateway.workspace_authorization": {
+            "n": 2,
+            "p50_ms": 42.62,
+            "p95_ms": 53.95
+          },
+          "database_spans_per_request": {
+            "n": 2,
+            "p50_ms": 2.0,
+            "p95_ms": 2
+          }
+        },
+        "gateway.principal:200": {
+          "request": {
+            "n": 13,
+            "p50_ms": 91.85,
+            "p95_ms": 135.25
+          },
+          "redis.admission": {
+            "n": 13,
+            "p50_ms": 4.71,
+            "p95_ms": 10.19
+          },
+          "gateway.ingress_admission": {
+            "n": 13,
+            "p50_ms": 3.38,
+            "p95_ms": 9.05
+          },
+          "gateway.session_verification": {
+            "n": 13,
+            "p50_ms": 0.95,
+            "p95_ms": 3.69
+          },
+          "database.runtime_transaction": {
+            "n": 13,
+            "p50_ms": 81.85,
+            "p95_ms": 117.11
+          },
+          "gateway.workspace_authorization": {
+            "n": 13,
+            "p50_ms": 25.94,
+            "p95_ms": 37.99
+          },
+          "database_spans_per_request": {
+            "n": 13,
+            "p50_ms": 2,
+            "p95_ms": 2
+          }
+        }
+      },
+      "database": {
+        "database_connections_in_use": 1.0,
+        "database_waiters": 0.0
+      }
+    }
+  ],
+  "workspace_context_abba": {
+    "before": {
+      "count": 200,
+      "p50_ms": 8.066,
+      "p95_ms": 13.33
+    },
+    "after": {
+      "count": 200,
+      "p50_ms": 6.482,
+      "p95_ms": 7.921
+    }
+  }
+}

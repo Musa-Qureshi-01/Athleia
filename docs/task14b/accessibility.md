@@ -1,0 +1,8 @@
+
+The six affected routes were Data Intelligence Overview, Data Catalog, Data Lineage, Data Quality, Business Glossary and Data Governance. In the original Console image, axe traced each finding to the current breadcrumb label. It measured **1.61:1** for `#bbc7ca` on `#f6f7f8`. The breadcrumb now uses the existing secondary text color and reserves the subdued border color for decorative separators. The metadata disclosure inherits the existing visible keyboard focus style. The 4.5:1 AA minimum applies to this 12 px text. [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+The rebuilt browser run passed with zero contrast violations on the six routes. Keyboard testing moved from the previous sidebar link to the disclosure with Tab, confirmed a visible outline, collapsed it with Enter, reopened it with Space, and used Tab and Enter to select Data Catalog and verify the active-route indicator. The wider sweep retained desktop and mobile viewports, both mobile sign-in pages and personal-account denial. These checks do not certify WCAG compliance for the full application. [WCAG visible focus](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
+
+The before and after reports each contain 57 browser records and zero horizontal overflows. The corrected light-theme colors `#465960` on `#f6f7f8` calculate to **6.85:1**. The existing dark-theme token pair calculates to **10.95:1**. The keyboard journey ran in the browser; the dark-theme ratio was calculated from the CSS tokens.
+
+The final Console image also passed the browser suite after the decorative separators were marked hidden from assistive technology. [Browser evidence](accessibility-evidence.json)

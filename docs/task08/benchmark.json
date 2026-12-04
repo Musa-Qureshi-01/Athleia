@@ -1,0 +1,129 @@
+{
+  "graphify": "0.9.125",
+  "cases": [
+    [
+      "Transfer specification",
+      "P-101 feeds V-202.",
+      "P-101",
+      "feeds",
+      "V-202"
+    ],
+    [
+      "Control narrative",
+      "PLC-301 controls M-302.",
+      "PLC-301",
+      "controls",
+      "M-302"
+    ],
+    [
+      "Instrumentation schedule",
+      "PT-401 monitors TK-402.",
+      "PT-401",
+      "monitors",
+      "TK-402"
+    ],
+    [
+      "Isolation procedure",
+      "XV-501 isolates HX-502.",
+      "XV-501",
+      "isolates",
+      "HX-502"
+    ],
+    [
+      "Engineering review",
+      "M-601 may drive P-602.",
+      "M-601",
+      "drive",
+      "P-602"
+    ]
+  ],
+  "legacy_edges": [
+    [
+      "P-101",
+      "co_mentioned",
+      "V-202"
+    ],
+    [
+      "M-302",
+      "co_mentioned",
+      "PLC-301"
+    ],
+    [
+      "PT-401",
+      "co_mentioned",
+      "TK-402"
+    ],
+    [
+      "HX-502",
+      "co_mentioned",
+      "XV-501"
+    ],
+    [
+      "M-601",
+      "co_mentioned",
+      "P-602"
+    ]
+  ],
+  "industrial_edges": [
+    [
+      "M-601",
+      "drive",
+      "P-602"
+    ],
+    [
+      "P-101",
+      "feeds",
+      "V-202"
+    ],
+    [
+      "PLC-301",
+      "controls",
+      "M-302"
+    ],
+    [
+      "PT-401",
+      "monitors",
+      "TK-402"
+    ],
+    [
+      "XV-501",
+      "isolates",
+      "HX-502"
+    ]
+  ],
+  "entity_precision": 1.0,
+  "entity_recall": 1.0,
+  "legacy_typed_precision": 0.0,
+  "graphify_typed_precision": 1.0,
+  "legacy_full_pipeline_ms": 1317.80840002466,
+  "graphify_full_pipeline_ms": 1840.557700023055,
+  "sync_ms": 550.4753000568599,
+  "samples_ms": [
+    265.84340003319085,
+    273.6250999150798,
+    265.8047000877559,
+    261.9214999722317,
+    283.62230001948774,
+    263.38039990514517,
+    270.26950009167194,
+    398.91000010538846,
+    468.6973999487236,
+    281.62759996484965,
+    270.80459997523576,
+    277.6080999756232,
+    263.576400000602,
+    274.5667000999674,
+    269.34990007430315,
+    260.970399947837,
+    258.54519999120384,
+    259.6892999717966,
+    257.97300005797297,
+    256.4283999381587,
+    275.52660007495433
+  ],
+  "p50_ms": 269.34990007430315,
+  "p95_ms": 398.91000010538846,
+  "hybrid_document_recall_at_8": 0.5,
+  "graph_document_recall_at_8": 1.0,
+  "model_tokens": 0
+}

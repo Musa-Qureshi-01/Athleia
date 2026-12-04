@@ -1,0 +1,30 @@
+name: axios
+services:
+  om-fixture-postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: fixture_ingest
+      POSTGRES_PASSWORD: ${AXIOS_OM_DB_PASSWORD:?Set the disposable fixture password}
+      POSTGRES_DB: plant_fixture
+    volumes:
+      - ./postgres.sql:/docker-entrypoint-initdb.d/10-fixture.sql:ro
+    networks: [om-private]
+    mem_limit: 384m
+    cpus: 0.75
+  om-fixture-clickhouse:
+    image: clickhouse/clickhouse-server:25.8-alpine@sha256:87e0a5b72f5465b18eacca7c76850e7ff551c9795c50e451f5646299e5e24146
+    environment:
+      CLICKHOUSE_USER: fixture_ingest
+      CLICKHOUSE_PASSWORD: ${AXIOS_OM_DB_PASSWORD:?Set the disposable fixture password}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+      CLICKHOUSE_DB: telemetry_fixture
+    volumes:
+      - ./clickhouse.sql:/docker-entrypoint-initdb.d/10-fixture.sql:ro
+    networks: [om-private]
+    mem_limit: 640m
+    cpus: 1
+
+networks:
+  om-private:
+    name: axios_om-private
+    external: true

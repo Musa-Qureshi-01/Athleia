@@ -1,0 +1,3749 @@
+{
+  "after-average": {
+    "throughput": {
+      "count": 591,
+      "rate": 19.291894560391707
+    },
+    "latency_ms": {
+      "count": 591,
+      "avg": 1577.8307781353628,
+      "p(50)": 1276.495916,
+      "p(95)": 3665.5053795000003,
+      "p(99)": 5330.589341900009,
+      "max": 6631.38658
+    },
+    "ttfb_ms": {
+      "count": 591,
+      "avg": 1576.0929878747888,
+      "p(50)": 1276.220246,
+      "p(95)": 3665.0997495,
+      "p(99)": 5329.855301200009,
+      "max": 6432.404658
+    },
+    "dropped": 8,
+    "unexpected": 0,
+    "denials": 0,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:issue_create}": {
+        "p(99)": 2879.93120972,
+        "max": 2883.175899,
+        "count": 29,
+        "avg": 1237.2264287931032,
+        "p(50)": 948.513401,
+        "p(95)": 2787.1440293999995,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "p(50)": 520.0415055,
+        "p(95)": 1408.9462524499997,
+        "p(99)": 1422.23102814,
+        "max": 1423.857193,
+        "count": 24,
+        "avg": 664.61349775,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "count": 59,
+        "avg": 2889.730781627119,
+        "p(50)": 2631.009437,
+        "p(95)": 6064.046683499999,
+        "p(99)": 6470.70573364,
+        "max": 6631.38658,
+        "thresholds": {
+          "p(95)<5000": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "count": 53,
+        "avg": 1180.9459252452834,
+        "p(50)": 939.070923,
+        "p(95)": 2619.0822538,
+        "p(99)": 2904.0699210399985,
+        "max": 3147.896854,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "count": 89,
+        "avg": 1891.9572668876408,
+        "p(50)": 1523.31855,
+        "p(95)": 3962.4494937999984,
+        "p(99)": 4211.9409980400005,
+        "max": 4218.169609,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "p(50)": 1236.0124295,
+        "p(95)": 3162.0879965499994,
+        "p(99)": 3373.2038021099997,
+        "max": 3944.835935,
+        "count": 238,
+        "avg": 1436.4151619663876,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "count": 24,
+        "avg": 2058.7909939583324,
+        "p(50)": 1871.428423,
+        "p(95)": 4400.963812799999,
+        "p(99)": 4784.51133976,
+        "max": 4875.954254,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "count": 30,
+        "avg": 1130.369161233333,
+        "p(50)": 970.7286605,
+        "p(95)": 2474.2697109499995,
+        "p(99)": 2784.8366679700002,
+        "max": 2892.995418,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "max": 2914.198777,
+        "count": 34,
+        "avg": 1163.9477035294121,
+        "p(50)": 1059.770622,
+        "p(95)": 2716.5778576999996,
+        "p(99)": 2911.30953031,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "p(50)": 1431.337102,
+        "p(95)": 2090.0709884999997,
+        "p(99)": 2193.0310193,
+        "max": 2218.771027,
+        "count": 11,
+        "avg": 1312.3784936363636,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 13
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 21
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 4
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 24
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 44
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 117
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 121
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 13
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 14
+      }
+    ]
+  },
+  "after-peak": {
+    "throughput": {
+      "count": 945,
+      "rate": 26.378428083475615
+    },
+    "latency_ms": {
+      "count": 945,
+      "avg": 4355.9324289058195,
+      "p(50)": 4296.43456,
+      "p(95)": 7079.4507386,
+      "p(99)": 9081.083779359995,
+      "max": 9776.970923
+    },
+    "ttfb_ms": {
+      "p(50)": 4296.012023,
+      "p(95)": 7079.053152799999,
+      "p(99)": 9080.810325159995,
+      "max": 9776.120225,
+      "count": 945,
+      "avg": 4354.628530928044
+    },
+    "dropped": 254,
+    "unexpected": 0,
+    "denials": 13,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:notifications}": {
+        "p(95)": 6567.751569849999,
+        "p(99)": 7000.878247220001,
+        "max": 7082.999121,
+        "count": 142,
+        "avg": 4016.9628764999993,
+        "p(50)": 3559.1904135,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "count": 46,
+        "avg": 4084.5532245869563,
+        "p(50)": 3741.7180805,
+        "p(95)": 6479.16980625,
+        "p(99)": 6809.71726715,
+        "max": 6865.914866,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "avg": 4503.116970128207,
+        "p(50)": 4723.631952,
+        "p(95)": 8096.6507902,
+        "p(99)": 8635.116474299999,
+        "max": 8752.963961,
+        "count": 39,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "count": 47,
+        "avg": 3819.2196726170214,
+        "p(50)": 3535.6411,
+        "p(95)": 6351.2840138,
+        "p(99)": 6533.92524702,
+        "max": 6540.783508,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "max": 7378.36539,
+        "count": 378,
+        "avg": 4293.05449956878,
+        "p(50)": 4323.250525,
+        "p(95)": 6719.3223847,
+        "p(99)": 6873.08869062,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "p(95)": 4976.333092249999,
+        "p(99)": 5407.275233270001,
+        "max": 5504.604706,
+        "count": 38,
+        "avg": 2903.0072348684207,
+        "p(50)": 2692.092808,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "p(50)": 3744.7236890000004,
+        "p(95)": 5917.518161699999,
+        "p(99)": 6053.817822739999,
+        "max": 6087.892738,
+        "count": 18,
+        "avg": 3961.256574722223,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "count": 94,
+        "avg": 6827.679987117024,
+        "p(50)": 6749.719514,
+        "p(95)": 9456.4023415,
+        "p(99)": 9697.10211752,
+        "max": 9776.970923,
+        "thresholds": {
+          "p(95)<5000": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "count": 57,
+        "avg": 3955.162373350876,
+        "p(50)": 3633.798845,
+        "p(95)": 6514.2385441999995,
+        "p(99)": 6611.574399239999,
+        "max": 6645.533287,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "p(95)": 6404.3877412500005,
+        "p(99)": 6677.992693450001,
+        "max": 6747.359258,
+        "count": 86,
+        "avg": 3852.2722546162795,
+        "p(50)": 3836.9906075,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 47
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 2
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 23
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 34
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 47
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 8
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 39
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 47
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 67
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 75
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 175
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 198
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 5
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 18
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 3
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 3
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 17
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 21
+      }
+    ]
+  },
+  "after-soak": {
+    "throughput": {
+      "count": 3600,
+      "rate": 19.584483646036997
+    },
+    "latency_ms": {
+      "count": 3600,
+      "avg": 485.01931367277865,
+      "p(50)": 247.17532549999999,
+      "p(95)": 1598.1257139499996,
+      "p(99)": 2655.747138279996,
+      "max": 4813.845452
+    },
+    "ttfb_ms": {
+      "count": 3600,
+      "avg": 484.5966424063883,
+      "p(50)": 246.874037,
+      "p(95)": 1597.6582678499997,
+      "p(99)": 2655.522865159996,
+      "max": 4813.637972
+    },
+    "dropped": 0,
+    "unexpected": 0,
+    "denials": 21,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:issue_create}": {
+        "p(95)": 1188.8874531999998,
+        "p(99)": 1742.4986771799997,
+        "max": 2105.596698,
+        "count": 179,
+        "avg": 345.9758199217877,
+        "p(50)": 166.730549,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "max": 4813.845452,
+        "count": 361,
+        "avg": 1155.418825027701,
+        "p(50)": 758.115356,
+        "p(95)": 3385.645071,
+        "p(99)": 4540.665886599998,
+        "thresholds": {
+          "p(95)<5000": false
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "p(95)": 1237.006858,
+        "p(99)": 2088.154793600001,
+        "max": 2655.570792,
+        "count": 541,
+        "avg": 422.0745724731979,
+        "p(50)": 241.926928,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "p(50)": 143.702207,
+        "p(95)": 1206.9324594500001,
+        "p(99)": 1621.3887239600012,
+        "max": 1764.025611,
+        "count": 72,
+        "avg": 298.7325493472222,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "max": 2185.584799,
+        "count": 324,
+        "avg": 325.3854530555555,
+        "p(50)": 149.84279600000002,
+        "p(95)": 1095.4950512499993,
+        "p(99)": 2033.0641343999991,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "count": 216,
+        "avg": 352.25252743981474,
+        "p(50)": 170.6932445,
+        "p(95)": 1213.30399325,
+        "p(99)": 2175.391726349998,
+        "max": 2547.131994,
+        "thresholds": {
+          "p(95)<1500": false
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "count": 144,
+        "avg": 174.1278865486111,
+        "p(50)": 85.736947,
+        "p(95)": 629.2344082999992,
+        "p(99)": 1146.5211540599985,
+        "max": 1464.742029,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "p(99)": 1679.9200588600008,
+        "max": 2183.000264,
+        "count": 180,
+        "avg": 330.65959722222215,
+        "p(50)": 146.18057499999998,
+        "p(95)": 1302.26304145,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "count": 1439,
+        "avg": 455.64820623974975,
+        "p(50)": 248.676281,
+        "p(95)": 1526.5425117999985,
+        "p(99)": 2256.97471202,
+        "max": 2897.281319,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "p(95)": 2128.173791799999,
+        "p(99)": 3554.4906806299946,
+        "max": 4099.256078,
+        "count": 144,
+        "avg": 662.5015951458333,
+        "p(50)": 359.932867,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 180
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 174
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 7
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 110
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 106
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 180
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 38
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 34
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 93
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 86
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 160
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 164
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 265
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 276
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 719
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 706
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 73
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 71
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 75
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 69
+      }
+    ]
+  },
+  "after-spike": {
+    "throughput": {
+      "count": 924,
+      "rate": 26.93900357989244
+    },
+    "latency_ms": {
+      "count": 924,
+      "avg": 3396.525579003245,
+      "p(50)": 3621.798977,
+      "p(95)": 6997.799797499999,
+      "p(99)": 8661.8880889,
+      "max": 9404.027844
+    },
+    "ttfb_ms": {
+      "avg": 3395.980694531386,
+      "p(50)": 3621.5254875,
+      "p(95)": 6997.457548849999,
+      "p(99)": 8661.557363799999,
+      "max": 9403.78999,
+      "count": 924
+    },
+    "dropped": 815,
+    "unexpected": 0,
+    "denials": 10,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:voice}": {
+        "max": 5807.797746,
+        "count": 37,
+        "avg": 2468.5831911351347,
+        "p(50)": 2068.062512,
+        "p(95)": 5607.4948316,
+        "p(99)": 5745.76592856,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "p(95)": 7979.126437399999,
+        "p(99)": 8215.48376201,
+        "max": 8339.583178,
+        "count": 38,
+        "avg": 3100.2449450789477,
+        "p(50)": 1774.6215945,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "p(99)": 6608.535595300001,
+        "max": 6787.23202,
+        "count": 55,
+        "avg": 3074.3642734545447,
+        "p(50)": 2738.543376,
+        "p(95)": 6379.3540532,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "count": 46,
+        "avg": 3294.3386530217394,
+        "p(50)": 3388.655257,
+        "p(95)": 6597.72700525,
+        "p(99)": 6981.4402836,
+        "max": 7028.365434,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "max": 6760.289925,
+        "count": 84,
+        "avg": 3047.256550678571,
+        "p(50)": 3036.2771199999997,
+        "p(95)": 6065.814828099999,
+        "p(99)": 6443.20875004,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "p(95)": 6667.2645249,
+        "p(99)": 7079.76068161,
+        "max": 7231.044009,
+        "count": 370,
+        "avg": 3365.421800818917,
+        "p(50)": 3674.1349465,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "avg": 3203.5008423888885,
+        "p(50)": 3392.819462,
+        "p(95)": 6494.766034599999,
+        "p(99)": 6814.854481319999,
+        "max": 6894.876593,
+        "count": 18,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "p(50)": 2676.278002,
+        "p(95)": 6076.431257799999,
+        "p(99)": 6584.230168440002,
+        "max": 6863.69883,
+        "count": 45,
+        "avg": 2995.968543,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "p(99)": 9306.449831560001,
+        "max": 9404.027844,
+        "count": 93,
+        "avg": 5135.833745903226,
+        "p(50)": 6008.13075,
+        "p(95)": 8917.1889644,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "p(99)": 7108.634268579998,
+        "max": 7520.184032,
+        "count": 138,
+        "avg": 3169.010010202898,
+        "p(50)": 3170.0690055,
+        "p(95)": 6369.0900435,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 42
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 2
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 49
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 21
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 34
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 8
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 37
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 47
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 63
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 75
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 167
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 203
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 4
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 4
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 21
+      }
+    ]
+  },
+  "after-stress": {
+    "throughput": {
+      "rate": 30.14376806656878,
+      "count": 1792
+    },
+    "latency_ms": {
+      "p(95)": 10390.833122399998,
+      "p(99)": 11619.076450929999,
+      "max": 12012.831519,
+      "count": 1792,
+      "avg": 4665.112293858264,
+      "p(50)": 4127.2154435
+    },
+    "ttfb_ms": {
+      "p(99)": 11618.715617499998,
+      "max": 12012.725564,
+      "count": 1792,
+      "avg": 4664.637574476002,
+      "p(50)": 4126.923134500001,
+      "p(95)": 10390.252301999997
+    },
+    "dropped": 1007,
+    "unexpected": 36,
+    "denials": 78,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:voice}": {
+        "avg": 3104.9139031666673,
+        "p(50)": 2477.885199,
+        "p(95)": 8697.1386407,
+        "p(99)": 9222.152023660003,
+        "max": 9441.615547,
+        "count": 72,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "p(50)": 4131.656318,
+        "p(95)": 9971.001201399999,
+        "p(99)": 11156.055303960002,
+        "max": 11550.711546,
+        "count": 717,
+        "avg": 4589.910760464434,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "p(95)": 8548.393526849999,
+        "p(99)": 10827.998894749999,
+        "max": 11078.4476,
+        "count": 88,
+        "avg": 4386.4106646477285,
+        "p(50)": 3860.2905295,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "max": 12012.831519,
+        "count": 180,
+        "avg": 6892.544438399999,
+        "p(50)": 6435.0024135,
+        "p(95)": 11996.684657900001,
+        "p(99)": 12004.36192428,
+        "thresholds": {
+          "p(99)<12000": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "count": 162,
+        "avg": 4220.733224901234,
+        "p(50)": 3777.531219,
+        "p(95)": 9522.766334399998,
+        "p(99)": 10645.940712279998,
+        "max": 11062.468409,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "avg": 4193.288250253522,
+        "p(50)": 3579.903562,
+        "p(95)": 11244.626399,
+        "p(99)": 12002.1709002,
+        "max": 12004.52396,
+        "count": 71,
+        "thresholds": {
+          "p(99)<12000": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "max": 11047.540972,
+        "count": 270,
+        "avg": 4528.004730333331,
+        "p(50)": 3928.3709555,
+        "p(95)": 10086.372406699997,
+        "p(99)": 10973.14164632,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "p(95)": 9196.918382299998,
+        "p(99)": 9830.08686464,
+        "max": 10008.327633,
+        "count": 35,
+        "avg": 4233.965830171428,
+        "p(50)": 3789.798404,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 4461.228232056076,
+        "p(50)": 4049.46927,
+        "p(95)": 10266.885203099999,
+        "p(99)": 10806.17328434,
+        "max": 10907.518541,
+        "count": 107,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "p(99)": 10615.74130002,
+        "max": 10642.225637,
+        "count": 90,
+        "avg": 4323.50585148889,
+        "p(50)": 3808.7448815,
+        "p(95)": 9505.70817075,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "0",
+        "outcome": "client_timeout",
+        "count": 7
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 80
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 4
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "0",
+        "outcome": "client_timeout",
+        "count": 5
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 71
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 13
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 52
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 55
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 89
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 18
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 42
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 79
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 78
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 5
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 133
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 135
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 356
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 311
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 41
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 9
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "0",
+        "outcome": "client_timeout",
+        "count": 1
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 25
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 9
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "0",
+        "outcome": "client_timeout",
+        "count": 2
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 37
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 33
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      }
+    ]
+  },
+  "before-average": {
+    "throughput": {
+      "count": 599,
+      "rate": 19.73325816798471
+    },
+    "latency_ms": {
+      "p(95)": 872.4957932000005,
+      "p(99)": 1348.5312337199937,
+      "max": 1785.155794,
+      "count": 599,
+      "avg": 389.2544727896498,
+      "p(50)": 273.835917
+    },
+    "ttfb_ms": {
+      "p(95)": 872.0841466000005,
+      "p(99)": 1348.060234959994,
+      "max": 1784.822951,
+      "count": 599,
+      "avg": 388.8708868881471,
+      "p(50)": 273.471758
+    },
+    "dropped": 0,
+    "unexpected": 0,
+    "denials": 0,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:issue_list}": {
+        "count": 54,
+        "avg": 281.36897155555556,
+        "p(50)": 196.123494,
+        "p(95)": 677.2426535999997,
+        "p(99)": 718.13485066,
+        "max": 725.128295,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "p(95)": 338.73844539999993,
+        "p(99)": 348.21034104,
+        "max": 350.039502,
+        "count": 25,
+        "avg": 161.85660407999998,
+        "p(50)": 120.375134,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "max": 719.773739,
+        "count": 35,
+        "avg": 292.1556971142857,
+        "p(50)": 207.684046,
+        "p(95)": 647.6899385999998,
+        "p(99)": 709.4725883199999,
+        "thresholds": {
+          "p(95)<1500": false
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "count": 89,
+        "avg": 366.55226905617985,
+        "p(50)": 291.994645,
+        "p(95)": 821.0348409999999,
+        "p(99)": 875.9470388800006,
+        "max": 974.902862,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "p(95)": 513.3435948499998,
+        "p(99)": 632.21699889,
+        "max": 665.919685,
+        "count": 30,
+        "avg": 248.89457773333334,
+        "p(50)": 200.490373,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "count": 30,
+        "avg": 271.8155950666667,
+        "p(50)": 216.23835,
+        "p(95)": 563.6660998499996,
+        "p(99)": 760.9668460600002,
+        "max": 810.991697,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "p(99)": 1785.09226428,
+        "max": 1785.155794,
+        "count": 59,
+        "avg": 926.5853323050845,
+        "p(50)": 782.765693,
+        "p(95)": 1733.2986776999999,
+        "thresholds": {
+          "p(95)<5000": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "p(99)": 1157.9145646399998,
+        "max": 1177.6613,
+        "count": 25,
+        "avg": 498.49755079999994,
+        "p(50)": 345.479244,
+        "p(95)": 1085.1864747999998,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "p(95)": 347.256675,
+        "p(99)": 372.6552662,
+        "max": 379.004914,
+        "count": 11,
+        "avg": 214.20975900000002,
+        "p(50)": 189.748025,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "count": 241,
+        "avg": 356.70498913277993,
+        "p(50)": 270.799319,
+        "p(95)": 784.538392,
+        "p(99)": 910.2403832,
+        "max": 1023.455744,
+        "thresholds": {
+          "p(95)<1500": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 14
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 21
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 4
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 25
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 44
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 120
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 121
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 14
+      }
+    ]
+  },
+  "before-peak": {
+    "throughput": {
+      "count": 872,
+      "rate": 23.983884122578974
+    },
+    "latency_ms": {
+      "p(50)": 5923.87997,
+      "p(95)": 8648.122797599997,
+      "p(99)": 10448.62513959,
+      "max": 11016.848769,
+      "count": 872,
+      "avg": 5481.055983030965
+    },
+    "ttfb_ms": {
+      "p(95)": 8647.770923799999,
+      "p(99)": 10447.25809548,
+      "max": 11016.464656,
+      "count": 872,
+      "avg": 5480.561099142203,
+      "p(50)": 5923.525750999999
+    },
+    "dropped": 327,
+    "unexpected": 0,
+    "denials": 12,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:isolation}": {
+        "count": 17,
+        "avg": 5407.497200411766,
+        "p(50)": 5818.948571,
+        "p(95)": 7890.62155,
+        "p(99)": 8032.073406,
+        "max": 8067.43637,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "p(95)": 7883.9103312,
+        "p(99)": 8177.7317661199995,
+        "max": 8250.235374,
+        "count": 42,
+        "avg": 5495.814049952382,
+        "p(50)": 6038.38807,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "max": 8302.926189,
+        "count": 43,
+        "avg": 5320.930068906978,
+        "p(50)": 5815.525077,
+        "p(95)": 8033.812273699999,
+        "p(99)": 8264.66308398,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "p(50)": 6070.864273,
+        "p(95)": 8232.8553275,
+        "p(99)": 8377.080692,
+        "max": 8541.359093,
+        "count": 131,
+        "avg": 5315.248220435116,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "p(50)": 7684.048597499999,
+        "p(95)": 10549.435509649998,
+        "p(99)": 10910.9653146,
+        "max": 11016.848769,
+        "count": 88,
+        "avg": 7559.330336920452,
+        "thresholds": {
+          "p(95)<5000": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "avg": 5297.369617040228,
+        "p(50)": 5625.960382,
+        "p(95)": 8267.64700085,
+        "p(99)": 8564.38941554,
+        "max": 8665.673346,
+        "count": 348,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "count": 36,
+        "avg": 4139.44508111111,
+        "p(50)": 4833.923140000001,
+        "p(95)": 6851.6255295,
+        "p(99)": 6938.9015786,
+        "max": 6985.513012,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "p(95)": 9883.6991385,
+        "p(99)": 10029.224779400001,
+        "max": 10086.448139,
+        "count": 34,
+        "avg": 5643.695511764708,
+        "p(50)": 5650.0475245,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "p(95)": 7779.510019899999,
+        "p(99)": 8120.09862522,
+        "max": 8330.128095,
+        "count": 79,
+        "avg": 5104.761586974683,
+        "p(50)": 5851.416875,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 5161.928384962964,
+        "p(50)": 5888.234007,
+        "p(95)": 8187.411419149999,
+        "p(99)": 8414.96704077,
+        "max": 8418.335398,
+        "count": 54,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 41
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 1
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 1
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 20
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 34
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 43
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 21
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 21
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 34
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 60
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 71
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 158
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 184
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 6
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 4
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 21
+      }
+    ]
+  },
+  "before-soak": {
+    "throughput": {
+      "count": 3501,
+      "rate": 19.110179677448066
+    },
+    "latency_ms": {
+      "p(50)": 503.894079,
+      "p(95)": 5692.474417,
+      "p(99)": 8263.906242,
+      "max": 10295.230049,
+      "count": 3501,
+      "avg": 1601.1821234235952
+    },
+    "ttfb_ms": {
+      "count": 3501,
+      "avg": 1600.6033678928882,
+      "p(50)": 503.666408,
+      "p(95)": 5692.025348,
+      "p(99)": 8258.080421,
+      "max": 10293.663416
+    },
+    "dropped": 99,
+    "unexpected": 0,
+    "denials": 21,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:chat}": {
+        "p(95)": 8912.3256735,
+        "p(99)": 9544.743981,
+        "max": 10295.230049,
+        "count": 351,
+        "avg": 2897.623270689459,
+        "p(50)": 1127.832761,
+        "thresholds": {
+          "p(95)<5000": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "p(95)": 3458.6408865,
+        "p(99)": 4316.436522100001,
+        "max": 4590.020828,
+        "count": 139,
+        "avg": 881.082060208633,
+        "p(50)": 186.998638,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "count": 1399,
+        "avg": 1529.2412078470338,
+        "p(50)": 462.229428,
+        "p(95)": 5411.529154299999,
+        "p(99)": 6056.31152924,
+        "max": 6851.752907,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "count": 527,
+        "avg": 1452.9196874459194,
+        "p(50)": 408.291609,
+        "p(95)": 4975.2548675,
+        "p(99)": 5885.228964820001,
+        "max": 6365.296955,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "count": 316,
+        "avg": 1316.4395875443035,
+        "p(50)": 316.6405575,
+        "p(95)": 4795.0578225,
+        "p(99)": 5803.27789125,
+        "max": 5880.754521,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "max": 5989.70093,
+        "count": 173,
+        "avg": 1397.8513367052021,
+        "p(50)": 371.731956,
+        "p(95)": 5345.0722244,
+        "p(99)": 5715.02246464,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "count": 71,
+        "avg": 1342.6275326760567,
+        "p(50)": 332.828932,
+        "p(95)": 4665.546115499999,
+        "p(99)": 5231.031763599997,
+        "max": 5928.949209,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "count": 138,
+        "avg": 1967.8697617101454,
+        "p(50)": 561.6625329999999,
+        "p(95)": 6941.1248381000005,
+        "p(99)": 7556.23361538,
+        "max": 7655.639906,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 1379.2238220426539,
+        "p(50)": 335.22614,
+        "p(95)": 4789.1903975000005,
+        "p(99)": 5688.3863317000005,
+        "max": 5859.186674,
+        "count": 211,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "avg": 1394.1665645568182,
+        "p(50)": 325.5260275,
+        "p(95)": 4974.78833475,
+        "p(99)": 5380.87639075,
+        "max": 6133.335411,
+        "count": 176,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 170
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 177
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 4
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 105
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 106
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 176
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 37
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 34
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 87
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 86
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 152
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 164
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 251
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 276
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 679
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 703
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 17
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 67
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 71
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 70
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 69
+      }
+    ]
+  },
+  "before-spike": {
+    "throughput": {
+      "count": 854,
+      "rate": 24.643394430144724
+    },
+    "latency_ms": {
+      "p(99)": 9418.27063377,
+      "max": 10018.189049,
+      "count": 854,
+      "avg": 3829.9080823056224,
+      "p(50)": 4366.970626,
+      "p(95)": 7755.912084799998
+    },
+    "ttfb_ms": {
+      "count": 854,
+      "avg": 3829.529325564403,
+      "p(50)": 4366.583244,
+      "p(95)": 7755.5849288499985,
+      "p(99)": 9418.010920050001,
+      "max": 10017.805249
+    },
+    "dropped": 885,
+    "unexpected": 0,
+    "denials": 7,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:chat}": {
+        "count": 87,
+        "avg": 5439.968719804596,
+        "p(50)": 6192.536035,
+        "p(95)": 9575.7053972,
+        "p(99)": 9811.24036298,
+        "max": 10018.189049,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "avg": 3729.4129930243907,
+        "p(50)": 3814.976275,
+        "p(95)": 7530.891496,
+        "p(99)": 7610.3166446000005,
+        "max": 7648.420933,
+        "count": 41,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 3783.580639,
+        "p(50)": 4468.9785495,
+        "p(95)": 7387.11280015,
+        "p(99)": 7484.97381382,
+        "max": 7529.213008,
+        "count": 52,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "p(95)": 7530.512765800001,
+        "p(99)": 7773.46025466,
+        "max": 7941.384429,
+        "count": 340,
+        "avg": 3745.26044712059,
+        "p(50)": 4366.970626,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "count": 34,
+        "avg": 3275.8414275294117,
+        "p(50)": 1481.1576515000002,
+        "p(95)": 8591.774482249999,
+        "p(99)": 9240.21223979,
+        "max": 9403.976105,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "count": 35,
+        "avg": 2886.158808314286,
+        "p(50)": 3601.826255,
+        "p(95)": 6094.999658499999,
+        "p(99)": 6364.4083605,
+        "max": 6368.883092,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "count": 128,
+        "avg": 3655.72578078125,
+        "p(50)": 4035.579331,
+        "p(95)": 7404.571209199999,
+        "p(99)": 7485.306346689999,
+        "max": 7640.118968,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "count": 42,
+        "avg": 3589.247956642857,
+        "p(50)": 3538.1228605,
+        "p(95)": 7361.00487765,
+        "p(99)": 7397.1825272999995,
+        "max": 7413.30146,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "max": 7226.603073,
+        "count": 17,
+        "avg": 3587.3411826470583,
+        "p(50)": 4031.301084,
+        "p(95)": 7200.6981482,
+        "p(99)": 7221.42208804,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "p(99)": 7505.5324707400005,
+        "max": 7532.291309,
+        "count": 78,
+        "avg": 3620.0418545128196,
+        "p(50)": 4467.934406,
+        "p(95)": 7310.82384685,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 41
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 46
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 20
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 32
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 42
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 21
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 20
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 34
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 44
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 60
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 68
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 158
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 182
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 13
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 5
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 2
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 20
+      }
+    ]
+  },
+  "before-stress": {
+    "throughput": {
+      "count": 1618,
+      "rate": 26.763524243776573
+    },
+    "latency_ms": {
+      "max": 12001.519999,
+      "count": 1618,
+      "avg": 5751.547068019149,
+      "p(50)": 5915.4392955,
+      "p(95)": 9552.770131199999,
+      "p(99)": 11647.349426019997
+    },
+    "ttfb_ms": {
+      "count": 1618,
+      "avg": 5751.126141708283,
+      "p(50)": 5915.1295470000005,
+      "p(95)": 9552.390944349998,
+      "p(99)": 11647.007606969997,
+      "max": 12001.41727
+    },
+    "dropped": 1181,
+    "unexpected": 41,
+    "denials": 63,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:issue_list}": {
+        "p(95)": 9247.7466528,
+        "p(99)": 9612.62829938,
+        "max": 9902.116519,
+        "count": 147,
+        "avg": 5361.723817251699,
+        "p(50)": 5739.758959,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "p(99)": 9986.18229086,
+        "max": 10287.100731,
+        "count": 647,
+        "avg": 5661.431472757349,
+        "p(50)": 5781.387899,
+        "p(95)": 9560.3625539,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "max": 9470.376591,
+        "count": 32,
+        "avg": 6119.5869738437505,
+        "p(50)": 6330.7660815,
+        "p(95)": 9352.12659735,
+        "p(99)": 9451.8656881,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "count": 63,
+        "avg": 5063.152657698414,
+        "p(50)": 5549.515516,
+        "p(95)": 11217.967098899999,
+        "p(99)": 11920.86634056,
+        "max": 11973.669423,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 5649.211590826528,
+        "p(50)": 6126.9561539999995,
+        "p(95)": 9212.18336015,
+        "p(99)": 9681.64045707,
+        "max": 9977.624578,
+        "count": 98,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "max": 8992.057225,
+        "count": 64,
+        "avg": 4506.157538515626,
+        "p(50)": 4772.3834480000005,
+        "p(95)": 8003.5213752,
+        "p(99)": 8560.998245739998,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "count": 80,
+        "avg": 5678.3825030749995,
+        "p(50)": 5684.758578999999,
+        "p(95)": 9327.70234965,
+        "p(99)": 9426.27496714,
+        "max": 9478.899422,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "avg": 7472.179646282206,
+        "p(50)": 7526.793498,
+        "p(95)": 11830.915993300001,
+        "p(99)": 12001.27312086,
+        "max": 12001.519999,
+        "count": 163,
+        "thresholds": {
+          "p(99)<12000": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "count": 244,
+        "avg": 5652.416737540985,
+        "p(50)": 5727.391412499999,
+        "p(95)": 9381.1574822,
+        "p(99)": 9701.900755929999,
+        "max": 10027.339108,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "count": 80,
+        "avg": 5582.9475816375,
+        "p(50)": 5883.466630000001,
+        "p(95)": 9210.68074045,
+        "p(99)": 9346.928937140001,
+        "max": 9396.543966,
+        "thresholds": {
+          "p(99)<12000": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "0",
+        "outcome": "client_timeout",
+        "count": 4
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 71
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 4
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 1
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 70
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 11
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 1
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 47
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 51
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 79
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 41
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 38
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 65
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 6
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 75
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 116
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 4
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 124
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 306
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 13
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 291
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 35
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 7
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 23
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 8
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 31
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 31
+      }
+    ]
+  },
+  "direct-average": {
+    "throughput": {
+      "rate": 19.88455087919362,
+      "count": 599
+    },
+    "latency_ms": {
+      "p(99)": 809.7433640599994,
+      "max": 1046.976641,
+      "count": 599,
+      "avg": 184.87535151585993,
+      "p(50)": 130.21019,
+      "p(95)": 549.9153496000001
+    },
+    "ttfb_ms": {
+      "count": 599,
+      "avg": 184.5294425792987,
+      "p(50)": 129.89494,
+      "p(95)": 549.5053599,
+      "p(99)": 809.4041245599994,
+      "max": 1046.658044
+    },
+    "dropped": 0,
+    "unexpected": 0,
+    "denials": 0,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:isolation}": {
+        "count": 11,
+        "avg": 71.19808145454546,
+        "p(50)": 65.452879,
+        "p(95)": 116.0948625,
+        "p(99)": 142.70674610000003,
+        "max": 149.359717,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "avg": 86.66049683333331,
+        "p(50)": 65.1750835,
+        "p(95)": 228.7713845499994,
+        "p(99)": 381.44010906000005,
+        "max": 406.612598,
+        "count": 30,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "count": 59,
+        "avg": 580.0308490169492,
+        "p(50)": 531.788707,
+        "p(95)": 894.8170887,
+        "p(99)": 1042.2944054,
+        "max": 1046.976641,
+        "thresholds": {
+          "p(95)<5000": false
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "avg": 96.95640014285716,
+        "p(50)": 73.349039,
+        "p(95)": 234.18860789999974,
+        "p(99)": 400.3858824199995,
+        "max": 451.048598,
+        "count": 35,
+        "thresholds": {
+          "p(95)<1500": false
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "p(95)": 122.56433799999999,
+        "p(99)": 138.52896117000003,
+        "max": 144.859814,
+        "count": 30,
+        "avg": 80.1406861,
+        "p(50)": 72.81505,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "count": 25,
+        "avg": 230.58256299999996,
+        "p(50)": 213.541061,
+        "p(95)": 329.9048557999999,
+        "p(99)": 440.9588190799997,
+        "max": 474.006143,
+        "thresholds": {
+          "p(95)<1000": false
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "count": 25,
+        "avg": 55.39007584,
+        "p(50)": 39.333381,
+        "p(95)": 118.92606679999992,
+        "p(99)": 238.5444466399997,
+        "max": 274.47743,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "max": 785.858291,
+        "count": 89,
+        "avg": 196.50725125842695,
+        "p(50)": 154.65391,
+        "p(95)": 426.01022639999996,
+        "p(99)": 616.9190405200009,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "count": 241,
+        "avg": 160.76194414107883,
+        "p(50)": 144.783696,
+        "p(95)": 272.110873,
+        "p(99)": 499.94376299999993,
+        "max": 840.91457,
+        "thresholds": {
+          "p(95)<1500": false
+        }
+      },
+      "axios_operation_ms{operation:issue_list}": {
+        "p(95)": 109.9418876,
+        "p(99)": 222.86721509999992,
+        "max": 251.202303,
+        "count": 54,
+        "avg": 73.25439270370372,
+        "p(50)": 65.5563735,
+        "thresholds": {
+          "p(95)<500": false
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 14
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 21
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 30
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 4
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 25
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 29
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 44
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 120
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 121
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 14
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 11
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 14
+      }
+    ]
+  },
+  "direct-peak": {
+    "throughput": {
+      "count": 929,
+      "rate": 26.325023783006234
+    },
+    "latency_ms": {
+      "count": 929,
+      "avg": 4376.244393897739,
+      "p(50)": 4379.663848,
+      "p(95)": 8470.2313634,
+      "p(99)": 9910.275570880001,
+      "max": 11777.84832
+    },
+    "ttfb_ms": {
+      "p(50)": 4379.343192,
+      "p(95)": 8469.861719,
+      "p(99)": 9909.96978884,
+      "max": 11775.376856,
+      "count": 929,
+      "avg": 4374.786255967712
+    },
+    "dropped": 270,
+    "unexpected": 33,
+    "denials": 18,
+    "operation_latency_ms": {
+      "axios_operation_ms{operation:issue_list}": {
+        "count": 84,
+        "avg": 3512.863339857143,
+        "p(50)": 3302.5486570000003,
+        "p(95)": 6317.213611449999,
+        "p(99)": 6473.49926459,
+        "max": 6584.418495,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:voice}": {
+        "count": 37,
+        "avg": 3000.1014564864863,
+        "p(50)": 3533.879687,
+        "p(95)": 5772.780402599999,
+        "p(99)": 5952.6088898,
+        "max": 6005.356016,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:isolation}": {
+        "max": 5662.429852,
+        "count": 18,
+        "avg": 3362.0839435,
+        "p(50)": 3421.910521,
+        "p(95)": 5549.16445435,
+        "p(99)": 5639.77677247,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:upload}": {
+        "p(99)": 9650.522886810002,
+        "max": 9806.629064,
+        "count": 38,
+        "avg": 4306.578526473684,
+        "p(50)": 3517.8187715,
+        "p(95)": 9182.5963658,
+        "thresholds": {
+          "p(95)<1000": true
+        }
+      },
+      "axios_operation_ms{operation:graph}": {
+        "p(99)": 6617.48374896,
+        "max": 6678.212838,
+        "count": 55,
+        "avg": 3576.7003592727274,
+        "p(50)": 3402.003471,
+        "p(95)": 6476.6912681,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:search}": {
+        "max": 9587.615565,
+        "count": 372,
+        "avg": 4654.8224186989255,
+        "p(50)": 4608.872579,
+        "p(95)": 8449.06378015,
+        "p(99)": 9127.158629730002,
+        "thresholds": {
+          "p(95)<1500": true
+        }
+      },
+      "axios_operation_ms{operation:issue_create}": {
+        "p(95)": 7703.051582,
+        "p(99)": 8117.419273199998,
+        "max": 8275.231638,
+        "count": 46,
+        "avg": 4029.637380978261,
+        "p(50)": 4042.3838185000004,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:chat}": {
+        "avg": 6449.036129440862,
+        "p(50)": 6447.152781,
+        "p(95)": 10596.994727799998,
+        "p(99)": 11402.090560759998,
+        "max": 11777.84832,
+        "count": 93,
+        "thresholds": {
+          "p(95)<5000": true
+        }
+      },
+      "axios_operation_ms{operation:notifications}": {
+        "p(50)": 4224.621345,
+        "p(95)": 6796.447363449999,
+        "p(99)": 7447.864337439997,
+        "max": 7976.389883,
+        "count": 140,
+        "avg": 3957.5273869857124,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      },
+      "axios_operation_ms{operation:integrations}": {
+        "p(99)": 6802.49549745,
+        "max": 6813.15651,
+        "count": 46,
+        "avg": 3647.593461891306,
+        "p(50)": 3310.4378644999997,
+        "p(95)": 6755.3565595,
+        "thresholds": {
+          "p(95)<500": true
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 43
+      },
+      {
+        "operation": "chat",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 1
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 44
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 1
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 3
+      },
+      {
+        "operation": "chat",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "inference_slots",
+        "count": 1
+      },
+      {
+        "operation": "graph",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 21
+      },
+      {
+        "operation": "graph",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "graph_unavailable",
+        "count": 34
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 45
+      },
+      {
+        "operation": "integrations",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "isolation",
+        "realm": "evaluation",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 10
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "404",
+        "outcome": "accepted",
+        "count": 7
+      },
+      {
+        "operation": "isolation",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 22
+      },
+      {
+        "operation": "issue_create",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "201",
+        "outcome": "accepted",
+        "count": 22
+      },
+      {
+        "operation": "issue_create",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "issue_list",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 37
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 43
+      },
+      {
+        "operation": "issue_list",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 4
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 64
+      },
+      {
+        "operation": "notifications",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 73
+      },
+      {
+        "operation": "notifications",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 2
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 165
+      },
+      {
+        "operation": "search",
+        "realm": "evaluation",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 4
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 184
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "rate_limit",
+        "count": 6
+      },
+      {
+        "operation": "search",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 13
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 15
+      },
+      {
+        "operation": "upload",
+        "realm": "evaluation",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 5
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "202",
+        "outcome": "accepted",
+        "count": 13
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "429",
+        "outcome": "upload_slots",
+        "count": 4
+      },
+      {
+        "operation": "upload",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      },
+      {
+        "operation": "voice",
+        "realm": "evaluation",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 16
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "200",
+        "outcome": "accepted",
+        "count": 20
+      },
+      {
+        "operation": "voice",
+        "realm": "organizational",
+        "status": "503",
+        "outcome": "assertion_or_service",
+        "count": 1
+      }
+    ]
+  }
+}

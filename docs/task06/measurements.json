@@ -1,0 +1,2482 @@
+{
+  "k": 5,
+  "documents": 14,
+  "passages": 29,
+  "queries": 21,
+  "profiles": {
+    "keyword": {
+      "metrics": {
+        "recall": 0.9211,
+        "precision": 0.3053,
+        "mrr": 0.9474,
+        "ndcg": 0.9121,
+        "context_relevance": 0.4246,
+        "p50_ms": 78.05,
+        "p95_ms": 114.6,
+        "unanswerable_abstentions": 2
+      },
+      "runs": [
+        {
+          "query": "PT-202",
+          "repeat": 1,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 63.92
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 1,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 72.12
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 1,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 76.44
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 1,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "motor:1",
+            "drawing:0"
+          ],
+          "latency_ms": 93.71
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 1,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 136.7
+        },
+        {
+          "query": "TT204",
+          "repeat": 1,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 69.52
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 1,
+          "passages": [
+            "drawing:0",
+            "drawing:1",
+            "pump:1",
+            "pump:2",
+            "pump:0"
+          ],
+          "latency_ms": 92.57
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 1,
+          "passages": [
+            "belt:1",
+            "belt:0"
+          ],
+          "latency_ms": 74.41
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 31.2
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 1,
+          "passages": [
+            "standby:0",
+            "drawing:0",
+            "pump:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 110.1
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 1,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 104.03
+        },
+        {
+          "query": "temperature",
+          "repeat": 1,
+          "passages": [
+            "cold:0",
+            "cold:1",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 82.11
+        },
+        {
+          "query": "maintenance",
+          "repeat": 1,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 72.36
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 1,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 76.7
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 1,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "water:1"
+          ],
+          "latency_ms": 71.62
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 1,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 80.55
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 1,
+          "passages": [
+            "drive:1",
+            "drive:0"
+          ],
+          "latency_ms": 65.49
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 1,
+          "passages": [
+            "training:0",
+            "pressure:1"
+          ],
+          "latency_ms": 94.19
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 1,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pressure:1",
+            "filter:1",
+            "standby:0"
+          ],
+          "latency_ms": 83.82
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 24.75
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 28.78
+        },
+        {
+          "query": "PT-202",
+          "repeat": 2,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 65.79
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 2,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 80.44
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 2,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 73.0
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 2,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "motor:1",
+            "drawing:0"
+          ],
+          "latency_ms": 108.36
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 2,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 90.3
+        },
+        {
+          "query": "TT204",
+          "repeat": 2,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 61.57
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 2,
+          "passages": [
+            "drawing:0",
+            "drawing:1",
+            "pump:1",
+            "pump:2",
+            "pump:0"
+          ],
+          "latency_ms": 93.22
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 2,
+          "passages": [
+            "belt:1",
+            "belt:0"
+          ],
+          "latency_ms": 72.46
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 21.62
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 2,
+          "passages": [
+            "standby:0",
+            "drawing:0",
+            "pump:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 109.75
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 2,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 144.35
+        },
+        {
+          "query": "temperature",
+          "repeat": 2,
+          "passages": [
+            "cold:0",
+            "cold:1",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 110.18
+        },
+        {
+          "query": "maintenance",
+          "repeat": 2,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 91.8
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 2,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 76.62
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 2,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "water:1"
+          ],
+          "latency_ms": 72.83
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 2,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 59.45
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 2,
+          "passages": [
+            "drive:1",
+            "drive:0"
+          ],
+          "latency_ms": 65.94
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 2,
+          "passages": [
+            "training:0",
+            "pressure:1"
+          ],
+          "latency_ms": 65.88
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 2,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pressure:1",
+            "filter:1",
+            "standby:0"
+          ],
+          "latency_ms": 82.59
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 27.68
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 21.65
+        },
+        {
+          "query": "PT-202",
+          "repeat": 3,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 59.15
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 3,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 63.47
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 3,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 95.27
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 3,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "motor:1",
+            "drawing:0"
+          ],
+          "latency_ms": 93.65
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 3,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 114.6
+        },
+        {
+          "query": "TT204",
+          "repeat": 3,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 85.04
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 3,
+          "passages": [
+            "drawing:0",
+            "drawing:1",
+            "pump:1",
+            "pump:2",
+            "pump:0"
+          ],
+          "latency_ms": 94.46
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 3,
+          "passages": [
+            "belt:1",
+            "belt:0"
+          ],
+          "latency_ms": 102.72
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 23.8
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 3,
+          "passages": [
+            "standby:0",
+            "drawing:0",
+            "pump:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 126.52
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 3,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 102.97
+        },
+        {
+          "query": "temperature",
+          "repeat": 3,
+          "passages": [
+            "cold:0",
+            "cold:1",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 82.91
+        },
+        {
+          "query": "maintenance",
+          "repeat": 3,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 78.05
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 3,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 87.34
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 3,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "water:1"
+          ],
+          "latency_ms": 88.84
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 3,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 75.1
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 3,
+          "passages": [
+            "drive:1",
+            "drive:0"
+          ],
+          "latency_ms": 113.46
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 3,
+          "passages": [
+            "training:0",
+            "pressure:1"
+          ],
+          "latency_ms": 69.93
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 3,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pressure:1",
+            "filter:1",
+            "standby:0"
+          ],
+          "latency_ms": 86.78
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 20.32
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 21.1
+        }
+      ]
+    },
+    "dense": {
+      "metrics": {
+        "recall": 0.9474,
+        "precision": 0.3158,
+        "mrr": 1.0,
+        "ndcg": 0.9831,
+        "context_relevance": 0.4947,
+        "p50_ms": 119.56,
+        "p95_ms": 194.22,
+        "unanswerable_abstentions": 2
+      },
+      "runs": [
+        {
+          "query": "PT-202",
+          "repeat": 1,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 65.49
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 1,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 96.64
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 1,
+          "passages": [
+            "drive:0"
+          ],
+          "latency_ms": 112.41
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 1,
+          "passages": [
+            "safety:0",
+            "standby:0",
+            "pump:0",
+            "safety:1",
+            "water:1"
+          ],
+          "latency_ms": 131.99
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 1,
+          "passages": [
+            "pressure:1"
+          ],
+          "latency_ms": 166.77
+        },
+        {
+          "query": "TT204",
+          "repeat": 1,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 69.14
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 1,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:1"
+          ],
+          "latency_ms": 134.67
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 1,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 144.12
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 1,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 158.61
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 1,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 166.82
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 1,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 219.22
+        },
+        {
+          "query": "temperature",
+          "repeat": 1,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 116.92
+        },
+        {
+          "query": "maintenance",
+          "repeat": 1,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 111.72
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 1,
+          "passages": [
+            "packing:0",
+            "accounts:1"
+          ],
+          "latency_ms": 105.78
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 1,
+          "passages": [
+            "water:0",
+            "pressure:1"
+          ],
+          "latency_ms": 122.51
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 1,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 102.14
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 1,
+          "passages": [
+            "drive:1",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 119.56
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 1,
+          "passages": [
+            "training:0",
+            "training:1"
+          ],
+          "latency_ms": 106.05
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 1,
+          "passages": [
+            "filter:0",
+            "standby:0",
+            "pressure:0",
+            "pump:0"
+          ],
+          "latency_ms": 122.39
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 30.75
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 68.76
+        },
+        {
+          "query": "PT-202",
+          "repeat": 2,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 65.4
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 2,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 88.74
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 2,
+          "passages": [
+            "drive:0"
+          ],
+          "latency_ms": 112.87
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 2,
+          "passages": [
+            "safety:0",
+            "standby:0",
+            "pump:0",
+            "safety:1",
+            "water:1"
+          ],
+          "latency_ms": 128.77
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 2,
+          "passages": [
+            "pressure:1"
+          ],
+          "latency_ms": 113.28
+        },
+        {
+          "query": "TT204",
+          "repeat": 2,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 64.24
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 2,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:1"
+          ],
+          "latency_ms": 140.97
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 2,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 152.35
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 2,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 113.01
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 2,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 154.4
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 2,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 281.25
+        },
+        {
+          "query": "temperature",
+          "repeat": 2,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 194.22
+        },
+        {
+          "query": "maintenance",
+          "repeat": 2,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 127.69
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 2,
+          "passages": [
+            "packing:0",
+            "accounts:1"
+          ],
+          "latency_ms": 121.37
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 2,
+          "passages": [
+            "water:0",
+            "pressure:1"
+          ],
+          "latency_ms": 123.47
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 2,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 101.31
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 2,
+          "passages": [
+            "drive:1",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 116.22
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 2,
+          "passages": [
+            "training:0",
+            "training:1"
+          ],
+          "latency_ms": 126.18
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 2,
+          "passages": [
+            "filter:0",
+            "standby:0",
+            "pressure:0",
+            "pump:0"
+          ],
+          "latency_ms": 132.97
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 21.34
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 79.1
+        },
+        {
+          "query": "PT-202",
+          "repeat": 3,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 59.99
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 3,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 67.07
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 3,
+          "passages": [
+            "drive:0"
+          ],
+          "latency_ms": 118.59
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 3,
+          "passages": [
+            "safety:0",
+            "standby:0",
+            "pump:0",
+            "safety:1",
+            "water:1"
+          ],
+          "latency_ms": 155.15
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 3,
+          "passages": [
+            "pressure:1"
+          ],
+          "latency_ms": 161.23
+        },
+        {
+          "query": "TT204",
+          "repeat": 3,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 79.07
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 3,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:1"
+          ],
+          "latency_ms": 129.55
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 3,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 136.77
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 3,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 120.44
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 3,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 166.27
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 3,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 235.76
+        },
+        {
+          "query": "temperature",
+          "repeat": 3,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1"
+          ],
+          "latency_ms": 119.03
+        },
+        {
+          "query": "maintenance",
+          "repeat": 3,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 114.23
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 3,
+          "passages": [
+            "packing:0",
+            "accounts:1"
+          ],
+          "latency_ms": 109.46
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 3,
+          "passages": [
+            "water:0",
+            "pressure:1"
+          ],
+          "latency_ms": 172.47
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 3,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 101.84
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 3,
+          "passages": [
+            "drive:1",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 167.02
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 3,
+          "passages": [
+            "training:0",
+            "training:1"
+          ],
+          "latency_ms": 125.57
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 3,
+          "passages": [
+            "filter:0",
+            "standby:0",
+            "pressure:0",
+            "pump:0"
+          ],
+          "latency_ms": 121.54
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 24.97
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 72.9
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "recall": 1.0,
+        "precision": 0.3368,
+        "mrr": 1.0,
+        "ndcg": 0.9824,
+        "context_relevance": 0.4158,
+        "p50_ms": 137.22,
+        "p95_ms": 236.39,
+        "unanswerable_abstentions": 2
+      },
+      "runs": [
+        {
+          "query": "PT-202",
+          "repeat": 1,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 82.16
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 1,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 89.09
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 1,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 131.58
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 1,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "standby:0",
+            "pump:0"
+          ],
+          "latency_ms": 152.15
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 1,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 150.82
+        },
+        {
+          "query": "TT204",
+          "repeat": 1,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 83.94
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 1,
+          "passages": [
+            "drawing:0",
+            "pump:1",
+            "pump:0",
+            "drawing:1",
+            "pump:2"
+          ],
+          "latency_ms": 157.57
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 1,
+          "passages": [
+            "belt:1",
+            "belt:0",
+            "motor:1"
+          ],
+          "latency_ms": 185.52
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 1,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 153.49
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 1,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 236.39
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 1,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 260.23
+        },
+        {
+          "query": "temperature",
+          "repeat": 1,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1",
+            "cold:1"
+          ],
+          "latency_ms": 138.98
+        },
+        {
+          "query": "maintenance",
+          "repeat": 1,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 126.07
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 1,
+          "passages": [
+            "packing:0",
+            "accounts:1",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 134.11
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 1,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "pressure:1",
+            "water:1"
+          ],
+          "latency_ms": 133.01
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 1,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 113.49
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 1,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 138.42
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 1,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 121.05
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 1,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 135.07
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 49.99
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 77.44
+        },
+        {
+          "query": "PT-202",
+          "repeat": 2,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 75.56
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 2,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 85.79
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 2,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 172.66
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 2,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "standby:0",
+            "pump:0"
+          ],
+          "latency_ms": 141.51
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 2,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 152.38
+        },
+        {
+          "query": "TT204",
+          "repeat": 2,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 81.9
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 2,
+          "passages": [
+            "drawing:0",
+            "pump:1",
+            "pump:0",
+            "drawing:1",
+            "pump:2"
+          ],
+          "latency_ms": 174.34
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 2,
+          "passages": [
+            "belt:1",
+            "belt:0",
+            "motor:1"
+          ],
+          "latency_ms": 206.72
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 2,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 121.92
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 2,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 197.04
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 2,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 297.43
+        },
+        {
+          "query": "temperature",
+          "repeat": 2,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1",
+            "cold:1"
+          ],
+          "latency_ms": 218.69
+        },
+        {
+          "query": "maintenance",
+          "repeat": 2,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 125.56
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 2,
+          "passages": [
+            "packing:0",
+            "accounts:1",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 146.56
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 2,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "pressure:1",
+            "water:1"
+          ],
+          "latency_ms": 128.59
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 2,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 111.28
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 2,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 134.7
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 2,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 123.62
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 2,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 157.29
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 33.05
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 75.9
+        },
+        {
+          "query": "PT-202",
+          "repeat": 3,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 75.68
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 3,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 91.28
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 3,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 142.07
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 3,
+          "passages": [
+            "safety:0",
+            "safety:1",
+            "water:1",
+            "standby:0",
+            "pump:0"
+          ],
+          "latency_ms": 163.57
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 3,
+          "passages": [
+            "pressure:1",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "filter:0"
+          ],
+          "latency_ms": 188.49
+        },
+        {
+          "query": "TT204",
+          "repeat": 3,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 89.42
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 3,
+          "passages": [
+            "drawing:0",
+            "pump:1",
+            "pump:0",
+            "drawing:1",
+            "pump:2"
+          ],
+          "latency_ms": 156.22
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 3,
+          "passages": [
+            "belt:1",
+            "belt:0",
+            "motor:1"
+          ],
+          "latency_ms": 132.8
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 3,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 163.64
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 3,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 204.24
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 3,
+          "passages": [
+            "packing:1",
+            "cold:0",
+            "cold:1"
+          ],
+          "latency_ms": 340.28
+        },
+        {
+          "query": "temperature",
+          "repeat": 3,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "packing:1",
+            "cold:1"
+          ],
+          "latency_ms": 139.42
+        },
+        {
+          "query": "maintenance",
+          "repeat": 3,
+          "passages": [
+            "belt:1",
+            "training:0",
+            "filter:1"
+          ],
+          "latency_ms": 153.74
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 3,
+          "passages": [
+            "packing:0",
+            "accounts:1",
+            "packing:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 141.33
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 3,
+          "passages": [
+            "water:0",
+            "pump:0",
+            "pressure:1",
+            "water:1"
+          ],
+          "latency_ms": 144.48
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 3,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 114.17
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 3,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 219.63
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 3,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 127.26
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 3,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "standby:0",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 137.22
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 32.47
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 76.27
+        }
+      ]
+    },
+    "reranked": {
+      "metrics": {
+        "recall": 1.0,
+        "precision": 0.3368,
+        "mrr": 1.0,
+        "ndcg": 0.9795,
+        "context_relevance": 0.4202,
+        "p50_ms": 161.56,
+        "p95_ms": 308.17,
+        "unanswerable_abstentions": 2
+      },
+      "runs": [
+        {
+          "query": "PT-202",
+          "repeat": 1,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 90.92
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 1,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 102.7
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 1,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 156.28
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 1,
+          "passages": [
+            "safety:0",
+            "water:1",
+            "safety:1",
+            "water:0",
+            "standby:0"
+          ],
+          "latency_ms": 208.37
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 1,
+          "passages": [
+            "pressure:0",
+            "pressure:1",
+            "pump:0",
+            "standby:0",
+            "filter:0"
+          ],
+          "latency_ms": 209.04
+        },
+        {
+          "query": "TT204",
+          "repeat": 1,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 99.16
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 1,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:2",
+            "pump:1",
+            "drawing:1"
+          ],
+          "latency_ms": 176.04
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 1,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 154.39
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 1,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 151.16
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 1,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 277.07
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 1,
+          "passages": [
+            "packing:1",
+            "cold:1",
+            "cold:0"
+          ],
+          "latency_ms": 308.17
+        },
+        {
+          "query": "temperature",
+          "repeat": 1,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "cold:1",
+            "packing:1"
+          ],
+          "latency_ms": 164.48
+        },
+        {
+          "query": "maintenance",
+          "repeat": 1,
+          "passages": [
+            "filter:1",
+            "belt:1",
+            "training:0"
+          ],
+          "latency_ms": 138.22
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 1,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "accounts:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 201.53
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 1,
+          "passages": [
+            "water:0",
+            "water:1",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 158.82
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 1,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 138.81
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 1,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 169.58
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 1,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 153.71
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 1,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pump:0",
+            "pressure:1",
+            "standby:0"
+          ],
+          "latency_ms": 218.72
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 35.61
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 1,
+          "passages": [],
+          "latency_ms": 81.63
+        },
+        {
+          "query": "PT-202",
+          "repeat": 2,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 113.25
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 2,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 122.09
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 2,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 152.7
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 2,
+          "passages": [
+            "safety:0",
+            "water:1",
+            "safety:1",
+            "water:0",
+            "standby:0"
+          ],
+          "latency_ms": 209.76
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 2,
+          "passages": [
+            "pressure:0",
+            "pressure:1",
+            "pump:0",
+            "standby:0",
+            "filter:0"
+          ],
+          "latency_ms": 181.32
+        },
+        {
+          "query": "TT204",
+          "repeat": 2,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 89.87
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 2,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:2",
+            "pump:1",
+            "drawing:1"
+          ],
+          "latency_ms": 205.65
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 2,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 173.94
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 2,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 134.8
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 2,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 267.91
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 2,
+          "passages": [
+            "packing:1",
+            "cold:1",
+            "cold:0"
+          ],
+          "latency_ms": 330.73
+        },
+        {
+          "query": "temperature",
+          "repeat": 2,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "cold:1",
+            "packing:1"
+          ],
+          "latency_ms": 191.23
+        },
+        {
+          "query": "maintenance",
+          "repeat": 2,
+          "passages": [
+            "filter:1",
+            "belt:1",
+            "training:0"
+          ],
+          "latency_ms": 144.09
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 2,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "accounts:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 179.58
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 2,
+          "passages": [
+            "water:0",
+            "water:1",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 178.14
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 2,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 119.49
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 2,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 172.36
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 2,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 146.77
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 2,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pump:0",
+            "pressure:1",
+            "standby:0"
+          ],
+          "latency_ms": 162.99
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 32.48
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 2,
+          "passages": [],
+          "latency_ms": 91.87
+        },
+        {
+          "query": "PT-202",
+          "repeat": 3,
+          "passages": [
+            "pressure:0"
+          ],
+          "latency_ms": 80.25
+        },
+        {
+          "query": "What is the rated discharge pressure of P-102?",
+          "repeat": 3,
+          "passages": [
+            "standby:0"
+          ],
+          "latency_ms": 87.83
+        },
+        {
+          "query": "minimum speed setting in Hz for the variable frequency drive",
+          "repeat": 3,
+          "passages": [
+            "drive:0",
+            "drive:1"
+          ],
+          "latency_ms": 150.08
+        },
+        {
+          "query": "PPE for the wash station",
+          "repeat": 3,
+          "passages": [
+            "safety:0",
+            "water:1",
+            "safety:1",
+            "water:0",
+            "standby:0"
+          ],
+          "latency_ms": 263.74
+        },
+        {
+          "query": "presure instrument calibration interval",
+          "repeat": 3,
+          "passages": [
+            "pressure:0",
+            "pressure:1",
+            "pump:0",
+            "standby:0",
+            "filter:0"
+          ],
+          "latency_ms": 247.96
+        },
+        {
+          "query": "TT204",
+          "repeat": 3,
+          "passages": [
+            "cold:0"
+          ],
+          "latency_ms": 113.04
+        },
+        {
+          "query": "P&ID feed header isolation valve",
+          "repeat": 3,
+          "passages": [
+            "drawing:0",
+            "pump:0",
+            "pump:2",
+            "pump:1",
+            "drawing:1"
+          ],
+          "latency_ms": 199.66
+        },
+        {
+          "query": "Which knob arrangement keeps the moving belt centered?",
+          "repeat": 3,
+          "passages": [
+            "belt:0",
+            "belt:1",
+            "motor:1"
+          ],
+          "latency_ms": 167.98
+        },
+        {
+          "query": "Who signs off expensive vendor bills?",
+          "repeat": 3,
+          "passages": [
+            "accounts:0",
+            "accounts:1"
+          ],
+          "latency_ms": 141.23
+        },
+        {
+          "query": "Compare discharge pressures of P-101 and P-102",
+          "repeat": 3,
+          "passages": [
+            "standby:0",
+            "pump:0",
+            "drawing:0",
+            "pressure:0",
+            "filter:0"
+          ],
+          "latency_ms": 338.02
+        },
+        {
+          "query": "Compare cold storage limits and cold chain dispatch requirements",
+          "repeat": 3,
+          "passages": [
+            "packing:1",
+            "cold:1",
+            "cold:0"
+          ],
+          "latency_ms": 326.99
+        },
+        {
+          "query": "temperature",
+          "repeat": 3,
+          "passages": [
+            "cold:0",
+            "motor:0",
+            "cold:1",
+            "packing:1"
+          ],
+          "latency_ms": 166.04
+        },
+        {
+          "query": "maintenance",
+          "repeat": 3,
+          "passages": [
+            "filter:1",
+            "belt:1",
+            "training:0"
+          ],
+          "latency_ms": 189.57
+        },
+        {
+          "query": "Shipping and packaging standard",
+          "repeat": 3,
+          "passages": [
+            "packing:0",
+            "packing:1",
+            "accounts:1",
+            "filter:0",
+            "filter:1"
+          ],
+          "latency_ms": 176.41
+        },
+        {
+          "query": "when is water conductivity sampled",
+          "repeat": 3,
+          "passages": [
+            "water:0",
+            "water:1",
+            "pump:0",
+            "pressure:1"
+          ],
+          "latency_ms": 161.56
+        },
+        {
+          "query": "dashed lines on the drawing legend",
+          "repeat": 3,
+          "passages": [
+            "drawing:1"
+          ],
+          "latency_ms": 147.98
+        },
+        {
+          "query": "how to respond when the drive cooling fan alarm appears",
+          "repeat": 3,
+          "passages": [
+            "drive:1",
+            "drive:0",
+            "cold:1",
+            "motor:0",
+            "pump:2"
+          ],
+          "latency_ms": 188.67
+        },
+        {
+          "query": "what should operators record when changing shifts",
+          "repeat": 3,
+          "passages": [
+            "training:0",
+            "training:1",
+            "pressure:1"
+          ],
+          "latency_ms": 147.84
+        },
+        {
+          "query": "filter differential pressure limit",
+          "repeat": 3,
+          "passages": [
+            "filter:0",
+            "pressure:0",
+            "pump:0",
+            "pressure:1",
+            "standby:0"
+          ],
+          "latency_ms": 180.01
+        },
+        {
+          "query": "ZX-99999",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 32.63
+        },
+        {
+          "query": "interstellar pulsar ephemeris",
+          "repeat": 3,
+          "passages": [],
+          "latency_ms": 73.5
+        }
+      ]
+    }
+  }
+}

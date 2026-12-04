@@ -1,0 +1,188 @@
+{
+  "before": {
+    "records": 57,
+    "horizontal_overflows": 0,
+    "axe_violations": [
+      {
+        "route": "/workspace/data-intelligence",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/workspace/data-intelligence/catalog",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/workspace/data-intelligence/lineage",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/workspace/data-intelligence/quality",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/workspace/data-intelligence/glossary",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/workspace/data-intelligence/governance",
+        "width": 1440,
+        "violation": {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected": 1,
+          "nodes": [
+            {
+              "target": [
+                "span[aria-current=\"page\"]"
+              ],
+              "details": [
+                {
+                  "fgColor": "#bbc7ca",
+                  "bgColor": "#f6f7f8",
+                  "contrastRatio": 1.61,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1",
+                  "shadowColor": null,
+                  "colorParse": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "final": {
+    "records": 57,
+    "horizontal_overflows": 0,
+    "axe_violations": [],
+    "keyboard_focus_and_disclosure_test": "passed"
+  }
+}

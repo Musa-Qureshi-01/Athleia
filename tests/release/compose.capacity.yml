@@ -1,0 +1,8 @@
+# Use only with the disposable Task 13 database and fixture issuer.
+services:
+  gateway:
+    command: ["python", "capacity_fixture.py", "gateway"]
+    volumes:
+      - ./../tests/release/capacity_fixture.py:/opt/axios/component/capacity_fixture.py:ro
+      - ${AXIOS_CAPACITY_ROOT:?Set the disposable fixture directory}/fixture-public.pem:/fixture-public.pem:ro
+      - ${AXIOS_CAPACITY_ROOT:?Set the disposable fixture directory}/objects:/fixture-objects

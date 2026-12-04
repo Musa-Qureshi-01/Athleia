@@ -1,0 +1,5131 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:b42ebe08-646c-4ea3-9221-df66556d1134",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T17:48:35+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.65.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:oci/axios-task13a-gateway@sha256%3A3c5bcc4f64529fb822138201a081f95a2c2d7e9f19e6d3a46084d6e6f6f6f841?arch=amd64&repository_url=index.docker.io%2Flibrary%2Faxios-task13a-gateway",
+      "type": "container",
+      "name": "axios-task13a-gateway:hardened",
+      "purl": "pkg:oci/axios-task13a-gateway@sha256%3A3c5bcc4f64529fb822138201a081f95a2c2d7e9f19e6d3a46084d6e6f6f6f841?arch=amd64&repository_url=index.docker.io%2Flibrary%2Faxios-task13a-gateway",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:1b263a09aa54fb0dc2447eb511074edfd991eda578f9a5f039de12beddada8d6"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:4f9ae6034c2a3095ae22e9caa1bb5ea727b13c8f0f583979edbe65e211ffadb9"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:80793266a629dc8930430ea5c02a473ef22df9103def395629da3ae56776440b"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:9090e8c41a48af65de2fbd4787040ebc38c356040bff8dcfc9861608d42a7b1c"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:a8e3c3dd4a5a33aa13eb8dde3737c93489f585e92fd7322c97f06b40086522ee"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:d6b7e615ee0a04c45b4317ed9668b4cd47fb9fa7bd7b9156117e515076492bbb"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:ecc22f79ca3978144ef246a7e14f23326c3a38503fae5dcec3edaaa47d0e8b44"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:ImageID",
+          "value": "sha256:3c5bcc4f64529fb822138201a081f95a2c2d7e9f19e6d3a46084d6e6f6f6f841"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.chain-id",
+          "value": "sha256:d44a1d7ff0a3b32da5ceb49762ab053120aeaf1daf0b1bd95358a550639c0e79"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.compliance",
+          "value": "cis"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.created",
+          "value": "2026-11-29T14:14:05Z"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.date.end-of-life",
+          "value": "2028-10-31"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.date.release",
+          "value": "2023-10-02"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.definition",
+          "value": "image/python/debian-13/3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.distro",
+          "value": "debian-13"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.entitlement",
+          "value": "public"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.name",
+          "value": "dhi/python"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.title",
+          "value": "Python 3.12.x"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.url",
+          "value": "https://dhi.io/catalog/python"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.variant",
+          "value": "runtime"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:com.docker.dhi.version",
+          "value": "3.12.16-debian13"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoDigest",
+          "value": "axios-task13a-gateway@sha256:3c5bcc4f64529fb822138201a081f95a2c2d7e9f19e6d3a46084d6e6f6f6f841"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoTag",
+          "value": "axios-task13a-gateway:hardened"
+        },
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        },
+        {
+          "name": "aquasecurity:trivy:Size",
+          "value": "212372480"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c2d8baa3-72ff-4c89-aa71-3271c138a889",
+      "type": "operating-system",
+      "name": "debian",
+      "version": "13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "os-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "debian"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/base-files@13.8%2Bdeb13u8%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "base-files",
+      "version": "13.8+deb13u8+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "name": "verbatim"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/base-files@13.8%2Bdeb13u8%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "base-files@13.8+deb13u8+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "base-files"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "13.8+deb13u8+dhi0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "ca-certificates",
+      "version": "20250419+deb13u1+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ca-certificates@20250419+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "20250419+deb13u1+dhi0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/debconf@1.5.91%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "debconf",
+      "version": "1.5.91+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/debconf@1.5.91%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "debconf@1.5.91+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "debconf"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.5.91+deb13u0+dhi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "gcc-14-base",
+      "version": "14.2.0-19+deb13u0+dhi9",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.2-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gcc-14-base@14.2.0-19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libbz2-1.0",
+      "version": "1.0.8-6+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libbz2-1.0@1.0.8-6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "bzip2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.0.8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libc6",
+      "version": "2.41-12+deb13u5+dhi1",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL-2.1-or-later WITH link-exception"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL-2.0-or-later WITH link-exception"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "FSFAP"
+          }
+        },
+        {
+          "license": {
+            "name": "Carnegie"
+          }
+        },
+        {
+          "license": {
+            "name": "Inner-Net"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT-like-Lord"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-like-Spencer"
+          }
+        },
+        {
+          "license": {
+            "name": "PCRE"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-Carnegie"
+          }
+        },
+        {
+          "license": {
+            "id": "Unicode-DFS-2016"
+          }
+        },
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        },
+        {
+          "license": {
+            "name": "SunPro"
+          }
+        },
+        {
+          "license": {
+            "name": "CORE-MATH"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-Berkeley"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-WIDE"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-Oracle"
+          }
+        },
+        {
+          "license": {
+            "name": "DEC"
+          }
+        },
+        {
+          "license": {
+            "name": "IBM"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "name": "Univ-Coimbra"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libc6@2.41-12+deb13u5+dhi1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "glibc"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "12+deb13u5+dhi1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.41"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libcrypt1@4.4.38-1%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8&epoch=1",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libcrypt1",
+      "version": "1:4.4.38-1+deb13u0+dhi2",
+      "purl": "pkg:deb/debian/libcrypt1@4.4.38-1%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8&epoch=1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libcrypt1@1:4.4.38-1+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcEpoch",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "libxcrypt"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "4.4.38"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libdb5.3t64@5.3.28%2Bdfsg2-9%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libdb5.3t64",
+      "version": "5.3.28+dfsg2-9+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Sleepycat"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "MS-PL"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT-old"
+          }
+        },
+        {
+          "license": {
+            "name": "TCL-like"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-fjord"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libdb5.3t64@5.3.28%2Bdfsg2-9%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libdb5.3t64@5.3.28+dfsg2-9+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "db5.3"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "9+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "5.3.28+dfsg2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libexpat1",
+      "version": "2.9.0-1~deb13u1+dhi3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libexpat1@2.9.0-1~deb13u1+dhi3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "expat"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1~deb13u1+dhi3"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.9.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libffi8@3.4.8-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libffi8",
+      "version": "3.4.8-2+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MPL-1.1"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libffi8@3.4.8-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libffi8@3.4.8-2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "libffi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.4.8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libgcc-s1",
+      "version": "14.2.0-19+deb13u0+dhi9",
+      "purl": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgcc-s1@14.2.0-19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgdbm-compat4t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libgdbm-compat4t64",
+      "version": "1.24-2+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-no-invariants-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libgdbm-compat4t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgdbm-compat4t64@1.24-2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gdbm"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.24"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgdbm6t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libgdbm6t64",
+      "version": "1.24-2+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-no-invariants-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libgdbm6t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgdbm6t64@1.24-2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gdbm"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.24"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/liblzma5@5.8.1-1%2Bdeb13u2%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "liblzma5",
+      "version": "5.8.1-1+deb13u2+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "FSFULLR"
+          }
+        },
+        {
+          "expression": "GPL-3.0-or-later WITH Autoconf-exception-macro"
+        },
+        {
+          "license": {
+            "name": "none"
+          }
+        },
+        {
+          "license": {
+            "name": "PD"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive-nowarranty"
+          }
+        },
+        {
+          "license": {
+            "name": "FSFUL"
+          }
+        },
+        {
+          "license": {
+            "name": "noderivs"
+          }
+        },
+        {
+          "license": {
+            "name": "PD-debian"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/liblzma5@5.8.1-1%2Bdeb13u2%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "liblzma5@5.8.1-1+deb13u2+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "xz-utils"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1+deb13u2+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "5.8.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libncursesw6",
+      "version": "6.5+20250216-2+deb13u0+dhi5",
+      "purl": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libncursesw6@6.5+20250216-2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.5+20250216"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpython-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libpython-3.12-minimal",
+      "version": "3.12.16-10",
+      "purl": "pkg:deb/debian/libpython-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libpython-3.12-minimal@3.12.16-10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "10"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.12.16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpython-3.12-stdlib@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libpython-3.12-stdlib",
+      "version": "3.12.16-10",
+      "purl": "pkg:deb/debian/libpython-3.12-stdlib@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libpython-3.12-stdlib@3.12.16-10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "10"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.12.16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpython-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libpython-3.12",
+      "version": "3.12.16-10",
+      "purl": "pkg:deb/debian/libpython-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libpython-3.12@3.12.16-10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "10"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.12.16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libreadline8t64@8.2-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libreadline8t64",
+      "version": "8.2-6+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-no-invariants-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "ISC-no-attribution"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libreadline8t64@8.2-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libreadline8t64@8.2-6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "readline"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "8.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2%2Bdhi4?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2+dhi4",
+      "licenses": [
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2%2Bdhi4?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libsqlite3-0@3.46.1-7+deb13u2+dhi4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "sqlite3"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "7+deb13u2+dhi4"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.46.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libssl3t64",
+      "version": "3.5.9-1~deb13u1+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libssl3t64@3.5.9-1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.5.9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libstdc++6",
+      "version": "14.2.0-19+deb13u0+dhi9",
+      "purl": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libstdc++6@14.2.0-19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "19+deb13u0+dhi9"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libtinfo6",
+      "version": "6.5+20250216-2+deb13u0+dhi5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-X11"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libtinfo6@6.5+20250216-2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.5+20250216"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libuuid1",
+      "version": "2.41.5-0+deb13u1+dhi3",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libuuid1@2.41.5-0+deb13u1+dhi3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "util-linux"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0+deb13u1+dhi3"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.41.5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "libzstd1",
+      "version": "1.5.7+dfsg-1+deb13u1+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libzstd1@1.5.7+dfsg-1+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "libzstd"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.5.7+dfsg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "ncurses-base",
+      "version": "6.5+20250216-2+deb13u0+dhi5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-X11"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ncurses-base@6.5+20250216-2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.5+20250216"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "ncurses-bin",
+      "version": "6.5+20250216-2+deb13u0+dhi5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-X11"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ncurses-bin@6.5+20250216-2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "2+deb13u0+dhi5"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.5+20250216"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/netbase@6.5%2Bdeb13u0%2Bdhi1?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "netbase",
+      "version": "6.5+deb13u0+dhi1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/netbase@6.5%2Bdeb13u0%2Bdhi1?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "netbase@6.5+deb13u0+dhi1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "netbase"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.5+deb13u0+dhi1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "openssl-provider-legacy",
+      "version": "3.5.9-1~deb13u1+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl-provider-legacy@3.5.9-1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.5.9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/openssl@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "openssl",
+      "version": "3.5.9-1~deb13u1+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/openssl@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl@3.5.9-1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1~deb13u1+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.5.9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python-3.12-minimal",
+      "version": "3.12.16-10",
+      "purl": "pkg:deb/debian/python-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python-3.12-minimal@3.12.16-10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "10"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.12.16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python-3.12",
+      "version": "3.12.16-10",
+      "purl": "pkg:deb/debian/python-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python-3.12@3.12.16-10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "10"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.12.16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-pip-whl@26.3-0?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-pip-whl",
+      "version": "26.3-0",
+      "purl": "pkg:deb/debian/python3-pip-whl@26.3-0?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-pip-whl@26.3-0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-pip"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "26.3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-pip@26.3-0?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-pip",
+      "version": "26.3-0",
+      "purl": "pkg:deb/debian/python3-pip@26.3-0?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-pip@26.3-0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-pip"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "26.3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-setuptools-whl@84.2.1-1?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-setuptools-whl",
+      "version": "84.2.1-1",
+      "purl": "pkg:deb/debian/python3-setuptools-whl@84.2.1-1?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-setuptools-whl@84.2.1-1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-setuptools"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "84.2.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-setuptools@84.2.1-1?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-setuptools",
+      "version": "84.2.1-1",
+      "purl": "pkg:deb/debian/python3-setuptools@84.2.1-1?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-setuptools@84.2.1-1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-setuptools"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "84.2.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-wheel-whl@0.48.0-1?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-wheel-whl",
+      "version": "0.48.0-1",
+      "purl": "pkg:deb/debian/python3-wheel-whl@0.48.0-1?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-wheel-whl@0.48.0-1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-wheel"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "0.48.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/python3-wheel@0.48.0-1?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "python3-wheel",
+      "version": "0.48.0-1",
+      "purl": "pkg:deb/debian/python3-wheel@0.48.0-1?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python3-wheel@0.48.0-1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python3-wheel"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "0.48.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/readline-common@8.2-6%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "readline-common",
+      "version": "8.2-6+deb13u0+dhi2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-no-invariants-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "ISC-no-attribution"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/readline-common@8.2-6%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "readline-common@8.2-6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "readline"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "6+deb13u0+dhi2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "8.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/tzdata@2026f-0%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "tzdata",
+      "version": "2026f-0+deb13u1+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/tzdata@2026f-0%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "tzdata@2026f-0+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "tzdata"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2026f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1",
+      "type": "library",
+      "supplier": {
+        "name": "Docker Hardened Images <dhi@docker.com>"
+      },
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1+dhi0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:15ed32a15f7229e17f91115a0aa5ce39f3cb4909319ad089b1af11dc0828e19e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:ff09b95a88d1dee8c1af20b002fed239b52d89bd8f15e2edfaa27adc95b30b71"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "zlib1g@1:1.3.dfsg+really1.3.1-1+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcEpoch",
+          "value": "1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "zlib"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "1+deb13u1+dhi0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.3.dfsg+really1.3.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/annotated_doc-0.0.7.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/annotated_types-0.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/anyio-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/boto3@1.44.18",
+      "type": "library",
+      "name": "boto3",
+      "version": "1.44.18",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/boto3@1.44.18",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/boto3-1.44.18.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/botocore@1.44.18",
+      "type": "library",
+      "name": "botocore",
+      "version": "1.44.18",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/botocore@1.44.18",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/botocore-1.44.18.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/certifi-2026.11.20.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/cffi-2.1.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/charset_normalizer-3.5.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/click-8.5.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/cryptography@51.0.0",
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@51.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/cryptography-51.0.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/dnspython@2.9.2",
+      "type": "library",
+      "name": "dnspython",
+      "version": "2.9.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/dnspython@2.9.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/dnspython-2.9.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/email-validator@2.2.0",
+      "type": "library",
+      "name": "email_validator",
+      "version": "2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/email-validator@2.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/email_validator-2.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.165.1",
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.165.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.165.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/fastapi-0.165.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/googleapis-common-protos@1.76.0",
+      "type": "library",
+      "name": "googleapis-common-protos",
+      "version": "1.76.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/googleapis-common-protos@1.76.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/googleapis_common_protos-1.76.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/h11-0.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/httpcore-1.0.9.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/httptools@0.9.0",
+      "type": "library",
+      "name": "httptools",
+      "version": "0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httptools@0.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/httptools-0.9.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "type": "library",
+      "name": "httpx",
+      "version": "0.28.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/httpx-0.28.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.20",
+      "type": "library",
+      "name": "idna",
+      "version": "3.20",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.20",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/idna-3.20.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jmespath@1.1.0",
+      "type": "library",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jmespath@1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/jmespath-1.1.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.45.3",
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.45.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_api-1.45.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
+      "type": "library",
+      "name": "opentelemetry-exporter-http-transport",
+      "version": "0.66b3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_exporter_http_transport-0.66b3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-common@0.66b3",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-common",
+      "version": "0.66b3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-common@0.66b3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_exporter_otlp_common-0.66b3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.45.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_exporter_otlp_proto_common-1.45.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.45.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_exporter_otlp_proto_http-1.45.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-proto@1.45.3",
+      "type": "library",
+      "name": "opentelemetry-proto",
+      "version": "1.45.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-proto@1.45.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_proto-1.45.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "type": "library",
+      "name": "opentelemetry-sdk",
+      "version": "1.45.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_sdk-1.45.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+      "type": "library",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/opentelemetry_semantic_conventions-0.66b3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pip@25.0.1",
+      "type": "library",
+      "name": "pip",
+      "version": "25.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pip@25.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pip-25.0.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/prometheus-client@0.26.0",
+      "type": "library",
+      "name": "prometheus_client",
+      "version": "0.26.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/prometheus-client@0.26.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/prometheus_client-0.26.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/protobuf@7.36.2",
+      "type": "library",
+      "name": "protobuf",
+      "version": "7.36.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/protobuf@7.36.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/protobuf-7.36.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg-binary@3.3.9",
+      "type": "library",
+      "name": "psycopg-binary",
+      "version": "3.3.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psycopg-binary@3.3.9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/psycopg_binary-3.3.9.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg-pool@3.3.3",
+      "type": "library",
+      "name": "psycopg-pool",
+      "version": "3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psycopg-pool@3.3.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/psycopg_pool-3.3.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg@3.3.9",
+      "type": "library",
+      "name": "psycopg",
+      "version": "3.3.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psycopg@3.3.9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/psycopg-3.3.9.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg_binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "type": "library",
+      "name": "psycopg_binary",
+      "version": "3.3.9",
+      "purl": "pkg:pypi/psycopg-binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "psycopg_binary@3.3.9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg_binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "type": "library",
+      "name": "psycopg_binary",
+      "version": "3.3.9",
+      "purl": "pkg:pypi/psycopg-binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "psycopg_binary@3.3.9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.12",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pycparser-3.12.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pydantic_core-2.50.5.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-settings@2.7.0",
+      "type": "library",
+      "name": "pydantic-settings",
+      "version": "2.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.7.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pydantic_settings-2.7.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pydantic-2.14.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "type": "library",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/pyjwt-2.15.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/python_dateutil-2.9.0.post0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/python_dotenv-1.2.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
+      "type": "library",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/python_multipart-0.0.34.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyyaml@6.0.2",
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pyyaml@6.0.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/PyYAML-6.0.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/redis@8.2.0",
+      "type": "library",
+      "name": "redis",
+      "version": "8.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/redis@8.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/redis-8.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/requests-2.34.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/s3transfer@0.19.3",
+      "type": "library",
+      "name": "s3transfer",
+      "version": "0.19.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/s3transfer@0.19.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/s3transfer-0.19.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/six-1.17.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/starlette-1.10.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/structlog@24.4.0",
+      "type": "library",
+      "name": "structlog",
+      "version": "24.4.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/structlog@24.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/structlog-24.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/typing_extensions-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/typing_inspection-0.4.5.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/urllib3-2.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.32.1",
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.32.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.32.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/uvicorn-0.32.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/uvloop@0.23.0",
+      "type": "library",
+      "name": "uvloop",
+      "version": "0.23.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/uvloop@0.23.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/uvloop-0.23.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/watchfiles@1.3.0",
+      "type": "library",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/watchfiles@1.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/watchfiles-1.3.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/websockets@17.4",
+      "type": "library",
+      "name": "websockets",
+      "version": "17.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/websockets@17.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "opt/axios-deps/websockets-17.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/centos/cyrus-sasl-lib@2.1.26-24.el7_9#31c73dc5f009ba5a48504f874a39167409302b93174b17cecb1e4e2033f1b9b2",
+      "type": "library",
+      "name": "cyrus-sasl-lib",
+      "version": "2.1.26-24.el7_9",
+      "purl": "pkg:rpm/centos/cyrus-sasl-lib@2.1.26-24.el7_9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "cyrus-sasl-lib@2.1.26-24.el7_9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "cyrus-sasl-lib"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "24.el7_9"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.1.26"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/centos/keyutils-libs@1.5.8-3.el7#b0804f4bd8708c97010e5324dbe6e1ed8cd5e622524afc3f44b4cf95c9e6cfd9",
+      "type": "library",
+      "name": "keyutils-libs",
+      "version": "1.5.8-3.el7",
+      "purl": "pkg:rpm/centos/keyutils-libs@1.5.8-3.el7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "keyutils-libs@1.5.8-3.el7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "keyutils-libs"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "3.el7"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.5.8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/centos/libcom_err@1.42.9-19.el7#acf5d4191003325e79febc61cc2cc17ecbb1c49f03b73edbc4677777f25b75ce",
+      "type": "library",
+      "name": "libcom_err",
+      "version": "1.42.9-19.el7",
+      "purl": "pkg:rpm/centos/libcom_err@1.42.9-19.el7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:f398eb7b81c1760fa8648db42b36aeba93eb696c8620f336ae6ace4b5cee0168"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:c335cd7cb3333b93400e9798a77e80dafe5d1775249f612ee6d5817329059ac9"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libcom_err@1.42.9-19.el7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "libcom_err"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "19.el7"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.42.9"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "c2d8baa3-72ff-4c89-aa71-3271c138a889",
+      "dependsOn": [
+        "pkg:deb/debian/base-files@13.8%2Bdeb13u8%2Bdhi0?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/netbase@6.5%2Bdeb13u0%2Bdhi1?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/python-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/python3-pip@26.3-0?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/python3-setuptools@84.2.1-1?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/python3-wheel-whl@0.48.0-1?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/tzdata@2026f-0%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+        "pkg:rpm/centos/cyrus-sasl-lib@2.1.26-24.el7_9#31c73dc5f009ba5a48504f874a39167409302b93174b17cecb1e4e2033f1b9b2",
+        "pkg:rpm/centos/keyutils-libs@1.5.8-3.el7#b0804f4bd8708c97010e5324dbe6e1ed8cd5e622524afc3f44b4cf95c9e6cfd9",
+        "pkg:rpm/centos/libcom_err@1.42.9-19.el7#acf5d4191003325e79febc61cc2cc17ecbb1c49f03b73edbc4677777f25b75ce"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/base-files@13.8%2Bdeb13u8%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/debconf@1.5.91%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/openssl@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/debconf@1.5.91%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libcrypt1@4.4.38-1%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8&epoch=1",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libdb5.3t64@5.3.28%2Bdfsg2-9%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/libffi8@3.4.8-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libgdbm-compat4t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libgdbm6t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libgdbm6t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/liblzma5@5.8.1-1%2Bdeb13u2%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libpython-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libpython-3.12-stdlib@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libcrypt1@4.4.38-1%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8&epoch=1",
+        "pkg:deb/debian/libdb5.3t64@5.3.28%2Bdfsg2-9%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libffi8@3.4.8-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libgdbm-compat4t64@1.24-2%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/liblzma5@5.8.1-1%2Bdeb13u2%2Bdhi0?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libpython-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libreadline8t64@8.2-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2%2Bdhi4?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libpython-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libpython-3.12-stdlib@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libreadline8t64@8.2-6%2Bdeb13u0%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/readline-common@8.2-6%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2%2Bdhi4?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi3?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi5?arch=amd64&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/netbase@6.5%2Bdeb13u0%2Bdhi1?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/openssl@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/python-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libpython-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/libpython-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/python-3.12@3.12.16-10?arch=amd64&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/libpython-3.12-stdlib@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/python-3.12-minimal@3.12.16-10?arch=amd64&distro=debian-13.8",
+        "pkg:deb/debian/python3-pip-whl@26.3-0?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/python3-setuptools-whl@84.2.1-1?arch=all&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/python3-pip-whl@26.3-0?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/python3-pip@26.3-0?arch=all&distro=debian-13.8",
+      "dependsOn": [
+        "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+        "pkg:deb/debian/python3-wheel@0.48.0-1?arch=all&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/python3-setuptools-whl@84.2.1-1?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/python3-setuptools@84.2.1-1?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/python3-wheel-whl@0.48.0-1?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/python3-wheel@0.48.0-1?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/readline-common@8.2-6%2Bdeb13u0%2Bdhi2?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/tzdata@2026f-0%2Bdeb13u1%2Bdhi0?arch=all&distro=debian-13.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1%2Bdhi0?arch=amd64&distro=debian-13.8&epoch=1",
+      "dependsOn": [
+        "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5%2Bdhi1?arch=amd64&distro=debian-13.8"
+      ]
+    },
+    {
+      "ref": "pkg:oci/axios-task13a-gateway@sha256%3A3c5bcc4f64529fb822138201a081f95a2c2d7e9f19e6d3a46084d6e6f6f6f841?arch=amd64&repository_url=index.docker.io%2Flibrary%2Faxios-task13a-gateway",
+      "dependsOn": [
+        "c2d8baa3-72ff-4c89-aa71-3271c138a889",
+        "pkg:pypi/annotated-doc@0.0.7",
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/boto3@1.44.18",
+        "pkg:pypi/botocore@1.44.18",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/cffi@2.1.1",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/cryptography@51.0.0",
+        "pkg:pypi/dnspython@2.9.2",
+        "pkg:pypi/email-validator@2.2.0",
+        "pkg:pypi/fastapi@0.165.1",
+        "pkg:pypi/googleapis-common-protos@1.76.0",
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/httpcore@1.0.9",
+        "pkg:pypi/httptools@0.9.0",
+        "pkg:pypi/httpx@0.28.1",
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/jmespath@1.1.0",
+        "pkg:pypi/opentelemetry-api@1.45.3",
+        "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
+        "pkg:pypi/opentelemetry-exporter-otlp-common@0.66b3",
+        "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
+        "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
+        "pkg:pypi/opentelemetry-proto@1.45.3",
+        "pkg:pypi/opentelemetry-sdk@1.45.3",
+        "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+        "pkg:pypi/pip@25.0.1",
+        "pkg:pypi/prometheus-client@0.26.0",
+        "pkg:pypi/protobuf@7.36.2",
+        "pkg:pypi/psycopg-binary@3.3.9",
+        "pkg:pypi/psycopg-pool@3.3.3",
+        "pkg:pypi/psycopg@3.3.9",
+        "pkg:pypi/psycopg_binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "pkg:pypi/psycopg_binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "pkg:pypi/pycparser@3.12",
+        "pkg:pypi/pydantic-core@2.50.5",
+        "pkg:pypi/pydantic-settings@2.7.0",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/python-dateutil@2.9.0.post0",
+        "pkg:pypi/python-dotenv@1.2.4",
+        "pkg:pypi/python-multipart@0.0.34",
+        "pkg:pypi/pyyaml@6.0.2",
+        "pkg:pypi/redis@8.2.0",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/s3transfer@0.19.3",
+        "pkg:pypi/six@1.17.0",
+        "pkg:pypi/starlette@1.10.0",
+        "pkg:pypi/structlog@24.4.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5",
+        "pkg:pypi/urllib3@2.8.0",
+        "pkg:pypi/uvicorn@0.32.1",
+        "pkg:pypi/uvloop@0.23.0",
+        "pkg:pypi/watchfiles@1.3.0",
+        "pkg:pypi/websockets@17.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/annotated-doc@0.0.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/annotated-types@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/boto3@1.44.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/botocore@1.44.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cryptography@51.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/dnspython@2.9.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/email-validator@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fastapi@0.165.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/googleapis-common-protos@1.76.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore@1.0.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httptools@0.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.28.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jmespath@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-api@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-common@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-proto@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pip@25.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/prometheus-client@0.26.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/protobuf@7.36.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg-binary@3.3.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg-pool@3.3.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg@3.3.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg_binary@3.3.9?file_name=psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic-core@2.50.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic-settings@2.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.14.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.15.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dotenv@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-multipart@0.0.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/redis@8.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.34.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/s3transfer@0.19.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/six@1.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/starlette@1.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/structlog@24.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/uvicorn@0.32.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/uvloop@0.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/watchfiles@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/websockets@17.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:rpm/centos/cyrus-sasl-lib@2.1.26-24.el7_9#31c73dc5f009ba5a48504f874a39167409302b93174b17cecb1e4e2033f1b9b2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:rpm/centos/keyutils-libs@1.5.8-3.el7#b0804f4bd8708c97010e5324dbe6e1ed8cd5e622524afc3f44b4cf95c9e6cfd9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:rpm/centos/libcom_err@1.42.9-19.el7#acf5d4191003325e79febc61cc2cc17ecbb1c49f03b73edbc4677777f25b75ce",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

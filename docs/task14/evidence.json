@@ -1,0 +1,265 @@
+{
+  "capacity": {
+    "enabled": {
+      "scheduled_rps": 40,
+      "completed": 1199,
+      "completed_rps_including_drain": 39.857,
+      "dropped": 0,
+      "unexpected": 0,
+      "admission_denials": 0,
+      "http_latency_ms": {
+        "p(50)": 113.59,
+        "p(95)": 973.46,
+        "p(99)": 1622.85
+      },
+      "failed_metrics": [
+        "axios_operation_ms{operation:notifications}",
+        "axios_operation_ms{operation:isolation}",
+        "axios_operation_ms{operation:issue_list}",
+        "axios_operation_ms{operation:issue_create}"
+      ],
+      "k6_exit_status": 99
+    },
+    "disabled": {
+      "scheduled_rps": 40,
+      "completed": 1194,
+      "completed_rps_including_drain": 39.281,
+      "dropped": 5,
+      "unexpected": 0,
+      "admission_denials": 0,
+      "http_latency_ms": {
+        "p(50)": 205.82,
+        "p(95)": 1255.97,
+        "p(99)": 1984.51
+      },
+      "failed_metrics": [
+        "axios_operation_ms{operation:notifications}",
+        "axios_operation_ms{operation:voice}",
+        "axios_operation_ms{operation:issue_create}",
+        "axios_operation_ms{operation:isolation}",
+        "axios_operation_ms{operation:integrations}",
+        "axios_operation_ms{operation:issue_list}",
+        "axios_operation_ms{operation:upload}",
+        "dropped_iterations"
+      ],
+      "k6_exit_status": 99
+    },
+    "disabled-repeat": {
+      "scheduled_rps": 40,
+      "completed": 1199,
+      "completed_rps_including_drain": 39.912,
+      "dropped": 0,
+      "unexpected": 0,
+      "admission_denials": 0,
+      "http_latency_ms": {
+        "p(50)": 114.55,
+        "p(95)": 547.13,
+        "p(99)": 891.23
+      },
+      "failed_metrics": [],
+      "k6_exit_status": 0
+    },
+    "enabled-repeat": {
+      "scheduled_rps": 40,
+      "completed": 1199,
+      "completed_rps_including_drain": 39.2,
+      "dropped": 0,
+      "unexpected": 0,
+      "admission_denials": 0,
+      "http_latency_ms": {
+        "p(50)": 133.66,
+        "p(95)": 737.02,
+        "p(99)": 1101.08
+      },
+      "failed_metrics": [
+        "axios_operation_ms{operation:notifications}",
+        "axios_operation_ms{operation:issue_list}"
+      ],
+      "k6_exit_status": 99
+    },
+    "archived-13a1": {
+      "scheduled_rps": 40,
+      "completed": 1199,
+      "completed_rps_including_drain": 39.725,
+      "dropped": 0,
+      "unexpected": 0,
+      "admission_denials": 0,
+      "http_latency_ms": {
+        "p(50)": 153.82,
+        "p(95)": 915.71,
+        "p(99)": 1533.78
+      },
+      "failed_metrics": [
+        "axios_operation_ms{operation:integrations}",
+        "axios_operation_ms{operation:issue_list}",
+        "axios_operation_ms{operation:upload}",
+        "axios_operation_ms{operation:notifications}",
+        "axios_operation_ms{operation:isolation}",
+        "axios_operation_ms{operation:issue_create}"
+      ],
+      "k6_exit_status": 99
+    }
+  },
+  "live": {
+    "http_status": {
+      "disabled": 403,
+      "personal": 403,
+      "cross_tenant": 403,
+      "register": 201,
+      "reset_credential": 204,
+      "unlinked": 409,
+      "link": 204,
+      "catalog": 200,
+      "schema": 200,
+      "lineage": 200,
+      "quality": 200,
+      "assistant": 200,
+      "mcp_grant": 201,
+      "mcp_discovery": 200,
+      "mcp_execute": 200,
+      "mcp_other_tool": 403,
+      "unlink": 204,
+      "mcp_unlinked": 409,
+      "relink": 204,
+      "revoked_entitlement": 403,
+      "mcp_revoked_entitlement": 403
+    },
+    "latency_ms": {
+      "disabled": {
+        "samples": 1,
+        "median": 51.1,
+        "max": 51.1
+      },
+      "personal": {
+        "samples": 1,
+        "median": 31.6,
+        "max": 31.6
+      },
+      "cross_tenant": {
+        "samples": 1,
+        "median": 14.6,
+        "max": 14.6
+      },
+      "register": {
+        "samples": 1,
+        "median": 94.9,
+        "max": 94.9
+      },
+      "reset_credential": {
+        "samples": 1,
+        "median": 45.5,
+        "max": 45.5
+      },
+      "unlinked": {
+        "samples": 1,
+        "median": 43.3,
+        "max": 43.3
+      },
+      "link": {
+        "samples": 1,
+        "median": 89.1,
+        "max": 89.1
+      },
+      "catalog": {
+        "samples": 10,
+        "median": 157.9,
+        "max": 247.1
+      },
+      "schema": {
+        "samples": 1,
+        "median": 129.6,
+        "max": 129.6
+      },
+      "lineage": {
+        "samples": 1,
+        "median": 102.7,
+        "max": 102.7
+      },
+      "quality": {
+        "samples": 1,
+        "median": 134.7,
+        "max": 134.7
+      },
+      "assistant": {
+        "samples": 1,
+        "median": 87.8,
+        "max": 87.8
+      },
+      "mcp_grant": {
+        "samples": 1,
+        "median": 48.8,
+        "max": 48.8
+      },
+      "mcp_discovery": {
+        "samples": 1,
+        "median": 620.4,
+        "max": 620.4
+      },
+      "mcp_execute": {
+        "samples": 1,
+        "median": 697.4,
+        "max": 697.4
+      },
+      "mcp_other_tool": {
+        "samples": 1,
+        "median": 582.3,
+        "max": 582.3
+      },
+      "unlink": {
+        "samples": 1,
+        "median": 44.7,
+        "max": 44.7
+      },
+      "mcp_unlinked": {
+        "samples": 1,
+        "median": 606.9,
+        "max": 606.9
+      },
+      "relink": {
+        "samples": 1,
+        "median": 82.4,
+        "max": 82.4
+      },
+      "revoked_entitlement": {
+        "samples": 1,
+        "median": 24.7,
+        "max": 24.7
+      },
+      "mcp_revoked_entitlement": {
+        "samples": 1,
+        "median": 599.9,
+        "max": 599.9
+      }
+    },
+    "quality": {
+      "row_count": 3.0,
+      "test_statuses": [
+        "Success",
+        "Failed"
+      ]
+    },
+    "lineage": {
+      "nodes": 2,
+      "edges": 1,
+      "column_mappings": 1
+    }
+  },
+  "outage": {
+    "catalog_before": 200,
+    "catalog_while_adapter_stopped": 503,
+    "knowledge_search_while_adapter_stopped": 200,
+    "catalog_after_restart": 200
+  },
+  "native_protocol_and_revocation": {
+    "catalog_after_dependency_restart": 200,
+    "persistent_catalog_matches": 1,
+    "glossary_status": 200,
+    "glossary_matches": 1,
+    "native_mcp_initialize": 200,
+    "native_mcp_tools_list": 200,
+    "native_mcp_tool_count": 15,
+    "source_logout": 200,
+    "source_identity_after_logout": 401,
+    "adapter_after_source_logout": 403
+  }
+}

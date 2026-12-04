@@ -1,0 +1,40 @@
+{
+  "window": {
+    "db_hits": 2413,
+    "operators": [
+      "ProduceResults@neo4j",
+      "Limit@neo4j",
+      "Filter@neo4j",
+      "Expand(All)@neo4j",
+      "Filter@neo4j",
+      "Expand(All)@neo4j",
+      "Sort@neo4j",
+      "Projection@neo4j",
+      "Filter@neo4j",
+      "NodeIndexScan@neo4j"
+    ],
+    "p50_ms": 8.11,
+    "p95_ms": 8.91
+  },
+  "exact": {
+    "db_hits": 19,
+    "operators": [
+      "ProduceResults@neo4j",
+      "Filter@neo4j",
+      "Apply@neo4j",
+      "Limit@neo4j",
+      "NodeUniqueIndexSeek@neo4j",
+      "SemiApply@neo4j",
+      "SemiApply@neo4j",
+      "Argument@neo4j",
+      "Filter@neo4j",
+      "Expand(All)@neo4j",
+      "Argument@neo4j",
+      "Filter@neo4j",
+      "Expand(All)@neo4j",
+      "Argument@neo4j"
+    ],
+    "p50_ms": 7.53,
+    "p95_ms": 9.61
+  }
+}

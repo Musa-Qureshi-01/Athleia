@@ -1,0 +1,1177 @@
+{
+  "disabled-20": {
+    "exit": 0,
+    "completed": 599,
+    "rps": 19.9359587810533,
+    "p50_ms": 73.84986,
+    "p95_ms": 405.06620190000007,
+    "p99_ms": 580.1275251599999,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 35,
+    "failed_thresholds": [],
+    "operation_latency": {
+      "chat": {
+        "p(50)": 407.18724,
+        "p(95)": 596.5073525,
+        "p(99)": 673.4001761000003,
+        "max": 757.95574
+      },
+      "voice": {
+        "p(50)": 27.036702,
+        "p(95)": 77.46654279999998,
+        "p(99)": 83.27657919999999,
+        "max": 84.959998
+      },
+      "upload": {
+        "p(50)": 115.869387,
+        "p(95)": 268.2237195999999,
+        "p(99)": 280.29832803999994,
+        "max": 282.979063
+      },
+      "isolation": {
+        "p(50)": 45.338894,
+        "p(95)": 147.668228,
+        "p(99)": 218.75633120000006,
+        "max": 236.528357
+      },
+      "integrations": {
+        "p(50)": 51.2384865,
+        "p(95)": 67.6343327,
+        "p(99)": 112.74922149000005,
+        "max": 130.860742
+      },
+      "graph": {
+        "p(50)": 55.34093,
+        "p(95)": 146.50327699999997,
+        "p(99)": 218.97974389999965,
+        "max": 254.433028
+      },
+      "issue_list": {
+        "p(50)": 49.383122,
+        "p(95)": 113.49145969999995,
+        "p(99)": 129.87169125999998,
+        "max": 139.660875
+      },
+      "notifications": {
+        "p(50)": 78.398106,
+        "p(95)": 185.77996779999998,
+        "p(99)": 222.65421024000003,
+        "max": 227.728952
+      },
+      "issue_create": {
+        "p(50)": 62.0988725,
+        "p(95)": 126.48713729999996,
+        "p(99)": 215.8233976100001,
+        "max": 250.111603
+      },
+      "search": {
+        "p(50)": 76.11701,
+        "p(95)": 175.447016,
+        "p(99)": 232.9774991999996,
+        "max": 276.060767
+      }
+    },
+    "operation_status": {
+      "search": {
+        "200": 241
+      },
+      "integrations": {
+        "200": 30
+      },
+      "notifications": {
+        "200": 89
+      },
+      "issue_list": {
+        "200": 54
+      },
+      "voice": {
+        "200": 25
+      },
+      "graph": {
+        "503": 35
+      },
+      "chat": {
+        "200": 59
+      },
+      "upload": {
+        "202": 25
+      },
+      "issue_create": {
+        "201": 30
+      },
+      "isolation": {
+        "404": 11
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 12.57,
+        "throttled_periods": 2,
+        "memory_end_mib": 96.2,
+        "memory_peak_mib": 98.46,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.728
+      },
+      {
+        "cpu_seconds": 12.18,
+        "throttled_periods": 0,
+        "memory_end_mib": 98.3,
+        "memory_peak_mib": 100.02,
+        "disk_read_mib": 3.35,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.516
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-1|33.67%|102.6MiB / 2GiB|36.8MB / 0B",
+      "axios-gateway-2|36.32%|85.59MiB / 2GiB|8.27MB / 0B",
+      "axios-om-fixture-postgres-1|0.00%|37.33MiB / 384MiB|1.6MB / 55MB",
+      "axios-om-fixture-clickhouse-1|5.99%|354.6MiB / 640MiB|410MB / 110MB",
+      "axios-edge-1|0.00%|16.03MiB / 128MiB|4.43MB / 4.1kB",
+      "axios-console-1|0.00%|70.49MiB / 1GiB|38.1MB / 0B",
+      "axios-loki-1|1.30%|109.2MiB / 768MiB|48.5MB / 3.59MB",
+      "axios-tempo-1|0.34%|60.31MiB / 768MiB|47.7MB / 2.13MB",
+      "axios-prometheus-1|0.00%|43.32MiB / 768MiB|60.1MB / 135kB",
+      "axios-grafana-1|0.25%|104.5MiB / 512MiB|210MB / 319kB",
+      "axios-verify-postgres-1|10.89%|270.5MiB / 7.459GiB|15.3MB / 174MB",
+      "axios-verify-test-redis-1|0.45%|3.441MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.85%|4.516MiB / 7.459GiB|1.48MB / 2.02MB",
+      "axios-verify-neo4j-1|0.96%|447.6MiB / 7.459GiB|153MB / 214MB",
+      "axios-voice-agent-1|0.37%|18.13MiB / 7.459GiB|7.82MB / 91.2MB",
+      "axios-livekit-1|0.11%|36.66MiB / 7.459GiB|24.8MB / 8.68MB",
+      "axios-redis-1|0.40%|6.898MiB / 7.459GiB|13.1MB / 1.53MB",
+      "axios-postgres-1|0.00%|30.12MiB / 7.459GiB|38.6MB / 25.3MB",
+      "axios-neo4j-1|43.92%|359.8MiB / 7.459GiB|1.01GB / 1.33GB"
+    ]
+  },
+  "disabled-40": {
+    "exit": 99,
+    "completed": 1199,
+    "rps": 39.83752559631043,
+    "p50_ms": 98.172269,
+    "p95_ms": 611.7634572000001,
+    "p99_ms": 914.0100246599999,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 73,
+    "failed_thresholds": [
+      "\u2717 'p(95)<500' p(95)=502.94ms"
+    ],
+    "operation_latency": {
+      "integrations": {
+        "p(50)": 66.6905035,
+        "p(95)": 397.4189286499997,
+        "p(99)": 619.5130981599999,
+        "max": 622.110559
+      },
+      "notifications": {
+        "p(50)": 104.444819,
+        "p(95)": 502.94201019999997,
+        "p(99)": 721.0335906199999,
+        "max": 891.635509
+      },
+      "chat": {
+        "p(50)": 460.651528,
+        "p(95)": 1344.4836860999997,
+        "p(99)": 1647.7624956799993,
+        "max": 1712.694364
+      },
+      "voice": {
+        "p(50)": 41.6263465,
+        "p(95)": 330.9982023499999,
+        "p(99)": 361.09190424,
+        "max": 361.192065
+      },
+      "upload": {
+        "p(50)": 158.32582200000002,
+        "p(95)": 834.6452856499999,
+        "p(99)": 977.2024616200001,
+        "max": 1030.22925
+      },
+      "graph": {
+        "p(50)": 77.237411,
+        "p(95)": 466.68336519999997,
+        "p(99)": 534.2336684800002,
+        "max": 653.717842
+      },
+      "issue_list": {
+        "p(50)": 68.8075035,
+        "p(95)": 448.30869249999927,
+        "p(99)": 675.7214368699997,
+        "max": 687.878775
+      },
+      "issue_create": {
+        "p(50)": 77.0595465,
+        "p(95)": 462.1604764499997,
+        "p(99)": 608.3505617999998,
+        "max": 637.602573
+      },
+      "search": {
+        "p(50)": 99.0333685,
+        "p(95)": 613.6084109499984,
+        "p(99)": 819.6602767099995,
+        "max": 900.691122
+      },
+      "isolation": {
+        "p(50)": 63.874656,
+        "p(95)": 314.5172542499999,
+        "p(99)": 537.8363028899998,
+        "max": 601.937937
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 60
+      },
+      "search": {
+        "200": 480
+      },
+      "notifications": {
+        "200": 179
+      },
+      "issue_list": {
+        "200": 108
+      },
+      "voice": {
+        "200": 48
+      },
+      "graph": {
+        "503": 73
+      },
+      "issue_create": {
+        "201": 60
+      },
+      "upload": {
+        "202": 48
+      },
+      "chat": {
+        "200": 119
+      },
+      "isolation": {
+        "404": 24
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 24.25,
+        "throttled_periods": 0,
+        "memory_end_mib": 105.31,
+        "memory_peak_mib": 106.66,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 2.029
+      },
+      {
+        "cpu_seconds": 22.83,
+        "throttled_periods": 0,
+        "memory_end_mib": 104.41,
+        "memory_peak_mib": 106.1,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 2.159
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-2|0.49%|84.6MiB / 2GiB|3.51MB / 0B",
+      "axios-gateway-1|0.49%|82.7MiB / 2GiB|0B / 0B",
+      "axios-om-fixture-postgres-1|0.00%|37.93MiB / 384MiB|1.62MB / 72.2MB",
+      "axios-om-fixture-clickhouse-1|6.22%|380.4MiB / 640MiB|411MB / 120MB",
+      "axios-edge-1|0.00%|14.14MiB / 128MiB|561kB / 0B",
+      "axios-console-1|0.02%|71.23MiB / 1GiB|38.8MB / 0B",
+      "axios-loki-1|1.00%|115.3MiB / 768MiB|49.8MB / 6.06MB",
+      "axios-tempo-1|0.97%|70.88MiB / 768MiB|57.8MB / 2.31MB",
+      "axios-prometheus-1|0.05%|43.98MiB / 768MiB|61.6MB / 176kB",
+      "axios-grafana-1|1.50%|104.6MiB / 512MiB|211MB / 356kB",
+      "axios-verify-postgres-1|7.28%|291.1MiB / 7.459GiB|15.3MB / 192MB",
+      "axios-verify-test-redis-1|0.37%|3.441MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.48%|4.781MiB / 7.459GiB|1.96MB / 2.64MB",
+      "axios-verify-neo4j-1|0.92%|465MiB / 7.459GiB|162MB / 215MB",
+      "axios-voice-agent-1|0.41%|18.51MiB / 7.459GiB|7.82MB / 91.2MB",
+      "axios-livekit-1|0.19%|36.93MiB / 7.459GiB|24.8MB / 8.68MB",
+      "axios-redis-1|3.92%|7.469MiB / 7.459GiB|13.1MB / 1.53MB",
+      "axios-postgres-1|0.96%|30.2MiB / 7.459GiB|38.6MB / 25.3MB",
+      "axios-neo4j-1|0.72%|360MiB / 7.459GiB|1.01GB / 1.33GB"
+    ]
+  },
+  "active-20": {
+    "exit": 0,
+    "completed": 599,
+    "rps": 19.89300588034524,
+    "p50_ms": 88.860768,
+    "p95_ms": 435.2943279000001,
+    "p99_ms": 531.1551162399995,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 35,
+    "failed_thresholds": [],
+    "operation_latency": {
+      "isolation": {
+        "p(50)": 64.88839,
+        "p(95)": 104.26912250000001,
+        "p(99)": 106.1547757,
+        "max": 106.626189
+      },
+      "graph": {
+        "p(50)": 65.735091,
+        "p(95)": 128.75809059999997,
+        "p(99)": 138.66749967999996,
+        "max": 142.821738
+      },
+      "issue_list": {
+        "p(50)": 60.527608,
+        "p(95)": 105.38850834999992,
+        "p(99)": 155.17905056999993,
+        "max": 181.543758
+      },
+      "voice": {
+        "p(50)": 34.970717,
+        "p(95)": 65.52517219999994,
+        "p(99)": 75.56439651999997,
+        "max": 77.620657
+      },
+      "integrations": {
+        "p(50)": 64.68741399999999,
+        "p(95)": 101.2432712,
+        "p(99)": 151.29032817000007,
+        "max": 171.390526
+      },
+      "notifications": {
+        "p(50)": 90.122957,
+        "p(95)": 161.048227,
+        "p(99)": 178.09110252000033,
+        "max": 241.874907
+      },
+      "upload": {
+        "p(50)": 148.326017,
+        "p(95)": 258.5591429999999,
+        "p(99)": 309.4717377599999,
+        "max": 322.973136
+      },
+      "chat": {
+        "p(50)": 439.453803,
+        "p(95)": 605.0293723,
+        "p(99)": 686.35972126,
+        "max": 696.918478
+      },
+      "search": {
+        "p(50)": 92.846536,
+        "p(95)": 171.648272,
+        "p(99)": 287.00127799999996,
+        "max": 320.237522
+      },
+      "issue_create": {
+        "p(50)": 72.51608250000001,
+        "p(95)": 143.72872684999996,
+        "p(99)": 208.64191629000007,
+        "max": 232.760839
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 30
+      },
+      "search": {
+        "200": 241
+      },
+      "notifications": {
+        "200": 89
+      },
+      "issue_list": {
+        "200": 54
+      },
+      "voice": {
+        "200": 25
+      },
+      "graph": {
+        "503": 35
+      },
+      "chat": {
+        "200": 59
+      },
+      "upload": {
+        "202": 25
+      },
+      "issue_create": {
+        "201": 30
+      },
+      "isolation": {
+        "404": 11
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 14.09,
+        "throttled_periods": 0,
+        "memory_end_mib": 97.61,
+        "memory_peak_mib": 99.05,
+        "disk_read_mib": 3.06,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.65
+      },
+      {
+        "cpu_seconds": 15.33,
+        "throttled_periods": 0,
+        "memory_end_mib": 105.72,
+        "memory_peak_mib": 106.55,
+        "disk_read_mib": 10.32,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.531
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-2|0.20%|90.27MiB / 2GiB|172kB / 0B",
+      "axios-gateway-1|0.23%|86.44MiB / 2GiB|0B / 0B",
+      "axios-om-server-1|12.33%|1.055GiB / 1.75GiB|4.42MB / 193kB",
+      "axios-om-db-1|0.87%|122.7MiB / 512MiB|22.3MB / 3.23MB",
+      "axios-data-intelligence-1|0.17%|43.32MiB / 256MiB|9.08MB / 0B",
+      "axios-om-search-1|1.84%|1016MiB / 1.5GiB|108MB / 6.54MB",
+      "axios-om-fixture-postgres-1|0.01%|37.34MiB / 384MiB|1.62MB / 72.2MB",
+      "axios-om-fixture-clickhouse-1|31.53%|511.8MiB / 640MiB|416MB / 144MB",
+      "axios-edge-1|0.00%|14.26MiB / 128MiB|590kB / 0B",
+      "axios-console-1|0.00%|73.19MiB / 1GiB|41.8MB / 0B",
+      "axios-loki-1|0.82%|124.3MiB / 768MiB|52MB / 10.8MB",
+      "axios-tempo-1|0.36%|71.61MiB / 768MiB|58.8MB / 2.75MB",
+      "axios-prometheus-1|0.00%|41.14MiB / 768MiB|61.9MB / 266kB",
+      "axios-grafana-1|0.23%|103.2MiB / 512MiB|215MB / 1.05MB",
+      "axios-verify-postgres-1|0.00%|536.9MiB / 7.459GiB|15.4MB / 216MB",
+      "axios-verify-test-redis-1|0.39%|3.695MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.44%|4.547MiB / 7.459GiB|2.33MB / 3.76MB",
+      "axios-verify-neo4j-1|0.82%|463.9MiB / 7.459GiB|162MB / 215MB",
+      "axios-voice-agent-1|0.32%|17.83MiB / 7.459GiB|7.82MB / 91.3MB",
+      "axios-livekit-1|0.23%|36.58MiB / 7.459GiB|24.9MB / 8.68MB",
+      "axios-redis-1|6.04%|6.973MiB / 7.459GiB|13.2MB / 1.57MB",
+      "axios-postgres-1|10.20%|30MiB / 7.459GiB|38.7MB / 25.5MB",
+      "axios-neo4j-1|0.64%|350.1MiB / 7.459GiB|1.01GB / 1.34GB"
+    ],
+    "native_sync_completions": 2
+  },
+  "active-40": {
+    "exit": 99,
+    "completed": 1193,
+    "rps": 39.18883144485771,
+    "p50_ms": 280.854478,
+    "p95_ms": 1152.9829871999987,
+    "p99_ms": 1871.6091345599991,
+    "dropped": 6,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 73,
+    "failed_thresholds": [
+      "\u2717 'p(95)<500' p(95)=998.55ms",
+      "\u2717 'p(95)<500' p(95)=938.53ms",
+      "\u2717 'p(95)<500' p(95)=1.02s",
+      "\u2717 'p(95)<500' p(95)=903.15ms",
+      "\u2717 'p(95)<500' p(95)=1s",
+      "\u2717 'p(95)<1000' p(95)=1.5s",
+      "\u2717 'p(95)<500' p(95)=582.05ms",
+      "\u2717 'count==0' count=6"
+    ],
+    "operation_latency": {
+      "chat": {
+        "p(50)": 789.313302,
+        "p(95)": 2123.8700257,
+        "p(99)": 2441.143724819999,
+        "max": 2541.437967
+      },
+      "voice": {
+        "p(50)": 123.53489200000001,
+        "p(95)": 582.0579692499999,
+        "p(99)": 759.31474716,
+        "max": 768.301463
+      },
+      "graph": {
+        "p(50)": 248.590983,
+        "p(95)": 829.0926839999995,
+        "p(99)": 982.8087432800002,
+        "max": 1149.35171
+      },
+      "search": {
+        "p(50)": 265.606937,
+        "p(95)": 1068.6677399999999,
+        "p(99)": 1275.6331383600007,
+        "max": 1502.771566
+      },
+      "notifications": {
+        "p(50)": 282.2858995,
+        "p(95)": 1004.2244903,
+        "p(99)": 1232.3615519499983,
+        "max": 1378.02274
+      },
+      "isolation": {
+        "p(50)": 173.7237665,
+        "p(95)": 938.5357338499996,
+        "p(99)": 1217.88434076,
+        "max": 1294.25248
+      },
+      "upload": {
+        "p(50)": 352.4857215,
+        "p(95)": 1502.29643315,
+        "p(99)": 1710.5079656000003,
+        "max": 1781.660194
+      },
+      "integrations": {
+        "p(50)": 225.479692,
+        "p(95)": 998.5511685999991,
+        "p(99)": 1177.1372831200001,
+        "max": 1219.899428
+      },
+      "issue_list": {
+        "p(50)": 194.859104,
+        "p(95)": 903.1541272499999,
+        "p(99)": 1069.759617199999,
+        "max": 1146.433455
+      },
+      "issue_create": {
+        "p(50)": 225.797237,
+        "p(95)": 1023.2009075999999,
+        "p(99)": 1283.1930302400003,
+        "max": 1424.289092
+      }
+    },
+    "operation_status": {
+      "search": {
+        "200": 477
+      },
+      "integrations": {
+        "200": 59
+      },
+      "notifications": {
+        "200": 178
+      },
+      "issue_list": {
+        "200": 108
+      },
+      "voice": {
+        "200": 48
+      },
+      "graph": {
+        "503": 73
+      },
+      "issue_create": {
+        "201": 59
+      },
+      "upload": {
+        "202": 48
+      },
+      "chat": {
+        "200": 119
+      },
+      "isolation": {
+        "404": 24
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 34.35,
+        "throttled_periods": 0,
+        "memory_end_mib": 107.85,
+        "memory_peak_mib": 107.85,
+        "disk_read_mib": 2.7,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 6.416
+      },
+      {
+        "cpu_seconds": 39.35,
+        "throttled_periods": 5,
+        "memory_end_mib": 118.41,
+        "memory_peak_mib": 120.36,
+        "disk_read_mib": 10.24,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 9.173
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-2|1.40%|89.84MiB / 2GiB|10.8MB / 0B",
+      "axios-gateway-1|0.61%|83.85MiB / 2GiB|3.21MB / 0B",
+      "axios-om-server-1|3.56%|1.064GiB / 1.75GiB|5.25MB / 455kB",
+      "axios-om-db-1|10.92%|122.4MiB / 512MiB|23.1MB / 9.98MB",
+      "axios-data-intelligence-1|0.18%|43.8MiB / 256MiB|10.2MB / 0B",
+      "axios-om-search-1|1.25%|1008MiB / 1.5GiB|108MB / 7.29MB",
+      "axios-om-fixture-postgres-1|0.00%|36.64MiB / 384MiB|2.17MB / 73MB",
+      "axios-om-fixture-clickhouse-1|5.46%|458.9MiB / 640MiB|417MB / 155MB",
+      "axios-edge-1|2.74%|16.11MiB / 128MiB|3.22MB / 0B",
+      "axios-console-1|0.00%|74.19MiB / 1GiB|44.6MB / 0B",
+      "axios-loki-1|1.37%|122.5MiB / 768MiB|53.3MB / 13.8MB",
+      "axios-tempo-1|0.62%|66.21MiB / 768MiB|62.9MB / 3.26MB",
+      "axios-prometheus-1|0.08%|38.74MiB / 768MiB|64MB / 311kB",
+      "axios-grafana-1|0.82%|95.41MiB / 512MiB|216MB / 3.41MB",
+      "axios-verify-postgres-1|0.97%|253MiB / 7.459GiB|17.2MB / 234MB",
+      "axios-verify-test-redis-1|0.36%|3.691MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.53%|4.645MiB / 7.459GiB|2.53MB / 4.36MB",
+      "axios-verify-neo4j-1|0.99%|451.7MiB / 7.459GiB|162MB / 227MB",
+      "axios-voice-agent-1|0.32%|17.48MiB / 7.459GiB|7.82MB / 91.3MB",
+      "axios-livekit-1|0.19%|36.34MiB / 7.459GiB|25.1MB / 8.69MB",
+      "axios-redis-1|0.48%|6.953MiB / 7.459GiB|13.2MB / 1.6MB",
+      "axios-postgres-1|1.02%|30.11MiB / 7.459GiB|39MB / 25.6MB",
+      "axios-neo4j-1|0.63%|333.8MiB / 7.459GiB|1.01GB / 1.36GB"
+    ],
+    "native_sync_completions": 1
+  },
+  "active-repeat-40": {
+    "exit": 0,
+    "completed": 1199,
+    "rps": 39.74627979728056,
+    "p50_ms": 128.195905,
+    "p95_ms": 521.9348067999999,
+    "p99_ms": 742.3979546199998,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 73,
+    "failed_thresholds": [],
+    "operation_latency": {
+      "issue_list": {
+        "p(50)": 92.66287249999999,
+        "p(95)": 236.9105863,
+        "p(99)": 345.19364202999964,
+        "max": 349.087898
+      },
+      "graph": {
+        "p(50)": 100.722721,
+        "p(95)": 240.04277779999973,
+        "p(99)": 371.5570928400001,
+        "max": 430.242387
+      },
+      "upload": {
+        "p(50)": 200.462375,
+        "p(95)": 475.80736239999993,
+        "p(99)": 516.4259391300001,
+        "max": 529.191008
+      },
+      "search": {
+        "p(50)": 132.9006575,
+        "p(95)": 348.4948822999999,
+        "p(99)": 425.8912611399991,
+        "max": 530.663904
+      },
+      "issue_create": {
+        "p(50)": 98.789338,
+        "p(95)": 267.9486628499999,
+        "p(99)": 337.86612116999964,
+        "max": 402.042567
+      },
+      "chat": {
+        "p(50)": 520.715647,
+        "p(95)": 863.906694,
+        "p(99)": 968.1139654,
+        "max": 1014.033277
+      },
+      "voice": {
+        "p(50)": 51.181933,
+        "p(95)": 145.85059975,
+        "p(99)": 233.90525500000004,
+        "max": 247.342367
+      },
+      "integrations": {
+        "p(50)": 88.6203305,
+        "p(95)": 193.72632284999992,
+        "p(99)": 259.97732678999984,
+        "max": 289.291193
+      },
+      "isolation": {
+        "p(50)": 93.79631549999999,
+        "p(95)": 185.20988079999998,
+        "p(99)": 287.8855906499999,
+        "max": 318.374309
+      },
+      "notifications": {
+        "p(50)": 136.054931,
+        "p(95)": 335.9206387,
+        "p(99)": 412.02586498,
+        "max": 454.041263
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 60
+      },
+      "search": {
+        "200": 480
+      },
+      "notifications": {
+        "200": 179
+      },
+      "issue_list": {
+        "200": 108
+      },
+      "voice": {
+        "200": 48
+      },
+      "graph": {
+        "503": 73
+      },
+      "issue_create": {
+        "201": 60
+      },
+      "upload": {
+        "202": 48
+      },
+      "chat": {
+        "200": 119
+      },
+      "isolation": {
+        "404": 24
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 28.52,
+        "throttled_periods": 7,
+        "memory_end_mib": 99.98,
+        "memory_peak_mib": 105.32,
+        "disk_read_mib": 0.08,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 2.148
+      },
+      {
+        "cpu_seconds": 24.72,
+        "throttled_periods": 1,
+        "memory_end_mib": 116.9,
+        "memory_peak_mib": 118.41,
+        "disk_read_mib": 16.46,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.943
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-2|39.22%|102.2MiB / 2GiB|11.6MB / 0B",
+      "axios-gateway-1|32.93%|108.4MiB / 2GiB|3.64MB / 0B",
+      "axios-om-server-1|5.38%|1.07GiB / 1.75GiB|8.03MB / 664kB",
+      "axios-om-db-1|1.86%|119.1MiB / 512MiB|24MB / 16.1MB",
+      "axios-data-intelligence-1|0.18%|46.27MiB / 256MiB|14.8MB / 0B",
+      "axios-om-search-1|2.25%|990.3MiB / 1.5GiB|108MB / 7.47MB",
+      "axios-om-fixture-postgres-1|0.00%|34.83MiB / 384MiB|2.76MB / 73.9MB",
+      "axios-om-fixture-clickhouse-1|39.03%|461.8MiB / 640MiB|418MB / 171MB",
+      "axios-edge-1|0.00%|16.48MiB / 128MiB|2.98MB / 4.1kB",
+      "axios-console-1|0.00%|79.97MiB / 1GiB|53.6MB / 3.14MB",
+      "axios-loki-1|1.57%|113MiB / 768MiB|53.7MB / 24.2MB",
+      "axios-tempo-1|0.78%|66.33MiB / 768MiB|71.4MB / 4.11MB",
+      "axios-prometheus-1|0.00%|40.05MiB / 768MiB|73.5MB / 549kB",
+      "axios-grafana-1|0.28%|84.41MiB / 512MiB|216MB / 6.38MB",
+      "axios-verify-postgres-1|1.37%|586.4MiB / 7.459GiB|18MB / 258MB",
+      "axios-verify-test-redis-1|0.44%|3.441MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.49%|4.668MiB / 7.459GiB|2.74MB / 5.26MB",
+      "axios-verify-neo4j-1|1.05%|423MiB / 7.459GiB|163MB / 259MB",
+      "axios-voice-agent-1|0.42%|17.08MiB / 7.459GiB|7.82MB / 91.8MB",
+      "axios-livekit-1|0.39%|35.99MiB / 7.459GiB|25.1MB / 8.74MB",
+      "axios-redis-1|0.42%|6.719MiB / 7.459GiB|13.3MB / 1.66MB",
+      "axios-postgres-1|0.00%|29.51MiB / 7.459GiB|39.2MB / 25.7MB",
+      "axios-neo4j-1|0.61%|319.8MiB / 7.459GiB|1.02GB / 1.38GB"
+    ],
+    "native_sync_completions": 2
+  },
+  "disabled-repeat-40": {
+    "exit": 99,
+    "completed": 1199,
+    "rps": 39.885382937866545,
+    "p50_ms": 126.978582,
+    "p95_ms": 643.6533616,
+    "p99_ms": 1141.14214152,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 73,
+    "failed_thresholds": [
+      "\u2717 'p(95)<500' p(95)=514.53ms",
+      "\u2717 'p(95)<500' p(95)=546.47ms",
+      "\u2717 'p(95)<500' p(95)=507.22ms",
+      "\u2717 'p(95)<500' p(95)=560.06ms"
+    ],
+    "operation_latency": {
+      "notifications": {
+        "p(50)": 131.553251,
+        "p(95)": 560.0667453999998,
+        "p(99)": 656.0138466599999,
+        "max": 724.845344
+      },
+      "graph": {
+        "p(50)": 97.316289,
+        "p(95)": 484.1732373999998,
+        "p(99)": 536.52527596,
+        "max": 544.695949
+      },
+      "search": {
+        "p(50)": 124.799525,
+        "p(95)": 640.24795405,
+        "p(99)": 867.8816189299997,
+        "max": 1020.766041
+      },
+      "issue_create": {
+        "p(50)": 93.9319275,
+        "p(95)": 546.4700652499997,
+        "p(99)": 754.9812229499998,
+        "max": 788.681135
+      },
+      "issue_list": {
+        "p(50)": 85.4053565,
+        "p(95)": 507.2228130499999,
+        "p(99)": 697.3800421699995,
+        "max": 758.518719
+      },
+      "isolation": {
+        "p(50)": 87.19220250000001,
+        "p(95)": 421.8236307999999,
+        "p(99)": 461.93397722,
+        "max": 471.537417
+      },
+      "upload": {
+        "p(50)": 206.00397500000003,
+        "p(95)": 853.9856786499998,
+        "p(99)": 967.83801706,
+        "max": 970.552033
+      },
+      "integrations": {
+        "p(50)": 81.650473,
+        "p(95)": 514.5308247999999,
+        "p(99)": 666.9071302899996,
+        "max": 744.890539
+      },
+      "chat": {
+        "p(50)": 520.266632,
+        "p(95)": 1449.6078137,
+        "p(99)": 1555.36833302,
+        "max": 1566.437214
+      },
+      "voice": {
+        "p(50)": 42.081165999999996,
+        "p(95)": 214.06921025,
+        "p(99)": 298.47650762000006,
+        "max": 334.340353
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 60
+      },
+      "search": {
+        "200": 480
+      },
+      "notifications": {
+        "200": 179
+      },
+      "issue_list": {
+        "200": 108
+      },
+      "voice": {
+        "200": 48
+      },
+      "graph": {
+        "503": 73
+      },
+      "issue_create": {
+        "201": 60
+      },
+      "chat": {
+        "200": 119
+      },
+      "upload": {
+        "202": 48
+      },
+      "isolation": {
+        "404": 24
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 27.48,
+        "throttled_periods": 1,
+        "memory_end_mib": 104.48,
+        "memory_peak_mib": 105.41,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 2.372
+      },
+      {
+        "cpu_seconds": 27.59,
+        "throttled_periods": 3,
+        "memory_end_mib": 105.24,
+        "memory_peak_mib": 106.31,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 3.608
+      }
+    ],
+    "before_run_docker_sample": [
+      "axios-gateway-2|0.27%|102.7MiB / 2GiB|17.3MB / 0B",
+      "axios-gateway-1|0.51%|86.03MiB / 2GiB|81.9kB / 0B",
+      "axios-om-fixture-postgres-1|0.00%|34.88MiB / 384MiB|2.79MB / 73.9MB",
+      "axios-om-fixture-clickhouse-1|5.85%|505.1MiB / 640MiB|421MB / 182MB",
+      "axios-edge-1|0.00%|14.77MiB / 128MiB|1.52MB / 0B",
+      "axios-console-1|0.00%|81.67MiB / 1GiB|54.3MB / 3.14MB",
+      "axios-loki-1|1.40%|133.5MiB / 768MiB|55.5MB / 27.3MB",
+      "axios-tempo-1|0.48%|71.59MiB / 768MiB|73.6MB / 4.55MB",
+      "axios-prometheus-1|0.05%|40.29MiB / 768MiB|73.7MB / 602kB",
+      "axios-grafana-1|0.57%|85.47MiB / 512MiB|218MB / 6.42MB",
+      "axios-verify-postgres-1|7.45%|601.9MiB / 7.459GiB|19.4MB / 281MB",
+      "axios-verify-test-redis-1|0.41%|3.441MiB / 7.459GiB|0B / 4.1kB",
+      "axios-verify-redis-1|0.53%|4.699MiB / 7.459GiB|2.97MB / 6.19MB",
+      "axios-verify-neo4j-1|19.82%|424.5MiB / 7.459GiB|165MB / 259MB",
+      "axios-voice-agent-1|0.39%|17.13MiB / 7.459GiB|7.82MB / 91.8MB",
+      "axios-livekit-1|0.09%|36.06MiB / 7.459GiB|25.2MB / 8.74MB",
+      "axios-redis-1|0.43%|7.004MiB / 7.459GiB|13.3MB / 1.66MB",
+      "axios-postgres-1|0.93%|29.7MiB / 7.459GiB|39.2MB / 25.7MB",
+      "axios-neo4j-1|0.69%|320.5MiB / 7.459GiB|1.02GB / 1.38GB"
+    ]
+  },
+  "candidate-disabled-20": {
+    "exit": 0,
+    "completed": 600,
+    "rps": 19.944885936354467,
+    "p50_ms": 65.357617,
+    "p95_ms": 389.96417349999996,
+    "p99_ms": 457.8291654,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 35,
+    "failed_thresholds": [],
+    "operation_latency": {
+      "upload": {
+        "p(50)": 106.64527,
+        "p(95)": 169.54923839999998,
+        "p(99)": 181.33599895999996,
+        "max": 185.015054
+      },
+      "voice": {
+        "p(50)": 23.55484,
+        "p(95)": 36.963852599999996,
+        "p(99)": 45.98990483999998,
+        "max": 48.656565
+      },
+      "chat": {
+        "p(50)": 390.085802,
+        "p(95)": 473.00026209999993,
+        "p(99)": 500.76011824,
+        "max": 502.640491
+      },
+      "integrations": {
+        "p(50)": 44.145923999999994,
+        "p(95)": 71.81379605,
+        "p(99)": 77.2276719,
+        "max": 79.38379
+      },
+      "notifications": {
+        "p(50)": 66.579997,
+        "p(95)": 111.5850121,
+        "p(99)": 132.32395861,
+        "max": 134.157671
+      },
+      "search": {
+        "p(50)": 68.214216,
+        "p(95)": 113.224723,
+        "p(99)": 140.04764619999997,
+        "max": 154.52309
+      },
+      "graph": {
+        "p(50)": 48.450271,
+        "p(95)": 74.99255059999999,
+        "p(99)": 84.41548267999997,
+        "max": 87.164314
+      },
+      "isolation": {
+        "p(50)": 42.93443,
+        "p(95)": 61.8949995,
+        "p(99)": 63.9131551,
+        "max": 64.417694
+      },
+      "issue_list": {
+        "p(50)": 43.657684,
+        "p(95)": 70.71121939999996,
+        "p(99)": 105.17756463999996,
+        "max": 125.51012
+      },
+      "issue_create": {
+        "p(50)": 51.366849,
+        "p(95)": 79.35579284999999,
+        "p(99)": 88.2730059,
+        "max": 91.377366
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 30
+      },
+      "search": {
+        "200": 241
+      },
+      "notifications": {
+        "200": 90
+      },
+      "issue_list": {
+        "200": 54
+      },
+      "voice": {
+        "200": 25
+      },
+      "graph": {
+        "503": 35
+      },
+      "chat": {
+        "200": 59
+      },
+      "issue_create": {
+        "201": 30
+      },
+      "upload": {
+        "202": 25
+      },
+      "isolation": {
+        "404": 11
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 12.17,
+        "throttled_periods": 0,
+        "memory_end_mib": 94.62,
+        "memory_peak_mib": 95.9,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.476
+      },
+      {
+        "cpu_seconds": 11.56,
+        "throttled_periods": 0,
+        "memory_end_mib": 94.96,
+        "memory_peak_mib": 96.23,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.38
+      }
+    ],
+    "before_run_docker_sample": []
+  },
+  "candidate-disabled-40": {
+    "exit": 0,
+    "completed": 1200,
+    "rps": 39.883185702668726,
+    "p50_ms": 87.1642895,
+    "p95_ms": 440.01218305,
+    "p99_ms": 545.28549496,
+    "dropped": 0,
+    "unexpected": 0,
+    "admission_denied": 0,
+    "expected_dependency_failures": 73,
+    "failed_thresholds": [],
+    "operation_latency": {
+      "integrations": {
+        "p(50)": 59.290902,
+        "p(95)": 114.31157329999996,
+        "p(99)": 154.56547856999984,
+        "max": 182.579373
+      },
+      "upload": {
+        "p(50)": 142.8916715,
+        "p(95)": 218.29543394999996,
+        "p(99)": 252.79448987,
+        "max": 255.745328
+      },
+      "notifications": {
+        "p(50)": 92.390715,
+        "p(95)": 191.6146532,
+        "p(99)": 277.33055541999994,
+        "max": 352.983934
+      },
+      "isolation": {
+        "p(50)": 59.609401500000004,
+        "p(95)": 88.54480919999999,
+        "p(99)": 128.20706699,
+        "max": 139.808839
+      },
+      "issue_list": {
+        "p(50)": 60.0193405,
+        "p(95)": 102.81700765,
+        "p(99)": 168.71711485999984,
+        "max": 216.449712
+      },
+      "voice": {
+        "p(50)": 36.6009655,
+        "p(95)": 67.34957115,
+        "p(99)": 117.05854794000005,
+        "max": 140.759472
+      },
+      "issue_create": {
+        "p(50)": 68.0865025,
+        "p(95)": 105.58318619999999,
+        "p(99)": 125.8307067499999,
+        "max": 144.626853
+      },
+      "search": {
+        "p(50)": 90.004392,
+        "p(95)": 167.507755,
+        "p(99)": 282.21518859999986,
+        "max": 386.443929
+      },
+      "graph": {
+        "p(50)": 64.576506,
+        "p(95)": 138.9740029999999,
+        "p(99)": 167.35193728000007,
+        "max": 209.779468
+      },
+      "chat": {
+        "p(50)": 440.229867,
+        "p(95)": 583.3301203999998,
+        "p(99)": 649.3612199199999,
+        "max": 755.567573
+      }
+    },
+    "operation_status": {
+      "integrations": {
+        "200": 60
+      },
+      "search": {
+        "200": 481
+      },
+      "notifications": {
+        "200": 179
+      },
+      "issue_list": {
+        "200": 108
+      },
+      "voice": {
+        "200": 48
+      },
+      "graph": {
+        "503": 73
+      },
+      "chat": {
+        "200": 119
+      },
+      "issue_create": {
+        "201": 60
+      },
+      "upload": {
+        "202": 48
+      },
+      "isolation": {
+        "404": 24
+      }
+    },
+    "replicas": [
+      {
+        "cpu_seconds": 20.84,
+        "throttled_periods": 0,
+        "memory_end_mib": 100.03,
+        "memory_peak_mib": 100.74,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.829
+      },
+      {
+        "cpu_seconds": 21.74,
+        "throttled_periods": 7,
+        "memory_end_mib": 101.25,
+        "memory_peak_mib": 101.8,
+        "disk_read_mib": 0.0,
+        "disk_write_mib": 0.0,
+        "event_loop_p95_ms": 1.678
+      }
+    ],
+    "before_run_docker_sample": []
+  }
+}

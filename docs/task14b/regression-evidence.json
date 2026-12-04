@@ -1,0 +1,44 @@
+{
+  "standalone": {
+    "passed": 36,
+    "failed": 0
+  },
+  "gateway": {
+    "passed": 39,
+    "failed": 0
+  },
+  "domain": {
+    "passed": 27,
+    "failed": 0
+  },
+  "foundation_rerun": {
+    "passed": 64,
+    "failed": 1,
+    "setup_errors": 2,
+    "skipped_opt_in_defaults": 6,
+    "docker_dependent": [
+      "test_gateway_sessions_limits_and_recovery",
+      "test_projection_and_authorized_retrieval",
+      "test_focused_review_uses_bounded_key_lookup"
+    ]
+  },
+  "opt_in": {
+    "database_workload": "passed",
+    "knowledge_workload": "passed",
+    "retrieval_ranking": "passed",
+    "browser": "passed",
+    "gemini_reasoning": "passed",
+    "parser_corpus": "passed after reboot, 12/12 documents indexed, 48/48 expected fields"
+  },
+  "mcp_transport": "passed on SDK 1.30.0",
+  "post_reboot_targeted": {
+    "passed": 3,
+    "failed": 0,
+    "duration_seconds": 101.91,
+    "cases": [
+      "test_gateway_sessions_limits_and_recovery",
+      "test_projection_and_authorized_retrieval",
+      "test_focused_review_uses_bounded_key_lookup"
+    ]
+  }
+}

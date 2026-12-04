@@ -1,0 +1,950 @@
+{
+  "baseline": {
+    "axios_unexpected": {
+      "passes": 0,
+      "fails": 90,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "http_req_duration": {
+      "p(95)": 633.3910227499999,
+      "p(99)": 872.93192291,
+      "max": 944.295933,
+      "count": 90,
+      "avg": 247.70209143333338,
+      "p(50)": 185.047238
+    },
+    "axios_dependency_unavailable": {
+      "passes": 5,
+      "fails": 85,
+      "value": 0.05555555555555555
+    },
+    "axios_operation_ms{operation:chat}": {
+      "max": 944.295933,
+      "count": 14,
+      "avg": 617.8755530714286,
+      "p(50)": 556.4202325,
+      "p(95)": 892.17615035,
+      "p(99)": 933.8719764699999,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:notifications}": {
+      "max": 562.835963,
+      "count": 11,
+      "avg": 232.1475634545454,
+      "p(50)": 166.510443,
+      "p(95)": 529.357945,
+      "p(99)": 556.1403594,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_create}": {
+      "avg": 121.4314795,
+      "p(50)": 121.4314795,
+      "p(95)": 129.36226374999998,
+      "p(99)": 130.06722235,
+      "max": 130.243462,
+      "count": 2,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:upload}": {
+      "p(99)": 211.05844019,
+      "max": 211.25924,
+      "count": 2,
+      "avg": 201.2192495,
+      "p(50)": 201.2192495,
+      "p(95)": 210.25524095,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "p(95)": 71.9008191,
+      "p(99)": 72.79236062000001,
+      "max": 73.015246,
+      "count": 2,
+      "avg": 61.870977,
+      "p(50)": 61.870977,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:graph}": {
+      "count": 5,
+      "avg": 96.4291872,
+      "p(50)": 92.182253,
+      "p(95)": 112.245236,
+      "p(99)": 115.5018824,
+      "max": 116.316044,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:search}": {
+      "p(50)": 205.069081,
+      "p(95)": 310.92219679999994,
+      "p(99)": 346.79950308,
+      "max": 351.363265,
+      "count": 33,
+      "avg": 205.8358224545454,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "dropped_iterations": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "count": 2,
+      "avg": 181.7551675,
+      "p(50)": 181.75516749999997,
+      "p(95)": 243.68269284999997,
+      "p(99)": 249.18736177,
+      "max": 250.563529,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "count": 10,
+      "avg": 157.15329709999997,
+      "p(50)": 137.7995965,
+      "p(95)": 255.37540204999993,
+      "p(99)": 273.11884841,
+      "max": 277.55471,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 0,
+      "fails": 90,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "max": 213.660346,
+      "count": 9,
+      "avg": 123.38805477777777,
+      "p(50)": 111.272585,
+      "p(95)": 197.80395919999998,
+      "p(99)": 210.48906864,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms": {
+      "p(95)": 633.3910227499999,
+      "p(99)": 872.93192291,
+      "max": 944.295933,
+      "count": 90,
+      "avg": 247.70209143333338,
+      "p(50)": 185.047238
+    },
+    "http_reqs": {
+      "count": 90,
+      "rate": 2.981033134549494
+    }
+  },
+  "average": {
+    "axios_operation_ms{operation:notifications}": {
+      "count": 99,
+      "avg": 189.75559088888886,
+      "p(50)": 115.814471,
+      "p(95)": 438.99906939999926,
+      "p(99)": 1830.3523569999998,
+      "max": 1914.217964,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_create}": {
+      "p(95)": 231.6622719999994,
+      "p(99)": 543.6434169500003,
+      "max": 631.651035,
+      "count": 30,
+      "avg": 115.98114603333332,
+      "p(50)": 91.085722,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:chat}": {
+      "count": 55,
+      "avg": 731.6115593090906,
+      "p(50)": 500.782941,
+      "p(95)": 2197.7182856,
+      "p(99)": 2576.14690478,
+      "max": 2597.745038,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_unexpected": {
+      "passes": 0,
+      "fails": 600,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "p(50)": 83.2876225,
+      "p(95)": 473.7945599999996,
+      "p(99)": 1353.5217171800005,
+      "max": 1643.869286,
+      "count": 28,
+      "avg": 171.35191660714287,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 0,
+      "fails": 600,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "dropped_iterations": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "axios_operation_ms{operation:graph}": {
+      "p(95)": 689.1571613999979,
+      "p(99)": 1511.1892217799987,
+      "max": 1663.132207,
+      "count": 35,
+      "avg": 199.0772904285714,
+      "p(50)": 91.47711,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:search}": {
+      "max": 2040.931813,
+      "count": 245,
+      "avg": 204.50698449795937,
+      "p(50)": 125.404804,
+      "p(95)": 630.6788803999978,
+      "p(99)": 1790.4151231200003,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "http_req_duration": {
+      "avg": 230.7582240233332,
+      "p(50)": 119.6819495,
+      "p(95)": 701.4854205999983,
+      "p(99)": 1918.5912759999987,
+      "max": 2597.745038,
+      "count": 600
+    },
+    "axios_dependency_unavailable": {
+      "passes": 35,
+      "fails": 565,
+      "value": 0.058333333333333334
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "count": 13,
+      "avg": 92.29764669230772,
+      "p(50)": 82.375403,
+      "p(95)": 154.23470319999998,
+      "p(99)": 160.98805983999998,
+      "max": 162.676399,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:upload}": {
+      "p(99)": 606.7073928099999,
+      "max": 634.490713,
+      "count": 20,
+      "avg": 210.83354975000003,
+      "p(50)": 167.398366,
+      "p(95)": 495.5741120500001,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "count": 26,
+      "avg": 73.2979058076923,
+      "p(50)": 48.299793,
+      "p(95)": 107.89220625,
+      "p(99)": 463.145503,
+      "max": 578.122281,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "p(99)": 881.1475606799988,
+      "max": 1012.184589,
+      "count": 49,
+      "avg": 137.93887322448975,
+      "p(50)": 83.265679,
+      "p(95)": 473.08377279999775,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms": {
+      "max": 2597.745038,
+      "count": 600,
+      "avg": 230.7582240233332,
+      "p(50)": 119.6819495,
+      "p(95)": 701.4854205999983,
+      "p(99)": 1918.5912759999987
+    },
+    "http_reqs": {
+      "count": 600,
+      "rate": 19.782855220670147
+    }
+  },
+  "peak": {
+    "axios_operation_ms{operation:graph}": {
+      "count": 59,
+      "avg": 1630.4715035084746,
+      "p(50)": 1700.518664,
+      "p(95)": 2875.6455942,
+      "p(99)": 3096.5648911800004,
+      "max": 3208.557079,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "http_reqs": {
+      "count": 1140,
+      "rate": 35.15208356821902
+    },
+    "http_req_duration": {
+      "p(50)": 1717.3444255,
+      "p(95)": 3422.883469899999,
+      "p(99)": 4311.77662032,
+      "max": 5035.069854,
+      "count": 1140,
+      "avg": 1749.6274889456147
+    },
+    "axios_operation_ms{operation:upload}": {
+      "count": 56,
+      "avg": 1908.607314357143,
+      "p(50)": 2112.9109095000003,
+      "p(95)": 3617.61309425,
+      "p(99)": 4144.59597885,
+      "max": 4231.951452,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "p(95)": 3177.6017999999995,
+      "p(99)": 3315.23445508,
+      "max": 3322.013784,
+      "count": 53,
+      "avg": 1545.4570569245286,
+      "p(50)": 1524.744371,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:chat}": {
+      "p(95)": 4468.8014172,
+      "p(99)": 5009.96287556,
+      "max": 5035.069854,
+      "count": 123,
+      "avg": 2813.825329073172,
+      "p(50)": 2875.904995,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_create}": {
+      "p(95)": 2521.15500025,
+      "p(99)": 2820.011931300001,
+      "max": 3019.859521,
+      "count": 56,
+      "avg": 1486.988389285714,
+      "p(50)": 1587.191672,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "p(50)": 1735.137652,
+      "p(95)": 2940.42865045,
+      "p(99)": 3196.87823495,
+      "max": 3335.662149,
+      "count": 112,
+      "avg": 1637.8836224196425,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "p(99)": 2666.44192857,
+      "max": 2667.462387,
+      "count": 42,
+      "avg": 1264.9963248333331,
+      "p(50)": 1259.1792535,
+      "p(95)": 2612.788693599999,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_unexpected": {
+      "passes": 0,
+      "fails": 1140,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "axios_operation_ms{operation:notifications}": {
+      "p(50)": 1727.585487,
+      "p(95)": 3045.9959218,
+      "p(99)": 3288.3016045399986,
+      "max": 3477.494061,
+      "count": 175,
+      "avg": 1646.5215751885712,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms": {
+      "count": 1140,
+      "avg": 1749.6274889456147,
+      "p(50)": 1717.3444255,
+      "p(95)": 3422.883469899999,
+      "p(99)": 4311.77662032,
+      "max": 5035.069854
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "count": 21,
+      "avg": 1346.1509540952381,
+      "p(50)": 1369.182371,
+      "p(95)": 2155.256829,
+      "p(99)": 2156.581893,
+      "max": 2156.913159,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "dropped_iterations": {
+      "count": 59,
+      "rate": 1.819274500460458,
+      "thresholds": {
+        "count==0": true
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 70,
+      "fails": 1070,
+      "thresholds": {
+        "rate<0.01": true
+      },
+      "value": 0.06140350877192982
+    },
+    "axios_operation_ms{operation:search}": {
+      "max": 3651.713758,
+      "count": 443,
+      "avg": 1641.6053335124157,
+      "p(50)": 1617.096313,
+      "p(95)": 2737.0578754,
+      "p(99)": 3487.3468258599996,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_dependency_unavailable": {
+      "passes": 59,
+      "fails": 1081,
+      "value": 0.05175438596491228
+    }
+  },
+  "stress": {
+    "axios_operation_ms{operation:issue_create}": {
+      "max": 11382.339049,
+      "count": 85,
+      "avg": 5008.544362247059,
+      "p(50)": 3957.976656,
+      "p(95)": 10949.6850508,
+      "p(99)": 11223.62856532,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_dependency_unavailable": {
+      "passes": 102,
+      "fails": 1590,
+      "value": 0.06028368794326241
+    },
+    "axios_operation_ms{operation:graph}": {
+      "count": 102,
+      "avg": 4887.5369130392155,
+      "p(50)": 3610.4841435,
+      "p(95)": 11020.198136299996,
+      "p(99)": 11479.006961799998,
+      "max": 11552.981628,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:search}": {
+      "count": 658,
+      "avg": 4487.122316662617,
+      "p(50)": 3619.49161,
+      "p(95)": 10808.56624935,
+      "p(99)": 11508.867923599992,
+      "max": 11998.589126,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "count": 85,
+      "avg": 4539.38635475294,
+      "p(50)": 3527.661154,
+      "p(95)": 10693.034715799999,
+      "p(99)": 11125.860512919999,
+      "max": 11534.171419,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "http_reqs": {
+      "count": 1692,
+      "rate": 27.670436079774976
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "avg": 4490.457171745098,
+      "p(50)": 3351.049061,
+      "p(95)": 10783.8741386,
+      "p(99)": 10994.85574336,
+      "max": 11149.895322,
+      "count": 153,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "p(50)": 3295.764369,
+      "p(95)": 10335.803797499999,
+      "p(99)": 10834.53489956,
+      "max": 10868.155927,
+      "count": 27,
+      "avg": 4775.613517185185,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "dropped_iterations": {
+      "count": 1108,
+      "rate": 18.11988367398976
+    },
+    "axios_operation_ms{operation:chat}": {
+      "count": 149,
+      "avg": 6229.966077664429,
+      "p(50)": 5463.445503,
+      "p(95)": 12000.584346599999,
+      "p(99)": 12003.34882752,
+      "max": 12011.787931,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "p(50)": 5590.739847,
+      "p(95)": 9755.8843329,
+      "p(99)": 9911.161694379998,
+      "max": 10160.319835,
+      "count": 83,
+      "avg": 4772.0028597710825,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:upload}": {
+      "p(50)": 1955.116315,
+      "p(95)": 10993.583674599986,
+      "p(99)": 12001.54334428,
+      "max": 12002.360503,
+      "count": 97,
+      "avg": 3324.093136907216,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 62,
+      "fails": 1630,
+      "value": 0.03664302600472813
+    },
+    "http_req_duration": {
+      "count": 1692,
+      "avg": 4759.4719343457355,
+      "p(50)": 3655.971239,
+      "p(95)": 10996.761501549998,
+      "p(99)": 11998.46802957,
+      "max": 12011.787931
+    },
+    "axios_operation_ms": {
+      "max": 12011.787931,
+      "count": 1692,
+      "avg": 4759.4719343457355,
+      "p(50)": 3655.971239,
+      "p(95)": 10996.761501549998,
+      "p(99)": 11998.46802957
+    },
+    "axios_unexpected": {
+      "passes": 33,
+      "fails": 1659,
+      "thresholds": {
+        "rate<0.01": true
+      },
+      "value": 0.01950354609929078
+    },
+    "axios_operation_ms{operation:notifications}": {
+      "count": 253,
+      "avg": 5247.578747114623,
+      "p(50)": 3865.444134,
+      "p(95)": 11031.3522734,
+      "p(99)": 11612.962237239999,
+      "max": 12003.003061,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    }
+  },
+  "spike": {
+    "axios_operation_ms": {
+      "max": 8541.949889,
+      "count": 921,
+      "avg": 3432.9194264658,
+      "p(50)": 4148.542896,
+      "p(95)": 6643.009529,
+      "p(99)": 7977.365497599997
+    },
+    "axios_operation_ms{operation:search}": {
+      "avg": 3554.016277150685,
+      "p(50)": 4429.825704,
+      "p(95)": 6412.794105600001,
+      "p(99)": 6668.45053504,
+      "max": 6815.133367,
+      "count": 365,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "count": 81,
+      "avg": 3391.9963180370373,
+      "p(50)": 4821.251067,
+      "p(95)": 6132.259754,
+      "p(99)": 6466.214913000001,
+      "max": 6549.394381,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "http_req_duration": {
+      "count": 921,
+      "avg": 3432.9194264658,
+      "p(50)": 4148.542896,
+      "p(95)": 6643.009529,
+      "p(99)": 7977.365497599997,
+      "max": 8541.949889
+    },
+    "axios_operation_ms{operation:chat}": {
+      "count": 78,
+      "avg": 4802.261680756409,
+      "p(50)": 5511.604960000001,
+      "p(95)": 8201.144238750001,
+      "p(99)": 8484.81753372,
+      "max": 8541.949889,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "count": 49,
+      "avg": 2592.6913843673474,
+      "p(50)": 1680.34293,
+      "p(95)": 5798.541266599999,
+      "p(99)": 6040.033716679999,
+      "max": 6149.298869,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:graph}": {
+      "avg": 3516.158927421052,
+      "p(50)": 4141.519385,
+      "p(95)": 6473.1221622,
+      "p(99)": 6530.24456512,
+      "max": 6544.37755,
+      "count": 57,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_unexpected": {
+      "passes": 0,
+      "fails": 921,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "axios_operation_ms{operation:notifications}": {
+      "avg": 3091.232263293706,
+      "p(50)": 3764.771288,
+      "p(95)": 6308.2593837,
+      "p(99)": 6522.944908080001,
+      "max": 6578.126956,
+      "count": 143,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_dependency_unavailable": {
+      "fails": 864,
+      "passes": 57,
+      "value": 0.06188925081433225
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "count": 34,
+      "avg": 3559.063263058824,
+      "p(50)": 5014.6601885,
+      "p(95)": 6253.978337199999,
+      "p(99)": 6439.4350708,
+      "max": 6501.298369,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "dropped_iterations": {
+      "count": 818,
+      "rate": 24.304215002778168
+    },
+    "axios_operation_ms{operation:upload}": {
+      "p(50)": 952.7178455000001,
+      "p(95)": 7410.658860899999,
+      "p(99)": 7925.59722606,
+      "max": 8012.268465,
+      "count": 40,
+      "avg": 2739.482205775,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_create}": {
+      "p(95)": 6233.00431,
+      "p(99)": 6340.990239600001,
+      "max": 6412.556036,
+      "count": 41,
+      "avg": 3188.8782818048785,
+      "p(50)": 3707.105365,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "max": 5564.038113,
+      "count": 33,
+      "avg": 2555.5799599393936,
+      "p(50)": 2543.178072,
+      "p(95)": 5376.2512424,
+      "p(99)": 5556.4538794,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 7,
+      "fails": 914,
+      "value": 0.00760043431053203
+    },
+    "http_reqs": {
+      "count": 921,
+      "rate": 27.36452569383703
+    }
+  },
+  "soak": {
+    "dropped_iterations": {
+      "count": 272,
+      "rate": 1.4322780452373172,
+      "thresholds": {
+        "count==0": true
+      }
+    },
+    "axios_operation_ms{operation:voice}": {
+      "avg": 3886.9221144589046,
+      "p(50)": 584.6359620000001,
+      "p(95)": 12004.62532525,
+      "p(99)": 12016.30996005,
+      "max": 12036.75784,
+      "count": 146,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_admission_denied": {
+      "passes": 52,
+      "fails": 3276,
+      "thresholds": {
+        "rate<0.01": true
+      },
+      "value": 0.015625
+    },
+    "axios_operation_ms{operation:upload}": {
+      "p(95)": 12016.4871227,
+      "p(99)": 12282.929765140003,
+      "max": 12503.021329,
+      "count": 152,
+      "avg": 3763.4336409473685,
+      "p(50)": 795.984362,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms": {
+      "p(99)": 12097.19326872,
+      "max": 13507.461482,
+      "count": 3328,
+      "avg": 4549.561938807399,
+      "p(50)": 1181.8347385000002,
+      "p(95)": 12013.21738865
+    },
+    "http_req_duration": {
+      "count": 3328,
+      "avg": 4549.561938807401,
+      "p(50)": 1181.8347385000002,
+      "p(95)": 12013.21738865,
+      "p(99)": 12097.19326872,
+      "max": 13507.461482
+    },
+    "http_reqs": {
+      "count": 3328,
+      "rate": 17.524343141727176
+    },
+    "axios_operation_ms{operation:integrations}": {
+      "count": 164,
+      "avg": 4925.04104317683,
+      "p(50)": 1249.485101,
+      "p(95)": 12012.2228081,
+      "p(99)": 12213.85214552,
+      "max": 12427.71584,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_dependency_unavailable": {
+      "passes": 131,
+      "fails": 3197,
+      "value": 0.03936298076923077
+    },
+    "axios_operation_ms{operation:isolation}": {
+      "p(95)": 12005.521816,
+      "p(99)": 12011.811940040001,
+      "max": 12016.747283,
+      "count": 59,
+      "avg": 4618.251312677966,
+      "p(50)": 1280.476423,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_list}": {
+      "count": 249,
+      "avg": 4643.278552104415,
+      "p(50)": 1160.023905,
+      "p(95)": 12016.8212786,
+      "p(99)": 12230.25743748,
+      "max": 13184.174358,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:issue_create}": {
+      "p(95)": 12020.4444744,
+      "p(99)": 12105.63173216,
+      "max": 12406.318847,
+      "count": 165,
+      "avg": 5128.870062951515,
+      "p(50)": 1221.996253,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:notifications}": {
+      "p(99)": 12052.40604478,
+      "max": 12701.987111,
+      "count": 504,
+      "avg": 4372.738548976194,
+      "p(50)": 1278.1602010000001,
+      "p(95)": 12010.80781115,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:search}": {
+      "p(50)": 1182.285996,
+      "p(95)": 12014.71724605,
+      "p(99)": 12077.21188578,
+      "max": 13163.473947,
+      "count": 1354,
+      "avg": 4444.106148387002,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:chat}": {
+      "count": 330,
+      "avg": 4947.3974869393915,
+      "p(50)": 1752.4718965000002,
+      "p(95)": 12008.8239165,
+      "p(99)": 12118.00218896,
+      "max": 13507.461482,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_operation_ms{operation:graph}": {
+      "p(50)": 1384.801015,
+      "p(95)": 12010.165235800001,
+      "p(99)": 12054.84495856,
+      "max": 12098.584672,
+      "count": 205,
+      "avg": 5194.951158712194,
+      "thresholds": {
+        "p(99)<60000": false
+      }
+    },
+    "axios_unexpected": {
+      "passes": 1374,
+      "fails": 1954,
+      "thresholds": {
+        "rate<0.01": true
+      },
+      "value": 0.4128605769230769
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "postgres_round_trip": {
+    "samples": 60,
+    "median_ms": 1.01,
+    "p95_ms": 1.24
+  },
+  "postgres_catalog_check": {
+    "samples": 60,
+    "median_ms": 1.06,
+    "p95_ms": 1.26
+  },
+  "redis_ping": {
+    "samples": 60,
+    "median_ms": 1.08,
+    "p95_ms": 1.38
+  },
+  "model_fixture": {
+    "samples": 20,
+    "median_ms": 252.62,
+    "p95_ms": 253.47
+  }
+}
