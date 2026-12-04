@@ -42,6 +42,8 @@ app.add_middleware(
 
 # Include Routers
 prefix = settings.API_V1_STR
+from app.api.v1.knowledge_router import router as knowledge_router
+app.include_router(knowledge_router, prefix=prefix)
 app.include_router(chat_router, prefix=prefix)
 app.include_router(conversation_router, prefix=prefix)
 app.include_router(feedback_router, prefix=prefix)
@@ -61,6 +63,10 @@ async def root():
         "docs": f"{settings.API_V1_STR}/docs",
         "health": f"{settings.API_V1_STR}/health"
     }
+
+
+from shared.service_boundary import ServiceBoundary
+app.add_middleware(ServiceBoundary, service="assistant")
 
 if __name__ == "__main__":
     import uvicorn

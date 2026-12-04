@@ -1,6 +1,8 @@
 """FastAPI Main Entrypoint for Axios Enterprise Knowledge Service.
 """
 
+import os
+import threading
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,7 +18,18 @@ async def lifespan(app: FastAPI):
     logger.info("service_starting", service="knowledge-service", port=8005)
     await repository.init_db()
     logger.info("database_initialized", service="knowledge-service")
-    yield
+    stop = threading.Event()
+    thread = None
+    if os.getenv("AXIOS_GRAPH_DSN"):
+        from app.graph.worker import serve
+        thread = threading.Thread(target=serve, args=(stop,), daemon=True, name="graph-sync")
+        thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        if thread:
+            thread.join(timeout=5)
     logger.info("service_stopping", service="knowledge-service")
 
 
@@ -35,6 +48,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+if os.getenv("AXIOS_NEO4J_URI"):
+    from app.graph.api import router as graph_router
+    app.include_router(graph_router)
 app.include_router(knowledge_router, prefix=settings.API_V1_STR)
 
 
@@ -50,6 +66,10 @@ async def health_check():
         "format_adapters": ["okf_v1.0", "markdown_frontmatter", "canonical_json"],
     }
 
+
+
+from shared.service_boundary import ServiceBoundary
+app.add_middleware(ServiceBoundary, service="knowledge")
 
 if __name__ == "__main__":
     import uvicorn

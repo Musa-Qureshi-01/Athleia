@@ -37,8 +37,8 @@ class GroqProvider(BaseLLMProvider):
         async with httpx.AsyncClient(timeout=45.0) as client:
             res = await client.post(self.endpoint, headers=headers, json=payload)
             if not res.is_success:
-                logger.error(f"[GroqProvider Error] {res.status_code}: {res.text}")
-                raise Exception(f"Groq API Error ({res.status_code}): {res.text}")
+                logger.error(f"[GroqProvider Error] {res.status_code}")
+                raise Exception(f"Groq API Error ({res.status_code})")
 
             data = res.json()
             choice = data["choices"][0]

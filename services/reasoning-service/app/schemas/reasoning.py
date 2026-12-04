@@ -12,6 +12,11 @@ class EvidenceItem(BaseModel):
     knowledge_priority: KnowledgePriority
     source_name: str
     document_id: Optional[str] = None
+    version_id: Optional[str] = None
+    generation: Optional[str] = None
+    start_offset: Optional[int] = None
+    end_offset: Optional[int] = None
+    retrieval: Optional[Dict[str, Any]] = None
     page_number: Optional[int] = 1
     section_path: Optional[str] = None
     relevance_score: float = 0.0
@@ -36,6 +41,7 @@ class EvaluationScores(BaseModel):
 
 
 class ReasoningRequest(BaseModel):
+    evidence: List[EvidenceItem] = Field(default_factory=list,max_length=16)
     query: str = Field(..., min_length=1, description="Industrial inquiry or troubleshooting question")
     session_id: Optional[str] = None
     allow_external_knowledge: bool = False

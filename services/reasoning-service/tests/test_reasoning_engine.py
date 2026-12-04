@@ -9,7 +9,7 @@ from app.services.reasoning_engine import reasoning_engine
 
 @pytest.mark.asyncio
 async def test_reasoning_engine_generates_grounded_answer_with_citations():
-    query = "What is the suction pressure for Pump P-101A?"
+    query = "What is the suction pressure for Pump P-101A in the P&ID?"
     evidence = [
         EvidenceItem(
             evidence_id="ev1",

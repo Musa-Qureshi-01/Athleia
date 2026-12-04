@@ -54,7 +54,15 @@ async def test_index_and_search_end_to_end_api(async_client):
     assert search_data["results"][0]["chunk_id"] == "chk_api_01"
     assert "P-101A" in search_data["results"][0]["content"]
 
+    other_headers = {"X-Tenant-ID": "second-fixture-tenant"}
+    other_index = await async_client.post("/api/v1/index", json=index_payload, headers=other_headers)
+    assert other_index.status_code == 201
+    assert (await async_client.post("/api/v1/search", json=search_payload)).json()["data"]["total_results"] > 0
+
     # 3. Purge index via DELETE /api/v1/index/{document_id}
     purge_resp = await async_client.delete("/api/v1/index/doc_api_test_01")
     assert purge_resp.status_code == 200
     assert purge_resp.json()["data"]["status"] == "PURGED"
+    assert (await async_client.post("/api/v1/search", json=search_payload)).json()["data"]["total_results"] == 0
+    other_search = await async_client.post("/api/v1/search", json=search_payload, headers=other_headers)
+    assert other_search.json()["data"]["total_results"] > 0

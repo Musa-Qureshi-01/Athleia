@@ -26,7 +26,7 @@ class IndexManager:
     async def index_document(cls, db: AsyncSession, req: IndexDocumentRequest, tenant_id: str = "default_tenant") -> Dict[str, Any]:
         """Indexes all chunks of a NormalizedDocument into Vector and BM25 database tables."""
         # 1. Clear existing index records for this document_id (Idempotent re-indexing)
-        await cls.delete_document_indexes(db, req.document_id)
+        await cls.delete_document_indexes(db, req.document_id, tenant_id)
 
         chunks_indexed = 0
         vector_records = []
@@ -101,10 +101,10 @@ class IndexManager:
         }
 
     @classmethod
-    async def delete_document_indexes(cls, db: AsyncSession, document_id: str) -> None:
+    async def delete_document_indexes(cls, db: AsyncSession, document_id: str, tenant_id: str) -> None:
         """Removes all vector and BM25 index records for a given document_id."""
-        await db.execute(delete(VectorIndexRecord).where(VectorIndexRecord.document_id == document_id))
-        await db.execute(delete(BM25IndexRecord).where(BM25IndexRecord.document_id == document_id))
+        for record in (VectorIndexRecord, BM25IndexRecord):
+            await db.execute(delete(record).where(record.document_id == document_id, record.tenant_id == tenant_id))
         await db.flush()
 
 

@@ -24,7 +24,7 @@ async def loader_node(state: AssistantState) -> AssistantState:
         query = state.messages[-1]["content"]
         cached = semantic_cache.get(query, state.user_id, state.mode.value)
         if cached:
-            logger.info(f"[LoaderNode] Semantic Cache HIT for query '{query}'")
+            logger.info("assistant_cache_hit")
             state.cache_hit = True
             state.formatted_final_answer = cached.get("answer", "")
             state.citations = cached.get("citations", [])
@@ -74,7 +74,7 @@ async def agent_llm_node(state: AssistantState) -> AssistantState:
 
     # Auto Tool Decision: If query implies search/compliance/maintenance, execute tool first
     user_query = state.messages[-1]["content"].lower()
-    if any(w in user_query for w in ["search", "sop", "procedure", "finding", "pump", "compliance", "maintenance"]):
+    if "knowledge.read" in state.user_permissions and any(w in user_query for w in ["search", "sop", "procedure", "finding", "pump", "compliance", "maintenance"]):
         dummy_user = UserIdentity(
             user_id=state.user_id,
             email=state.user_id + "@axios.ai",

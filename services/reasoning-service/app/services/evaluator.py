@@ -1,7 +1,8 @@
 """Evaluation Tools & Grounding Guardrails for Axios Reasoning Service.
 
 Evaluates Grounding, Faithfulness, Relevance, Completeness, and Overall Confidence scores.
-Ensures zero hallucinations and strictly enforces minimum grounding thresholds.
+Estimates grounding from evidence overlap and provenance. It does not verify
+every factual claim or establish a zero hallucination rate.
 """
 
 from typing import List

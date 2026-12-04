@@ -21,7 +21,7 @@ class GeminiProvider(BaseLLMProvider):
                 model_name=self.model_name
             )
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent?key={self.api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent"
         contents = []
         for m in messages:
             role = "user" if m["role"] == "user" else "model"
@@ -30,16 +30,16 @@ class GeminiProvider(BaseLLMProvider):
         payload = {"contents": contents, "generationConfig": {"temperature": temperature}}
 
         async with httpx.AsyncClient(timeout=45.0) as client:
-            res = await client.post(url, json=payload)
+            res = await client.post(url, headers={"x-goog-api-key": self.api_key}, json=payload)
             if not res.is_success:
-                logger.error(f"[Gemini Error] {res.status_code}: {res.text}")
-                raise Exception(f"Gemini API Error: {res.text}")
+                logger.error(f"[Gemini Error] {res.status_code}")
+                raise Exception(f"Gemini API Error")
 
             data = res.json()
             try:
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
             except Exception:
-                text = "Processed content safely."
+                raise ValueError("Provider returned no answer") from None
 
             return LLMResult(
                 text=text,

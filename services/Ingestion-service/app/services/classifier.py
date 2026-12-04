@@ -5,6 +5,7 @@ using rule-based content heuristics, MIME detection, and visual structure analys
 """
 
 import os
+import re
 from typing import Dict, List, Tuple
 from pypdf import PdfReader
 
@@ -41,6 +42,8 @@ class DocumentClassifier:
 
     # Keywords for Engineering Drawings / P&IDs
     ENGINEERING_KEYWORDS = {"p&id", "piping and instrumentation", "drawing", "schematic", "flow diagram", "pfd", "cad"}
+    PID_LABEL = re.compile(r"(?<![a-z0-9])(?:p\s*&\s*id|piping\s+(?:and|&)\s+instrumentation)(?![a-z0-9])")
+    PID_FILENAME = re.compile(r"(?<![a-z0-9])pid(?![a-z0-9])")
 
     @classmethod
     def classify(cls, filename: str, mime_type: str, content: bytes) -> ClassificationResult:
@@ -75,10 +78,12 @@ class DocumentClassifier:
         filename_lower = filename.lower()
 
         # 3. Engineering / P&ID Check
-        if any(kw in filename_lower or kw in extracted_text for kw in cls.ENGINEERING_KEYWORDS):
+        is_pid = bool(cls.PID_FILENAME.search(filename_lower) or cls.PID_LABEL.search(filename_lower)
+                      or cls.PID_LABEL.search(extracted_text))
+        if is_pid or any(kw in filename_lower or kw in extracted_text for kw in cls.ENGINEERING_KEYWORDS):
             return ClassificationResult(
                 category=DocumentCategory.ENGINEERING,
-                subtype=DocumentSubtype.P_AND_ID if "p&id" in filename_lower or "p&id" in extracted_text else DocumentSubtype.ENGINEERING_DRAWING,
+                subtype=DocumentSubtype.P_AND_ID if is_pid else DocumentSubtype.ENGINEERING_DRAWING,
                 confidence=0.90,
                 strategy="ENGINEERING_PIPELINE"
             )

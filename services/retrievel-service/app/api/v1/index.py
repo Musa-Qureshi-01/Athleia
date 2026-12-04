@@ -39,12 +39,13 @@ async def index_document(
 async def purge_document_index(
     document_id: str,
     request: Request,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    x_tenant_id: str | None = Header(None),
 ):
     """Purges all index records for a given document_id."""
     request_id = getattr(request.state, "request_id", f"req_{uuid.uuid4().hex[:8]}")
 
-    await index_manager.delete_document_indexes(db, document_id)
+    await index_manager.delete_document_indexes(db, document_id, x_tenant_id or settings.DEFAULT_TENANT_ID)
 
     return APISuccessResponse(
         status="success",

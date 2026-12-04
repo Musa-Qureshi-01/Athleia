@@ -13,7 +13,6 @@ from app.db.models import ReasoningSessionRecord, ReasoningTraceRecord
 from app.schemas.reasoning import ReasoningRequest, ReasoningResponseData
 from app.schemas.response import APISuccessResponse
 from app.services.evaluator import grounding_evaluator
-from app.services.evidence_collector import evidence_collector
 from app.services.reasoning_engine import reasoning_engine
 from app.services.tool_orchestrator import tool_orchestrator
 
@@ -39,12 +38,7 @@ async def reason_over_knowledge(
     )
 
     # 2. Collect & Rank Verified Evidence
-    evidence_items = await evidence_collector.collect_evidence(
-        query=payload.query,
-        allow_external_knowledge=payload.allow_external_knowledge,
-        filters=payload.filters,
-        tenant_id=tenant_id
-    )
+    evidence_items = payload.evidence
 
     # 3. Generate Grounded Answer & Citations
     grounded_answer, citations, intent_cat, sources_used = await reasoning_engine.generate_grounded_answer(
@@ -84,7 +78,7 @@ async def reason_over_knowledge(
         db.add(trace_rec)
         await db.flush()
     except Exception as e:
-        logger.warning("reasoning_audit_persistence_warning", error=str(e))
+        logger.warning("reasoning_audit_persistence_warning", error_type=type(e).__name__)
         await db.rollback()
 
     logger.info(

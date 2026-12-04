@@ -19,9 +19,7 @@ client = TestClient(app)
 def test_health_endpoint():
     res = client.get("/health")
     assert res.status_code == 200
-    data = res.json()
-    assert data["status"] == "healthy"
-    assert data["service"] == "knowledge-service"
+    assert res.json() == {"status": "healthy"}
 
 
 def test_okf_adapter_import_and_export():
@@ -165,8 +163,10 @@ Inspect seal rings on Pump P-101A every 6 months.
     assert "maintenance" in pkg.documents[0].tags
 
 
-def test_api_import_and_search():
-    with TestClient(app) as test_client:
+def test_api_import_and_search(monkeypatch):
+    key = "test-knowledge-gateway-credential-only"
+    monkeypatch.setenv("AXIOS_SERVICE_KEY_KNOWLEDGE", key)
+    with TestClient(app, headers={"X-Axios-Service": key}) as test_client:
         payload = {
             "package_urn": "urn:axios:pkg:api-test-01",
             "title": "API Integration Test Package",

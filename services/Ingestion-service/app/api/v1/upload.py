@@ -26,6 +26,14 @@ router = APIRouter()
 Optional_Tenant_ID = Optional[str]
 
 
+@router.get("/documents")
+async def list_documents(x_tenant_id: str = Header(), db: AsyncSession = Depends(get_db)):
+    rows = await db.scalars(select(DocumentRecord).where(DocumentRecord.tenant_id == x_tenant_id)
+                            .order_by(DocumentRecord.created_at.desc()).limit(200))
+    return [{"id": row.id, "name": row.filename, "size": row.size_bytes, "state": row.status,
+             "uploadedAt": row.created_at.isoformat(), "category": row.category} for row in rows]
+
+
 @router.post("/documents/upload", status_code=status.HTTP_202_ACCEPTED, response_model=APISuccessResponse[UploadResponseData])
 async def upload_document(
     request: Request,
@@ -43,7 +51,7 @@ async def upload_document(
 
     try:
         # Read content stream
-        content = await file.read()
+        content = await file.read(settings.MAX_UPLOAD_SIZE_BYTES + 1)
         filename = file.filename or "unnamed_document"
         mime_type = file.content_type or "application/octet-stream"
         file_size = len(content)

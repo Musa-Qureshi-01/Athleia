@@ -42,8 +42,8 @@ class OpenRouterProvider(BaseLLMProvider):
         async with httpx.AsyncClient(timeout=60.0) as client:
             res = await client.post(self.endpoint, headers=headers, json=payload)
             if not res.is_success:
-                logger.error(f"[OpenRouter Error] {res.status_code}: {res.text}")
-                raise Exception(f"OpenRouter API Error: {res.text}")
+                logger.error(f"[OpenRouter Error] {res.status_code}")
+                raise Exception(f"OpenRouter API Error")
 
             data = res.json()
             choice = data["choices"][0]

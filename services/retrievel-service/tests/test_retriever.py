@@ -37,6 +37,9 @@ async def test_hybrid_retriever_dense_sparse_and_rrf_fusion(get_db_session):
     sparse_res = await hybrid_retriever.retrieve(get_db_session, req_sparse)
     assert len(sparse_res) > 0
     assert sparse_res[0].source_type == "SPARSE"
+    assert sparse_res[0].chunk_id == "chk_02"
+    missing = req_sparse.model_copy(update={"query": "unrelated unicorn"})
+    assert await hybrid_retriever.retrieve(get_db_session, missing) == []
 
     # 3. Test Hybrid RRF Search
     req_hybrid = SearchRequest(query="Pump P-101A PT-101", search_type=SearchType.HYBRID, top_k=2)

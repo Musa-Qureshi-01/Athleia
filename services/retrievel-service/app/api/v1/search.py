@@ -55,7 +55,6 @@ async def search_knowledge(
     logger.info(
         "search_query_executed",
         search_id=search_id,
-        query=payload.query,
         search_type=payload.search_type.value,
         results_count=len(results),
         duration_ms=duration_ms

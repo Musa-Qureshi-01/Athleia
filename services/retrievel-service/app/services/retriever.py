@@ -2,7 +2,7 @@
 """
 
 from typing import Dict, List
-from rank_bm25 import BM25Okapi
+from rank_bm25 import BM25L
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -77,7 +77,8 @@ class HybridRetriever:
             return []
 
         corpus_tokens = [rec.tokens_json for rec in records]
-        bm25 = BM25Okapi(corpus_tokens)
+        # BM25L retains positive IDF for an exact match in a small tenant corpus.
+        bm25 = BM25L(corpus_tokens)
         scores = bm25.get_scores(query_tokens)
 
         scored_items: List[SearchResultItem] = []

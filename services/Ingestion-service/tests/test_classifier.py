@@ -14,6 +14,8 @@ def test_classifier_engineering_p_and_id():
     assert res.category == DocumentCategory.ENGINEERING
     assert res.subtype == DocumentSubtype.P_AND_ID
     assert res.strategy == "ENGINEERING_PIPELINE"
+    unrelated = DocumentClassifier.classify("RAPID_RESPONSE.pdf", "application/pdf", content)
+    assert unrelated.subtype != DocumentSubtype.P_AND_ID
 
 
 def test_classifier_technical_sop():

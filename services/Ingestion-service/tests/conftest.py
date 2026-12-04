@@ -43,7 +43,10 @@ async def setup_test_db():
 
 
 @pytest_asyncio.fixture
-async def async_client():
+async def async_client(monkeypatch):
     """Async HTTP test client."""
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as client:
+    key = "test-ingestion-gateway-credential-only"
+    monkeypatch.setenv("AXIOS_SERVICE_KEY_INGESTION", key)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver",
+                           headers={"X-Axios-Service": key}) as client:
         yield client
