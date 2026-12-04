@@ -32,6 +32,10 @@ async def health_check():
         "port": settings.PORT,
     }
 
+
+from shared.service_boundary import ServiceBoundary
+app.add_middleware(ServiceBoundary, service="notification")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="0.0.0.0", port=settings.PORT, reload=True)

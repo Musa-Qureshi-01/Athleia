@@ -14,11 +14,12 @@ def setup_database():
 def test_health_check():
     res = client.get("/health")
     assert res.status_code == 200
-    json_data = res.json()
-    assert json_data["status"] == "healthy"
-    assert "Notification" in json_data["service"]
+    assert res.json() == {"status": "healthy"}
 
-def test_create_and_list_notifications():
+def test_create_and_list_notifications(monkeypatch):
+    key = "test-notification-gateway-credential-only"
+    monkeypatch.setenv("AXIOS_SERVICE_KEY_NOTIFICATION", key)
+    client = TestClient(app, headers={"X-Axios-Service": key})
     payload = {
         "title": "Critical Safety Violation Detected",
         "message": "SOP cooling water procedure missing mandatory safety section.",

@@ -1,0 +1,7 @@
+docling-slim[format-office,format-web]==2.155.0
+pdfplumber==0.11.11
+pypdfium2==5.15.2
+rapidocr-onnxruntime==1.4.4
+opencv-python-headless>=4.10,<6
+Pillow>=11,<14
+defusedxml>=0.7,<1
