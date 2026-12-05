@@ -7,7 +7,7 @@ import { deviceSignalHeaderValue } from "./device-policy";
 
 import { scopedGateway } from "./console-registry";
 
-const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL ?? "http://localhost:8000";
+const GATEWAY_URL = (process.env.NEXT_PUBLIC_GATEWAY_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 export const gatewayNotice = "Organizational data access requires a tenant-authorized gateway.";
 export function message(error:unknown){return error instanceof Error ? error.message : "The service is unavailable. Try again.";}
 export class ConsoleRequestError extends Error {

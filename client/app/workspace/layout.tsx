@@ -18,6 +18,7 @@ import { TopNav } from "@/components/workspace/TopNav";
 import { ConsoleDialog } from "@/components/workspace/ConsoleDialog";
 import Link from "next/link";
 import { rememberWorkspaceLocation } from "@/lib/workspace-return";
+import { evaluationProfileName, evaluationScope } from "@/lib/evaluation";
 import { DesktopRequiredNotice } from "@/components/auth/DesktopRequiredNotice";
 import {
   isDesktopRequiredError,
@@ -119,6 +120,20 @@ function SessionGate({
     let current = true;
 
     const verify = async () => {
+      if (token.startsWith("sample:")) {
+        setIdentity({
+          name: evaluationProfileName() || "Evaluation Guest",
+          workspace: "Evaluation Sandbox",
+          subject: token,
+          permissions: [],
+          scope: `evaluation:${token}`,
+          evaluation: true,
+          admin: false,
+          local: true,
+        });
+        return;
+      }
+
       if (token.startsWith("workos-cookie:")) {
         const ctx = await workspaceContext(token);
         if (!current) return;
@@ -243,7 +258,7 @@ export default function WorkspaceLayout({
 }) {
   const token = useSyncExternalStore(
     subscribe,
-    () => localStorage.getItem("axios_token"),
+    () => evaluationScope() || localStorage.getItem("axios_token"),
     () => undefined,
   );
   return token === undefined ? null : (

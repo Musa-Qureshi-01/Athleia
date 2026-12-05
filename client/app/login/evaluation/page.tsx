@@ -23,7 +23,7 @@ const countries = getCountries()
     code: "+" + getCountryCallingCode(id),
   }))
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
-const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000";
+const gateway = (process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000").replace(/\/+$/, "");
 const field =
   "min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-950 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 

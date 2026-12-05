@@ -26,7 +26,7 @@ export type WorkspaceContext = {
   queries_remaining?: number;
   memberships: { tenant_id: string; role: string | null }[];
 };
-const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL ?? "http://localhost:8000";
+const gateway = (process.env.NEXT_PUBLIC_GATEWAY_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 
 export function activeSessionToken() {
   if (evaluationScope()) return null;
