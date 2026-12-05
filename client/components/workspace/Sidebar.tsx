@@ -30,11 +30,23 @@ export function ConsoleLinks() {
     <>
       <div className="ax-workspace">
         <span className="ax-symbol">
-          <img
-            src={(!identity.evaluation && company.logoUrl) || "/axios-mark.png"}
-            alt={company.companyName || "Axios"}
-            style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 5 }}
-          />
+          {identity.evaluation ? (
+            <UserRound size={16} />
+          ) : company.logoUrl ? (
+            <img
+              src={company.logoUrl}
+              alt={company.companyName || identity.workspace}
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 5 }}
+            />
+          ) : identity.workspace.toLowerCase().includes("axios") ? (
+            <img
+              src="/axios-mark.png"
+              alt="Axios"
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 5 }}
+            />
+          ) : (
+            <Building2 size={16} />
+          )}
         </span>
         <span>
           <small>{identity.evaluation ? "Evaluation Profile" : "Workspace"}</small>

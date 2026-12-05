@@ -8,7 +8,7 @@ import {
   parsePhoneNumberFromString,
 } from "libphonenumber-js/min";
 import "flag-icons/css/flag-icons.min.css";
-import { startEvaluation } from "@/lib/evaluation";
+import { setEvaluationProfileName, startEvaluation } from "@/lib/evaluation";
 import { DesktopRequiredNotice } from "@/components/auth/DesktopRequiredNotice";
 import {
   deviceSignalHeaderValue,
@@ -93,6 +93,7 @@ export default function EvaluationLogin() {
         return;
       }
       startEvaluation();
+      setEvaluationProfileName(String(fields.get("name")).trim());
       location.replace("/workspace");
     } catch {
       setError(
