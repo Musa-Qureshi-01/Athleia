@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Getting started",
+    "slugs": [
+      "index",
+      "quickstart",
+      "workspaces",
+      "first-source"
+    ]
+  },
+  {
+    "name": "Product guides",
+    "slugs": [
+      "documents",
+      "search",
+      "assistant",
+      "intelligence",
+      "graph",
+      "voice",
+      "maintenance",
+      "telemetry",
+      "compliance",
+      "issues",
+      "notifications",
+      "data",
+      "workflows"
+    ]
+  },
+  {
+    "name": "Architecture",
+    "slugs": [
+      "architecture",
+      "gateway",
+      "storage",
+      "events",
+      "ingestion",
+      "retrieval",
+      "observability"
+    ]
+  },
+  {
+    "name": "Services",
+    "slugs": [
+      "services",
+      "generation",
+      "reasoning",
+      "knowledge",
+      "speech",
+      "metadata",
+      "forms",
+      "legacy-ingestion",
+      "legacy-retrieval",
+      "legacy-maintenance",
+      "legacy-compliance"
+    ]
+  },
+  {
+    "name": "Integrations",
+    "slugs": [
+      "connectors",
+      "mcp",
+      "openmetadata",
+      "providers",
+      "voice-setup"
+    ]
+  },
+  {
+    "name": "Security and governance",
+    "slugs": [
+      "access",
+      "identity",
+      "isolation"
+    ]
+  },
+  {
+    "name": "Developer guide",
+    "slugs": [
+      "development",
+      "configuration",
+      "database",
+      "running",
+      "testing",
+      "deployment",
+      "extensions"
+    ]
+  },
+  {
+    "name": "Troubleshooting",
+    "slugs": [
+      "troubleshooting"
+    ]
+  }
+]
