@@ -507,8 +507,19 @@ export function Navbar() {
               className="relative h-full flex items-center"
               onMouseEnter={() => setActiveMenu("company")}
               onMouseLeave={() => setActiveMenu(null)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setActiveMenu(null);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setActiveMenu(null);
+                  event.currentTarget.querySelector("button")?.focus();
+                }
+              }}
             >
               <button
+                aria-expanded={activeMenu === "company"}
+                onClick={() => setActiveMenu("company")}
                 className={`flex items-center gap-1.5 py-2 text-[14px] font-medium transition-colors cursor-pointer ${activeMenu === "company" ? "text-black font-semibold" : "text-[#111827] hover:text-[#2c5252]"
                   }`}
               >
@@ -525,6 +536,7 @@ export function Navbar() {
                       { name: "Story", href: "/story" },
                       { name: "Culture", href: "/culture" },
                       { name: "Careers", href: "/careers" },
+                      { name: "Documentation", href: "/docs" },
                     ].map((item, idx) => (
                       <Link
                         key={idx}
@@ -682,6 +694,13 @@ export function Navbar() {
                 className="block text-neutral-700 hover:text-[#2c5252] font-semibold transition-colors"
               >
                 Careers
+              </Link>
+              <Link
+                href="/docs"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-700 hover:text-[#2c5252] transition-colors"
+              >
+                Documentation
               </Link>
             </div>
           </div>
