@@ -48,8 +48,7 @@ export default function GetADemoPage() {
     setSubmissionError("");
 
     try {
-      // 1. Persist directly to backend database demo_requests table
-      const receipt = await submitDemoRequest({
+      await submitDemoRequest({
         firstName,
         lastName,
         email,
@@ -59,29 +58,10 @@ export default function GetADemoPage() {
         country,
         sparkedInterest: interest,
       });
-      if (!receipt.success) throw new Error("Submission unavailable. Please try again.");
-
-      // 2. Also dispatch to email notification endpoint
-      await fetch("https://formspree.io/f/xbdnkgjr", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName,
-          lastName,
-          email,
-          company,
-          companySize,
-          phone,
-          country,
-          sparkedInterest: interest,
-          recipient: "support.axiosai@gmail.com",
-          source: "Axios Enterprise Demo Page",
-        }),
-      }).catch(() => {});
 
       setIsSuccess(true);
     } catch {
-      setSubmissionError("Could not save your demo request. Please try again.");
+      setSubmissionError("We couldn’t confirm your request. Try again or email support.axiosai@gmail.com.");
     } finally {
       setIsSubmitting(false);
     }

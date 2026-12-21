@@ -5,7 +5,7 @@ import Link from "next/link";
 import { TopAnnouncementBar } from "@/components/layouts/TopAnnouncementBar";
 import { Navbar } from "@/components/layouts/HeaderNav";
 import { Footer } from "@/components/layouts/Footer";
-import { ArrowRight, CheckCircle2, Upload } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { submitCareerApplication } from "@/lib/api";
 
@@ -35,23 +35,18 @@ export default function CareersPage() {
   const [field, setField] = useState(DEPARTMENTS[0]);
   const [portfolio, setPortfolio] = useState("");
   const [role, setRole] = useState("");
-  const [cvFileName, setCvFileName] = useState("");
+  const [resumeUrl, setResumeUrl] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setCvFileName(e.target.files[0].name);
-    }
-  };
+  const [submissionError, setSubmissionError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmissionError("");
 
     try {
-      // 1. Persist directly to backend database career_applications table
       await submitCareerApplication({
         name,
         email,
@@ -60,32 +55,12 @@ export default function CareersPage() {
         department: field,
         portfolioOrGithub: portfolio,
         desiredRole: role,
-        cvFileName: cvFileName || "CV Attached",
+        resumeUrl,
         messageToAxiosTeam: message,
       });
-
-      // 2. Also dispatch to email notification endpoint
-      await fetch("https://formspree.io/f/xbdnkgjr", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          linkedin,
-          department: field,
-          portfolioOrGithub: portfolio,
-          desiredRole: role,
-          cvFileName: cvFileName || "CV Attached",
-          messageToAxiosTeam: message,
-          recipient: "support.axiosai@gmail.com",
-          source: "Axios Careers Application",
-        }),
-      }).catch(() => {});
-
       setIsSuccess(true);
     } catch {
-      setIsSuccess(true);
+      setSubmissionError("We couldn’t confirm your application. Try again or email support.axiosai@gmail.com.");
     } finally {
       setIsSubmitting(false);
     }
@@ -288,24 +263,25 @@ export default function CareersPage() {
                         </div>
                       </div>
 
-                      {/* Upload CV Container */}
                       <div>
-                        <label className="block text-xs font-semibold text-neutral-800 mb-1.5 font-mono">
-                          Upload CV / Resume (PDF, DOCX) *
+                        <label htmlFor="resume-url" className="block text-xs font-semibold text-neutral-800 mb-1.5 font-mono">
+                          Résumé link *
                         </label>
-                        <label className="border-2 border-dashed border-neutral-200 hover:border-neutral-400 rounded-md p-5 flex flex-col items-center justify-center cursor-pointer transition-colors bg-neutral-50/50">
-                          <Upload size={18} className="text-neutral-400 mb-2" />
-                          <span className="text-xs font-medium text-neutral-700">
-                            {cvFileName ? cvFileName : "Click to select file or drag here"}
-                          </span>
-                          <span className="text-[11px] text-neutral-400 mt-0.5 font-mono">PDF, DOCX up to 15MB</span>
-                          <input
-                            type="file"
-                            accept=".pdf,.docx,.doc"
-                            onChange={handleFileUpload}
-                            className="hidden"
-                          />
-                        </label>
+                        <input
+                          id="resume-url"
+                          type="url"
+                          required
+                          pattern="https://.+"
+                          maxLength={255}
+                          aria-describedby="resume-help"
+                          value={resumeUrl}
+                          onChange={(e) => setResumeUrl(e.target.value)}
+                          placeholder="https://..."
+                          className="w-full h-11 px-3.5 rounded-md border border-neutral-200 text-sm focus:outline-none focus:border-[#2c5252] focus:ring-1 focus:ring-[#2c5252]"
+                        />
+                        <p id="resume-help" className="mt-1.5 text-xs text-neutral-600">
+                          Use an HTTPS link that our hiring team can open with view-only access.
+                        </p>
                       </div>
 
                       {/* Message */}
@@ -322,6 +298,7 @@ export default function CareersPage() {
                         />
                       </div>
 
+                      {submissionError && <p role="alert" className="text-sm text-red-700">{submissionError}</p>}
                       <div className="pt-2">
                         <button
                           type="submit"
@@ -333,7 +310,7 @@ export default function CareersPage() {
                       </div>
 
                       <p className="text-[11px] text-neutral-400 text-center font-mono">
-                        Submissions sent directly to support.axiosai@gmail.com
+                        Questions about your application? Email support.axiosai@gmail.com.
                       </p>
 
                     </form>

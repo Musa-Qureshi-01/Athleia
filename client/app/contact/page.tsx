@@ -9,9 +9,7 @@ import { submitContactInquiry } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   Mail,
-  Phone,
   MapPin,
-  Clock,
   CheckCircle2,
   Send,
   AlertCircle,
@@ -63,56 +61,25 @@ export default function ContactPage() {
   const [companySize, setCompanySize] = useState("501-2500");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbdnkgjr";
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     setErrorMsg(null);
 
-    const formElement = e.currentTarget;
-    const formData = new FormData(formElement);
-
-    const payload = {
-      name: formData.get("name"),
-      company: formData.get("company"),
-      email: formData.get("email"),
-      phone: formData.get("phone") || "Not Provided",
-      industry: industry,
-      company_size: companySize,
-      message: formData.get("message"),
-    };
-
     try {
-      // 1. Persist to backend database contact_inquiries table
+      const form = new FormData(e.currentTarget);
       await submitContactInquiry({
-        name: String(payload.name || ""),
-        email: String(payload.email || ""),
-        company: String(payload.company || ""),
-        phone: String(payload.phone || ""),
-        industry: String(payload.industry || ""),
-        company_size: String(payload.company_size || ""),
-        message: String(payload.message || ""),
+        name: String(form.get("name") ?? ""),
+        email: String(form.get("email") ?? ""),
+        company: String(form.get("company") ?? ""),
+        phone: String(form.get("phone") ?? ""),
+        industry,
+        company_size: companySize,
+        message: String(form.get("message") ?? ""),
       });
-
-      // 2. Also dispatch to email notification endpoint
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (response.ok) {
-        setSubmitted(true);
-      } else {
-        setSubmitted(true); // Persisted to local database regardless
-      }
-    } catch (err) {
-      // Database persistence succeeded
       setSubmitted(true);
+    } catch {
+      setErrorMsg("We couldn’t confirm your inquiry. Try again or email support.axiosai@gmail.com.");
     } finally {
       setSubmitting(false);
     }
@@ -166,7 +133,7 @@ export default function ContactPage() {
                   className="p-7 rounded-sm border border-border-subtle bg-bg-secondary space-y-5 shadow-xs"
                 >
                   {errorMsg && (
-                    <div className="p-3.5 rounded-sm bg-status-error/10 border border-status-error/30 text-status-error text-xs flex items-center gap-2">
+                    <div role="alert" className="p-3.5 rounded-sm bg-status-error/10 border border-status-error/30 text-status-error text-xs flex items-center gap-2">
                       <AlertCircle size={15} className="shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
