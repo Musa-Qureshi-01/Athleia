@@ -467,7 +467,7 @@ export function Navbar() {
                         </span>
                         <div className="space-y-1.5 text-xs">
                           {[
-                            { name: "API Documentation", href: "/api-docs" },
+                            { name: "API Reference", href: "/api-reference" },
                             { name: "Security Architecture", href: "/security" },
                             { name: "Privacy Policy", href: "/privacy" },
                             { name: "Terms of Service", href: "/terms" },
@@ -537,6 +537,7 @@ export function Navbar() {
                       { name: "Culture", href: "/culture" },
                       { name: "Careers", href: "/careers" },
                       { name: "Documentation", href: "/docs" },
+                      { name: "API Reference", href: "/api-reference" },
                     ].map((item, idx) => (
                       <Link
                         key={idx}
@@ -701,6 +702,13 @@ export function Navbar() {
                 className="block text-neutral-700 hover:text-[#2c5252] transition-colors"
               >
                 Documentation
+              </Link>
+              <Link
+                href="/api-reference"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-700 hover:text-[#2c5252] transition-colors"
+              >
+                API Reference
               </Link>
             </div>
           </div>

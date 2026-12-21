@@ -48,7 +48,7 @@ export function DeveloperSection() {
             </div>
 
             <a
-              href="#"
+              href="/api-reference"
               className="inline-flex items-center h-9 px-5 rounded-sm text-sm font-medium w-fit mt-2 border border-border-strong text-text-primary hover:bg-bg-secondary transition-colors"
             >
               View API Reference →

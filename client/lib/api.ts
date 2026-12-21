@@ -278,67 +278,7 @@ export async function fetchAssistantModels(signal?:AbortSignal){
 export function submitAssistantFeedback(messageId:string,rating:number,comment?:string){
  return consoleRequest("assistant/feedback",{method:"POST",body:JSON.stringify({message_id:messageId,rating,comment})},false);
 }
-// ── Public Website Forms Persistence (Isolated Intake Tables) ────────────────
-
-export async function submitDemoRequest(payload: {
-  firstName: string;
-  lastName: string;
-  email: string;
-  company: string;
-  companySize?: string;
-  phone?: string;
-  country?: string;
-  sparkedInterest?: string;
-}): Promise<{ success: boolean; message: string; submission_id?: string }> {
-  const body = JSON.stringify(payload);
-  const res = await fetch(`${GATEWAY_URL}/api/v1/forms/demo`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-  });
-  if (!res.ok) throw Error("Submission unavailable. Please try again.");
-  return res.json();
-}
-
-export async function submitCareerApplication(payload: {
-  name: string;
-  email: string;
-  phone?: string;
-  linkedin?: string;
-  department?: string;
-  portfolioOrGithub?: string;
-  desiredRole?: string;
-  cvFileName?: string;
-  messageToAxiosTeam?: string;
-}): Promise<{ success: boolean; message: string; submission_id?: string }> {
-  const body = JSON.stringify(payload);
-  const res = await fetch(`${GATEWAY_URL}/api/v1/forms/career`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-  });
-  if (!res.ok) throw Error("Submission unavailable. Please try again.");
-  return res.json();
-}
-
-export async function submitContactInquiry(payload: {
-  name: string;
-  email: string;
-  company?: string;
-  phone?: string;
-  industry?: string;
-  company_size?: string;
-  message: string;
-}): Promise<{ success: boolean; message: string; submission_id?: string }> {
-  const body = JSON.stringify(payload);
-  const res = await fetch(`${GATEWAY_URL}/api/v1/forms/contact`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-  });
-  if (!res.ok) throw Error("Submission unavailable. Please try again.");
-  return res.json();
-}
+export { submitDemoRequest, submitCareerApplication, submitContactInquiry } from "./public-forms";
 
 // ── Dual Authentication Service (Port 8008) ───────────────────────────────────
 

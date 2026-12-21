@@ -36,6 +36,17 @@ html:has(.docs dialog[open]) { overflow: hidden }
 .doc-logo { font-size: 29px; font-weight: 750; letter-spacing: -.055em; color: var(--axios-brand) }
 .docs[data-theme=dark] .doc-logo { color: var(--teal) }
 .doc-label { font-size: 16px; font-weight: 550; border-left: 1px solid var(--line); padding-left: 20px }
+.doc-api { font-weight: 550; white-space: nowrap }
+.doc-bar a[aria-current], .doc-api:hover, .doc-label:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 7px }
+@media (max-width: 1100px) {
+  .doc-api span { display: none }
+  .doc-bar .doc-search { max-width: 31vw }
+  .doc-search span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+}
+@media (max-width: 910px) {
+  .docs .doc-bar { gap: 10px }
+  .doc-bar .doc-label { padding-left: 10px }
+}
 .doc-mobile, .doc-outline, .docs[data-theme=light] .doc-theme svg:last-child, .docs[data-theme=dark] .doc-theme svg:first-child { display: none }
 .doc-search {
   position: absolute; left: 50%; transform: translateX(-50%); width: min(36vw, 466px);

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Boxes, Cable, Check, ChevronDown, Copy as CopyIcon, LifeBuoy, List, Menu, Moon, Rocket, Search, Server, ShieldCheck, Sun, Terminal, X } from "lucide-react";
 
-type Group = { name: string; pages: { title: string; href: string; body: string }[] };
+type Group = { name: string; pages: { title: string; href: string; body: string; method?: string; path?: string }[] };
 const icons = [Rocket, BookOpen, Boxes, Server, Cable, ShieldCheck, Terminal, LifeBuoy];
 
 export function Copy({ value }: { value: string }) {
@@ -48,9 +48,9 @@ function Sidebar({ groups, close }: { groups: Group[]; close?: () => void }) {
         return (
           <details key={name} open={pages.some((p) => p.href === path)}>
             <summary><Icon size={16} />{name}<ChevronDown size={14} /></summary>
-            {pages.map(({ href, title }) => (
+            {pages.map(({ href, title, method }) => (
               <Link key={href} ref={href === path ? current : undefined} aria-current={href === path ? "page" : undefined}
-                onClick={close} href={href} prefetch={false}>{title}</Link>
+                onClick={close} href={href} prefetch={false}>{method && <span className="api-method" data-method={method}>{method}</span>}{title}</Link>
             ))}
           </details>
         );
@@ -66,7 +66,8 @@ function SearchPanel({ groups, close }: { groups: Group[]; close: () => void }) 
   const hits = groups.flatMap(({ name, pages }) => pages.map((p) => {
     const title = p.title.toLowerCase();
     const body = p.body.toLowerCase();
-    const score = terms.every((word) => body.includes(word) || name.toLowerCase().includes(word))
+    const score = terms.every((word) => /^(get|post|patch|put|delete)$/.test(word) && p.method
+      ? p.method.toLowerCase() === word : body.includes(word) || name.toLowerCase().includes(word))
       ? 1 + terms.filter((word) => title.includes(word)).length * 2 + Number(title.startsWith(terms[0]))
       : 0;
     return { ...p, name, score };
@@ -84,8 +85,8 @@ function SearchPanel({ groups, close }: { groups: Group[]; close: () => void }) 
       </form>
       <p role="status">{query ? hits.length + " matching pages" : "Browse documentation"}</p>
       <div className="doc-hits">
-        {hits.map(({ href, title, name }) => <Link key={href} href={href} prefetch={false} onClick={close}>
-          <span>{title}</span><small>{name}</small>
+        {hits.map(({ href, title, name, method, path }) => <Link key={href} href={href} prefetch={false} onClick={close}>
+          <span>{title}{path && <small className="api-result">{method} {path}</small>}</span><small>{name}</small>
         </Link>)}
         {!hits.length && <p>Try a shorter term or a service name.</p>}
       </div>
@@ -93,7 +94,7 @@ function SearchPanel({ groups, close }: { groups: Group[]; close: () => void }) 
   );
 }
 
-export function DocsShell({ groups, children }: { groups: Group[]; children: React.ReactNode }) {
+export function DocsShell({ groups, children, api = false }: { groups: Group[]; children: React.ReactNode; api?: boolean }) {
   const search = useRef<HTMLDialogElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -110,15 +111,16 @@ export function DocsShell({ groups, children }: { groups: Group[]; children: Rea
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
   return (
-    <div className="docs" data-theme="light">
+    <div className={api ? "docs api-reference" : "docs"} data-theme="light">
       <a className="doc-skip" href="#docs-main">Skip to content</a>
       <header>
         <div className="doc-bar">
           <button className="doc-mobile" onClick={() => menu.current?.showModal()} aria-label="Open navigation"><Menu size={20} /></button>
           <Link href="/" className="doc-logo">axios</Link>
-          <Link href="/docs" className="doc-label">Docs</Link>
+          <Link href="/docs" className="doc-label" aria-current={!api ? "location" : undefined}>Docs</Link>
+          <Link href="/api-reference" className="doc-api" aria-current={api ? "location" : undefined}>API<span> Reference</span></Link>
           <button className="doc-search" onClick={() => search.current?.showModal()} aria-label="Search documentation">
-            <Search size={16} /><span>Search documentation</span><kbd>Ctrl K</kbd>
+            <Search size={16} /><span>{api ? "Search methods, paths and resources" : "Search documentation"}</span><kbd>Ctrl K</kbd>
           </button>
           <button className="doc-theme" aria-label="Toggle color theme" onClick={(event) => {
             const next = event.currentTarget.closest(".docs")?.getAttribute("data-theme") !== "dark";
