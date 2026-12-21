@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AxiosAI | The GT-04 investigation</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2);font-weight:100 900}
+@font-face{font-family:Geist;src:url(assets/605ce01b664af129-s.p.0wgildi0cnwt9.woff2);font-weight:100 900}
+@font-face{font-family:JetBrains;src:url(assets/53897e768d329f66-s.p.3t6q91iet4nsy.woff2);font-weight:100 800}
+*{box-sizing:border-box}body{margin:0;background:#eef1ff}
+#film,#session{position:relative;overflow:hidden;width:1920px;height:1080px;background:#eef1ff;color:#153637;font-family:Inter,sans-serif}
+#silk{position:absolute;inset:-100px;background:center / cover url(assets/hero-fluid-ribbon.png);opacity:.19}
+#light{position:absolute;inset:0;background:linear-gradient(165deg,#f6fafbef,rgba(248,252,255,.80) 36%,rgba(239,246,249,.08) 97%)}
+#rail{position:absolute;left:76px;right:76px;top:31px;height:68px;display:flex;align-items:center}
+#mark{width:78px;height:78px;margin-left:-12px}
+#brand{font:700 43px Geist;letter-spacing:-2.5px}
+#divider{height:38px;margin:0 31px;border-left:2px solid #adc2c4}
+#heading{font:560 40px Geist;letter-spacing:-1.5px}
+#legend{margin-left:auto;font:500 28px JetBrains;letter-spacing:1px;color:#365755}
+#stage{position:absolute;left:76px;top:129px;width:1768px;height:892px;background:#f6f7f8;border-radius:22px;overflow:hidden;box-shadow:0 24px 52px -15px #122c4940,0 6px 15px #0d27380f,0 0 0 1px #1c434519}
+#camera{width:1440px;height:900px;transform-origin:0 0;position:absolute;left:0;top:0}
+#ui{display:block;border:0;background:#f6f7f8;width:1440px;height:900px;pointer-events:none}
+#pointer,#pulse{position:absolute;top:0;left:0;pointer-events:none;transform-origin:0 0}
+#pulse{width:48px;height:48px;border-radius:50%;border:3px solid #4ab4a8;background:#85ecda42;transform-origin:center}
+#pointer svg{filter:drop-shadow(0 3px 3px #05132945)}
+#close{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+#lockup{display:flex;align-items:center;font:690 142px Geist;letter-spacing:-9px;padding-right:58px}
+#lockup img{width:256px;height:256px}
+</style>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/console.js"></script>
+</head><body>
+<div id="film" data-composition-id="axios" data-width="1920" data-height="1080" data-start="0" data-duration="45" data-fps="30">
+<div class="clip" id="session" data-start="0" data-duration="45" data-track-index="0">
+<div id="silk" data-layout-ignore></div><div id="light"></div>
+<div id="story">
+<div id="rail"><img id="mark" alt="" src="assets/axios-logo.png"><div id="brand">AxiosAI</div><div id="divider"></div><div id="heading">What triggered the GT-04 alert?</div><div id="legend">PLANT A &nbsp;/&nbsp; DEMO DATA</div></div>
+<div id="stage"><div id="camera"><iframe id="ui" title="Axios workspace" width="1440" height="900"></iframe></div>
+<div id="pulse" data-layout-ignore></div><div id="pointer" data-layout-ignore><svg width="44" height="52" viewBox="0 0 44 52"><path d="M4 4 Q3 1 6 3 L37 27 Q40 30 36 30 L23 30 L30 44 Q31 46 29 47 L23 50 Q21 51 20 49 L13 34 L5 43 Q2 46 3 42 Z" fill="#142126" stroke="white" stroke-width="2.7" stroke-linejoin="round"/></svg></div>
+</div></div>
+<div id="close"><div id="lockup"><img alt="" src="assets/axios-logo.png"><span>AxiosAI</span></div></div>
+</div>
+<audio id="score" class="clip" src="assets/music/mix.wav" data-start="0" data-duration="45" data-track-index="1" data-volume="1"></audio>
+</div>
+<script src="direction.js"></script>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.to(window.playhead,{seconds:45,duration:45,ease:'none'},0);
+window.__timelines=window.__timelines||{};
+window.__timelines.axios=tl;
+</script>
+</body></html>
+
