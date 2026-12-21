@@ -1,0 +1,4837 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AxiosAI application interfaces",
+    "version": "v1",
+    "description": "Selected desktop console operations for existing user sessions. Examples are synthetic. No public API keys or sandbox."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Configured console origin"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Collections"
+    },
+    {
+      "name": "Documents"
+    },
+    {
+      "name": "Ingestion"
+    },
+    {
+      "name": "Search"
+    },
+    {
+      "name": "Assistant"
+    },
+    {
+      "name": "Conversations"
+    },
+    {
+      "name": "Data intelligence"
+    },
+    {
+      "name": "Real-time voice"
+    }
+  ],
+  "paths": {
+    "/api/v1/ingest/collections": {
+      "get": {
+        "operationId": "listCollections",
+        "summary": "List collections",
+        "description": "Read up to 200 visible collections ordered by name, then ID. There is no continuation token.",
+        "tags": [
+          "Collections"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "name",
+                      "description",
+                      "visibility"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "visibility": {
+                        "type": "string",
+                        "enum": [
+                          "private",
+                          "workspace"
+                        ]
+                      }
+                    }
+                  },
+                  "maxItems": 200
+                },
+                "example": [
+                  {
+                    "id": "0fab942d-823a-4740-933c-000000000008",
+                    "name": "Field notes",
+                    "description": "Juniper survey",
+                    "visibility": "private"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCollection",
+        "summary": "Create a collection",
+        "description": "Create a container for documents in this workspace. Keep the returned ID for subsequent reservations.",
+        "tags": [
+          "Collections"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "0fab942d-823a-4740-933c-000000000008"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Collection"
+              },
+              "example": {
+                "name": "Field notes",
+                "description": "Juniper survey",
+                "visibility": "private"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/ingest/documents": {
+      "get": {
+        "operationId": "listDocuments",
+        "summary": "List documents",
+        "description": "Read visible documents in descending ID order. To continue, pass the final ID as before and retain the same collection filter.",
+        "tags": [
+          "Documents"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "collection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Collection"
+            },
+            "description": "Limit results to one accessible collection."
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            },
+            "description": "Use the last document ID from the preceding page. The boundary is exclusive."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum documents to return in this page.",
+            "example": 20
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Document"
+                  },
+                  "maxItems": 200
+                },
+                "example": [
+                  {
+                    "id": "0fab942d-823a-4740-933c-000000000001",
+                    "name": "Juniper notes",
+                    "creator": "0fab942d-823a-4740-933c-000000000007",
+                    "visibility": "private",
+                    "collection_id": null,
+                    "active_version": "0fab942d-823a-4740-933c-000000000002",
+                    "uploadedAt": "2026-02-14T10:00:00Z",
+                    "size": 34,
+                    "category": "text/plain",
+                    "state": "indexed",
+                    "latest_version": "0fab942d-823a-4740-933c-000000000002"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/documents/{document}": {
+      "get": {
+        "operationId": "getDocument",
+        "summary": "Get a document",
+        "description": "Inspect the latest file and up to 100 versions, newest ordinal first. An index job may exist before a preview does.",
+        "tags": [
+          "Documents"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "document",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document"
+            },
+            "description": "Visible document in the selected workspace.",
+            "example": "0fab942d-823a-4740-933c-000000000001"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Document"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "versions"
+                      ],
+                      "properties": {
+                        "versions": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Version"
+                          },
+                          "maxItems": 100
+                        }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "id": "0fab942d-823a-4740-933c-000000000001",
+                  "name": "Juniper notes",
+                  "creator": "0fab942d-823a-4740-933c-000000000007",
+                  "visibility": "private",
+                  "collection_id": null,
+                  "active_version": "0fab942d-823a-4740-933c-000000000002",
+                  "uploadedAt": "2026-02-14T10:00:00Z",
+                  "size": 34,
+                  "category": "text/plain",
+                  "state": "indexed",
+                  "latest_version": "0fab942d-823a-4740-933c-000000000002",
+                  "versions": [
+                    {
+                      "id": "0fab942d-823a-4740-933c-000000000002",
+                      "ordinal": 1,
+                      "filename": "juniper.txt",
+                      "state": "indexed",
+                      "sha256": "10a2e28d7fa03a089841bd0f7a63c49fe745add4a8d2eb6abecab7a15399c68e",
+                      "bytes": 34,
+                      "created_at": "2026-02-14T10:00:00Z",
+                      "job_id": "0fab942d-823a-4740-933c-000000000003",
+                      "job_state": "succeeded",
+                      "stage": "activated",
+                      "attempts": 1,
+                      "error_code": null,
+                      "has_preview": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/versions/{version}/preview": {
+      "get": {
+        "operationId": "previewVersion",
+        "summary": "Preview a version",
+        "description": "Read the first 20 chunks of the active generation in source order. An empty list can mean indexing has not completed.",
+        "tags": [
+          "Documents"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Version"
+            },
+            "description": "Version ID from the reservation or document history.",
+            "example": "0fab942d-823a-4740-933c-000000000002"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "page",
+                      "section",
+                      "start_offset",
+                      "content",
+                      "source_ref",
+                      "parent_chunk_id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "page": {
+                        "type": "integer"
+                      },
+                      "section": {
+                        "type": "string"
+                      },
+                      "start_offset": {
+                        "type": "integer"
+                      },
+                      "content": {
+                        "type": "string"
+                      },
+                      "source_ref": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "parent_chunk_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "maxItems": 20
+                },
+                "example": [
+                  {
+                    "id": "0fab942d-823a-4740-933c-000000000006",
+                    "page": 1,
+                    "section": "Notes",
+                    "start_offset": 0,
+                    "content": "The Juniper log is in cabinet R17.",
+                    "source_ref": 0,
+                    "parent_chunk_id": null
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/uploads": {
+      "post": {
+        "operationId": "reserveUpload",
+        "summary": "Reserve an upload",
+        "description": "Reserve a version for 30 minutes. The example digest matches the UTF-8 bytes in Upload content, without a newline. The deployment may lower the 8 MiB limit.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "version_id",
+                    "document_id",
+                    "state",
+                    "expires_at"
+                  ],
+                  "properties": {
+                    "version_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "document_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "uploading",
+                        "stored",
+                        "processing",
+                        "indexed",
+                        "failed",
+                        "purged"
+                      ]
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                "example": {
+                  "version_id": "0fab942d-823a-4740-933c-000000000002",
+                  "document_id": "0fab942d-823a-4740-933c-000000000001",
+                  "state": "uploading",
+                  "expires_at": "2026-02-14T10:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The filename extension is unsupported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The filename extension is unsupported."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The reservation conflicts with existing data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The reservation conflicts with existing data."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              },
+              "example": {
+                "filename": "juniper.txt",
+                "size": 34,
+                "sha256": "10a2e28d7fa03a089841bd0f7a63c49fe745add4a8d2eb6abecab7a15399c68e",
+                "request_key": "0fab942d-823a-4740-933c-000000000009",
+                "title": "Juniper notes"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/ingest/uploads/{version}/content": {
+      "put": {
+        "operationId": "uploadContent",
+        "summary": "Upload content",
+        "description": "Send the exact reserved bytes in one request. Storage queues indexing. Repeating with identical bytes can report the current processing state. Text ingestion must be enabled.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Version"
+            },
+            "description": "Version ID from the reservation or document history.",
+            "example": "0fab942d-823a-4740-933c-000000000002"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "document_id",
+                    "version_id",
+                    "filename",
+                    "file_hash",
+                    "size_bytes",
+                    "processing_state"
+                  ],
+                  "properties": {
+                    "document_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "version_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "file_hash": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "size_bytes": {
+                      "type": "integer"
+                    },
+                    "processing_state": {
+                      "type": "string",
+                      "enum": [
+                        "uploading",
+                        "stored",
+                        "processing",
+                        "indexed",
+                        "failed",
+                        "purged"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "document_id": "0fab942d-823a-4740-933c-000000000001",
+                  "version_id": "0fab942d-823a-4740-933c-000000000002",
+                  "filename": "juniper.txt",
+                  "file_hash": "10a2e28d7fa03a089841bd0f7a63c49fe745add4a8d2eb6abecab7a15399c68e",
+                  "size_bytes": 34,
+                  "processing_state": "stored"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Byte length or digest differs from the reservation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Byte length or digest differs from the reservation."
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content failed the format or encoding checks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Content failed the format or encoding checks."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The reservation can no longer accept content.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The reservation can no longer accept content."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "description": "Raw file bytes, up to 8 MiB. The example uses UTF-8."
+              },
+              "example": "The Juniper log is in cabinet R17."
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/jobs/{job}": {
+      "get": {
+        "operationId": "getJob",
+        "summary": "Get job status",
+        "description": "Poll a visible job until it succeeds, fails or is cancelled. Use state for control flow. Stage describes worker progress.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job"
+            },
+            "description": "Job ID from a document version or reprocessing request.",
+            "example": "0fab942d-823a-4740-933c-000000000003"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "version_id",
+                    "operation",
+                    "state",
+                    "stage",
+                    "attempts",
+                    "error_code",
+                    "updated_at"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "version_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "index",
+                        "purge"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "running",
+                        "succeeded",
+                        "failed",
+                        "cancelled"
+                      ]
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "attempts": {
+                      "type": "integer"
+                    },
+                    "error_code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "0fab942d-823a-4740-933c-000000000003",
+                  "version_id": "0fab942d-823a-4740-933c-000000000002",
+                  "operation": "index",
+                  "state": "pending",
+                  "stage": "queued",
+                  "attempts": 0,
+                  "error_code": null,
+                  "updated_at": "2026-02-14T10:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/versions/{version}/reprocess": {
+      "post": {
+        "operationId": "reprocessVersion",
+        "summary": "Reprocess a version",
+        "description": "Schedule a new indexing pass for an eligible stored file. Acceptance does not guarantee successful publication.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Version"
+            },
+            "description": "Version ID from the reservation or document history.",
+            "example": "0fab942d-823a-4740-933c-000000000002"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "job_id"
+                  ],
+                  "properties": {
+                    "job_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                "example": {
+                  "job_id": "0fab942d-823a-4740-933c-000000000003"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "This version cannot be reprocessed in its current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "This version cannot be reprocessed in its current state."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/jobs/{job}/retry": {
+      "post": {
+        "operationId": "retryJob",
+        "summary": "Retry a job",
+        "description": "Return a failed or cancelled index job to the queue. Check the error code before retrying.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job"
+            },
+            "description": "Job ID from a document version or reprocessing request.",
+            "example": "0fab942d-823a-4740-933c-000000000003"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "pending"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "state": "pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The job cannot be retried.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The job cannot be retried."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/jobs/{job}/cancel": {
+      "post": {
+        "operationId": "cancelJob",
+        "summary": "Cancel a job",
+        "description": "Cancel eligible pending or running indexing work. Read the job again if a worker finished concurrently.",
+        "tags": [
+          "Ingestion"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "documents",
+        "x-permissions": [
+          "documents.upload"
+        ],
+        "parameters": [
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job"
+            },
+            "description": "Job ID from a document version or reprocessing request.",
+            "example": "0fab942d-823a-4740-933c-000000000003"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "cancelled"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "state": "cancelled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The job cannot be cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The job cannot be cancelled."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/retrieve/suggest": {
+      "post": {
+        "operationId": "suggestPassages",
+        "summary": "Suggest passages",
+        "description": "Return up to four sparse matches without reranking. Use the IDs to identify a source before fetching its preview.",
+        "tags": [
+          "Search"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "search",
+        "x-permissions": [
+          "query.run"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "results"
+                  ],
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "chunk_id",
+                          "document_id",
+                          "version_id",
+                          "document_name",
+                          "section_path",
+                          "page_number"
+                        ],
+                        "properties": {
+                          "chunk_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "document_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "version_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "document_name": {
+                            "type": "string"
+                          },
+                          "section_path": {
+                            "type": "string"
+                          },
+                          "page_number": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "maxItems": 4
+                    }
+                  }
+                },
+                "example": {
+                  "results": [
+                    {
+                      "chunk_id": "0fab942d-823a-4740-933c-000000000006",
+                      "document_id": "0fab942d-823a-4740-933c-000000000001",
+                      "version_id": "0fab942d-823a-4740-933c-000000000002",
+                      "document_name": "Juniper notes",
+                      "section_path": "Notes",
+                      "page_number": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Suggest"
+              },
+              "example": {
+                "query": "Juniper"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/retrieve/search": {
+      "post": {
+        "operationId": "searchDocuments",
+        "summary": "Search documents",
+        "description": "Rank accessible passages and group candidates by document. A document can have more candidate passages than the returned page shows. This example shows a workspace without matches.",
+        "tags": [
+          "Search"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "search",
+        "x-permissions": [
+          "query.run"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "Idempotency-Key",
+            "description": "Fresh UUID per intended request. Reuse is rejected.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "in": "header",
+            "example": "0fab942d-823a-4740-933c-000000000009"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "query",
+                        "search_type",
+                        "execution_time_ms",
+                        "total_results",
+                        "results",
+                        "documents",
+                        "status",
+                        "trace"
+                      ],
+                      "properties": {
+                        "query": {
+                          "type": "string"
+                        },
+                        "search_type": {
+                          "type": "string",
+                          "enum": [
+                            "HYBRID",
+                            "DENSE",
+                            "SPARSE",
+                            "EXACT"
+                          ]
+                        },
+                        "execution_time_ms": {
+                          "type": "number"
+                        },
+                        "total_results": {
+                          "type": "integer",
+                          "description": "Passages returned in this response."
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "chunk_id",
+                              "version_id",
+                              "generation",
+                              "page_number",
+                              "section_path",
+                              "start_offset",
+                              "content",
+                              "document_id",
+                              "document_name",
+                              "model_id",
+                              "parent_chunk_id",
+                              "source_ref",
+                              "ordinal",
+                              "end_offset",
+                              "rank",
+                              "cosine",
+                              "score",
+                              "rrf_score",
+                              "rank_position",
+                              "provenance",
+                              "context"
+                            ],
+                            "properties": {
+                              "chunk_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "version_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "generation": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "page_number": {
+                                "type": "integer"
+                              },
+                              "section_path": {
+                                "type": "string"
+                              },
+                              "start_offset": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string",
+                                "maxLength": 8192
+                              },
+                              "document_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "document_name": {
+                                "type": "string"
+                              },
+                              "model_id": {
+                                "type": "string"
+                              },
+                              "parent_chunk_id": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "source_ref": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "ordinal": {
+                                "type": "integer"
+                              },
+                              "end_offset": {
+                                "type": "integer"
+                              },
+                              "rank": {
+                                "type": "number"
+                              },
+                              "cosine": {
+                                "type": "number"
+                              },
+                              "score": {
+                                "type": "number"
+                              },
+                              "rrf_score": {
+                                "type": "number"
+                              },
+                              "rank_position": {
+                                "type": "integer"
+                              },
+                              "provenance": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "channel",
+                                    "branch",
+                                    "rank"
+                                  ],
+                                  "properties": {
+                                    "channel": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "integer"
+                                    },
+                                    "rank": {
+                                      "type": "integer"
+                                    },
+                                    "evidence": {
+                                      "description": "Graph support for graph-derived hits only."
+                                    }
+                                  }
+                                }
+                              },
+                              "context": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "chunk_id",
+                                    "version_id",
+                                    "generation",
+                                    "page_number",
+                                    "section_path",
+                                    "start_offset",
+                                    "content"
+                                  ],
+                                  "properties": {
+                                    "chunk_id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "version_id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "generation": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "page_number": {
+                                      "type": "integer"
+                                    },
+                                    "section_path": {
+                                      "type": "string"
+                                    },
+                                    "start_offset": {
+                                      "type": "integer"
+                                    },
+                                    "content": {
+                                      "type": "string",
+                                      "maxLength": 8192
+                                    }
+                                  }
+                                },
+                                "maxItems": 2
+                              },
+                              "rerank_logit": {
+                                "type": "number"
+                              },
+                              "strength": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        },
+                        "documents": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "document_id",
+                              "version_id",
+                              "title",
+                              "score",
+                              "passages"
+                            ],
+                            "properties": {
+                              "document_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "version_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "score": {
+                                "type": "number"
+                              },
+                              "passages": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "matched",
+                            "ambiguous",
+                            "insufficient_evidence"
+                          ]
+                        },
+                        "trace": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "intent",
+                            "branches",
+                            "plan",
+                            "stages_ms",
+                            "embedding_model",
+                            "rerank_model",
+                            "degraded"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "intent": {
+                              "type": "string"
+                            },
+                            "branches": {
+                              "type": "integer"
+                            },
+                            "plan": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "branch",
+                                  "terms",
+                                  "identifiers"
+                                ],
+                                "properties": {
+                                  "branch": {
+                                    "type": "integer"
+                                  },
+                                  "terms": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "identifiers": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "stages_ms": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "embedding_model": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "rerank_model": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "degraded": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Stages skipped or unavailable for this query."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "query": "juniper",
+                    "search_type": "SPARSE",
+                    "execution_time_ms": 5.72,
+                    "total_results": 0,
+                    "results": [],
+                    "documents": [],
+                    "status": "insufficient_evidence",
+                    "trace": {
+                      "id": "0fab942d-823a-4740-933c-000000000009",
+                      "intent": "keyword",
+                      "branches": 1,
+                      "plan": [
+                        {
+                          "branch": 0,
+                          "terms": [
+                            "juniper"
+                          ],
+                          "identifiers": []
+                        }
+                      ],
+                      "stages_ms": {
+                        "planning": 0.12,
+                        "authorization": 0.6,
+                        "retrieval": 4.1,
+                        "assembly": 0.5
+                      },
+                      "embedding_model": null,
+                      "rerank_model": null,
+                      "degraded": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key UUID required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Idempotency-Key UUID required"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request already admitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Request already admitted"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              },
+              "example": {
+                "query": "juniper",
+                "search_type": "SPARSE",
+                "top_k": 3
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/assistant/models": {
+      "get": {
+        "operationId": "listModels",
+        "summary": "List models",
+        "description": "Read configured inference choices. An empty array means no model is configured. A listed model can still be temporarily unavailable.",
+        "tags": [
+          "Assistant"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "available_models"
+                  ],
+                  "properties": {
+                    "available_models": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "available_models": []
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      }
+    },
+    "/api/v1/assistant/chat": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Send a message",
+        "description": "Start or continue a conversation. The response arrives as one JSON object. When evidence is insufficient the assistant can return a completed answer with no citations.",
+        "tags": [
+          "Assistant"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "query.run"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "Idempotency-Key",
+            "description": "Fresh UUID per intended request. Reuse is rejected.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "in": "header",
+            "example": "0fab942d-823a-4740-933c-000000000009"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversation_id",
+                    "message_id",
+                    "role",
+                    "answer",
+                    "content",
+                    "model",
+                    "citations"
+                  ],
+                  "properties": {
+                    "conversation_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "message_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "assistant"
+                      ]
+                    },
+                    "answer": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "Same text as answer."
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "citations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Citation"
+                      },
+                      "description": "Source excerpts visible to the caller."
+                    }
+                  }
+                },
+                "example": {
+                  "conversation_id": "0fab942d-823a-4740-933c-000000000004",
+                  "answer": "I did not find enough accessible evidence to answer that question.",
+                  "message_id": "0fab942d-823a-4740-933c-000000000010",
+                  "role": "assistant",
+                  "content": "I did not find enough accessible evidence to answer that question.",
+                  "model": "authorized-excerpts",
+                  "citations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key UUID required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Idempotency-Key UUID required"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request already admitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Request already admitted"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Turn"
+              },
+              "example": {
+                "message": "Where is the Juniper log?"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/assistant/conversations": {
+      "get": {
+        "operationId": "listConversations",
+        "summary": "List conversations",
+        "description": "Read your 100 most recently updated, unarchived conversations in this workspace.",
+        "tags": [
+          "Conversations"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversations"
+                  ],
+                  "properties": {
+                    "conversations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "conversation_id",
+                          "title",
+                          "updated_at"
+                        ],
+                        "properties": {
+                          "conversation_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        }
+                      },
+                      "maxItems": 100
+                    }
+                  }
+                },
+                "example": {
+                  "conversations": [
+                    {
+                      "conversation_id": "0fab942d-823a-4740-933c-000000000004",
+                      "title": "Where is the Juniper log?",
+                      "updated_at": "2026-02-14T10:00:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      }
+    },
+    "/api/v1/assistant/conversations/{cid}": {
+      "get": {
+        "operationId": "getConversation",
+        "summary": "Read a conversation",
+        "description": "Read up to 100 recent messages in chronological order. Only completed assistant turns include citations, checked again at read time.",
+        "tags": [
+          "Conversations"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Cid"
+            },
+            "description": "Conversation owned by the signed-in user.",
+            "example": "0fab942d-823a-4740-933c-000000000004"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversation_id",
+                    "title",
+                    "messages"
+                  ],
+                  "properties": {
+                    "conversation_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "message_id",
+                          "role",
+                          "content",
+                          "state",
+                          "model",
+                          "ordinal",
+                          "created_at"
+                        ],
+                        "properties": {
+                          "message_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "user",
+                              "assistant"
+                            ]
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "complete",
+                              "pending",
+                              "failed"
+                            ]
+                          },
+                          "model": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "ordinal": {
+                            "type": "integer"
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "citations": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/Citation"
+                            },
+                            "description": "Source excerpts visible to the caller."
+                          }
+                        }
+                      },
+                      "maxItems": 100
+                    }
+                  }
+                },
+                "example": {
+                  "conversation_id": "0fab942d-823a-4740-933c-000000000004",
+                  "title": "Where is the Juniper log?",
+                  "messages": [
+                    {
+                      "message_id": "0fab942d-823a-4740-933c-000000000009",
+                      "role": "user",
+                      "content": "Where is the Juniper log?",
+                      "model": null,
+                      "state": "complete",
+                      "ordinal": 1,
+                      "created_at": "2026-02-14T10:00:00Z"
+                    },
+                    {
+                      "message_id": "0fab942d-823a-4740-933c-000000000010",
+                      "role": "assistant",
+                      "content": "I did not find enough accessible evidence to answer that question.",
+                      "model": "authorized-excerpts",
+                      "citations": [],
+                      "state": "complete",
+                      "ordinal": 2,
+                      "created_at": "2026-02-14T10:00:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "archiveConversation",
+        "summary": "Archive a conversation",
+        "description": "Remove a conversation you own from the unarchived list. Send an empty request without a JSON body.",
+        "tags": [
+          "Conversations"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Cid"
+            },
+            "description": "Conversation owned by the signed-in user.",
+            "example": "0fab942d-823a-4740-933c-000000000004"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "archived"
+                  ],
+                  "properties": {
+                    "archived": {
+                      "const": true,
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "archived": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-intelligence/ask": {
+      "post": {
+        "operationId": "askCatalog",
+        "summary": "Ask about metadata",
+        "description": "Query the configured OpenMetadata catalog under your connected identity. Ambiguous names can return several citations for disambiguation.",
+        "tags": [
+          "Data intelligence"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          }
+        ],
+        "x-application": "data-intelligence",
+        "x-permissions": [
+          "query.run",
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "citations"
+                  ],
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    },
+                    "citations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "title",
+                          "href",
+                          "version",
+                          "updatedAt"
+                        ],
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "href": {
+                            "type": "string",
+                            "description": "Console link to the cited resource."
+                          },
+                          "version": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "updatedAt": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "answer": "OpenMetadata returned no accessible matches. Try an exact name or select a resource in Data Catalog.",
+                  "citations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Connect your catalog account or resolve a duplicate request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Connect your catalog account or resolve a duplicate request."
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The catalog read timed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "The catalog read timed out."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetadataQuestion"
+              },
+              "example": {
+                "question": "Juniper survey"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/voice/rtc/status": {
+      "get": {
+        "operationId": "getVoiceStatus",
+        "summary": "Check voice availability",
+        "description": "Check whether the voice provider reports readiness. An unavailable provider can yield HTTP 200 with available set to false.",
+        "tags": [
+          "Real-time voice"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "query.run"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "available"
+                  ],
+                  "properties": {
+                    "available": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "available": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      }
+    },
+    "/api/v1/voice/rtc": {
+      "post": {
+        "operationId": "openRoom",
+        "summary": "Open a voice room",
+        "description": "Reserve a room and issue a short-lived join token. Send an empty object for an unsaved session. Sign in again if less than 30 seconds remain.",
+        "tags": [
+          "Real-time voice"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "query.run"
+        ],
+        "parameters": [
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "url",
+                    "token",
+                    "room_id",
+                    "session_seconds"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Signaling URL supplied to LiveKit."
+                    },
+                    "token": {
+                      "type": "string",
+                      "description": "Sensitive join credential valid for at most 120 seconds."
+                    },
+                    "room_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "session_seconds": {
+                      "type": "integer",
+                      "minimum": 30,
+                      "maximum": 900
+                    }
+                  }
+                },
+                "example": {
+                  "url": "wss://voice.example.invalid",
+                  "token": "<join-token>",
+                  "room_id": "0fab942d-823a-4740-933c-000000000005",
+                  "session_seconds": 600
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomRequest"
+              },
+              "example": {}
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/voice/rtc/{room}": {
+      "delete": {
+        "operationId": "closeRoom",
+        "summary": "Close a voice room",
+        "description": "Release your room binding. Disconnect the media client separately. An expired binding can also return an empty success response.",
+        "tags": [
+          "Real-time voice"
+        ],
+        "security": [
+          {
+            "Session": []
+          },
+          {
+            "Organizational": []
+          },
+          {
+            "Evaluation": []
+          }
+        ],
+        "x-application": "assistant",
+        "x-permissions": [
+          "workspace.read"
+        ],
+        "parameters": [
+          {
+            "name": "room",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Room"
+            },
+            "description": "Room ID returned when opening this voice connection.",
+            "example": "0fab942d-823a-4740-933c-000000000005"
+          },
+          {
+            "name": "X-Axios-Realm",
+            "description": "Must match the signed-in session.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "organizational",
+                "evaluation"
+              ]
+            },
+            "required": true,
+            "in": "header",
+            "example": "organizational"
+          },
+          {
+            "name": "X-Workspace-Selection",
+            "description": "Tenant ID from your memberships. Defaults to the first eligible tenant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          },
+          {
+            "name": "X-Axios-Workspace",
+            "description": "Workspace ID within the selected tenant. Defaults to the first eligible workspace.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "422": {
+            "description": "Input failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  ]
+                },
+                "example": {
+                  "detail": "Input failed validation."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Collection": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Display label in the collection picker."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2048,
+            "title": "Description",
+            "default": "",
+            "description": "Short summary of the documents grouped here."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "workspace"
+            ],
+            "title": "Visibility",
+            "default": "private",
+            "description": "Who may discover the resource, subject to workspace access."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Collection"
+      },
+      "Document": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creator",
+          "visibility",
+          "collection_id",
+          "active_version",
+          "uploadedAt",
+          "size",
+          "category",
+          "state",
+          "latest_version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "workspace",
+              "collection"
+            ]
+          },
+          "collection_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "active_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Version selected for search."
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Document creation time."
+          },
+          "size": {
+            "type": "integer",
+            "description": "Latest version size in bytes."
+          },
+          "category": {
+            "type": "string",
+            "description": "Media type."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "stored",
+              "processing",
+              "indexed",
+              "failed",
+              "purged"
+            ]
+          },
+          "latest_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Newest version, which may still be processing."
+          }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "required": [
+          "id",
+          "ordinal",
+          "filename",
+          "state",
+          "sha256",
+          "bytes",
+          "created_at",
+          "job_id",
+          "job_state",
+          "stage",
+          "attempts",
+          "error_code",
+          "has_preview"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "stored",
+              "processing",
+              "indexed",
+              "failed",
+              "purged"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Poll this indexing job when present."
+          },
+          "job_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "running",
+                  "succeeded",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_preview": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Upload": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Filename",
+            "description": "Base filename with an accepted extension. Omit directory components."
+          },
+          "size": {
+            "type": "integer",
+            "maximum": 8388608.0,
+            "minimum": 1.0,
+            "title": "Size",
+            "description": "Exact length of the original bytes."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "description": "Lowercase hexadecimal SHA-256 of those same bytes."
+          },
+          "request_key": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Key",
+            "description": "Client UUID identifying one reservation for this creator and workspace."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 240,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Display name. Defaults to the filename when omitted."
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id",
+            "description": "Set to add a version to an existing document you control."
+          },
+          "collection_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Id",
+            "description": "Collection to associate with the new document. Supply it for collection visibility."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "workspace",
+              "collection"
+            ],
+            "title": "Visibility",
+            "default": "private",
+            "description": "Who may discover the resource, subject to workspace access."
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size",
+          "sha256",
+          "request_key"
+        ],
+        "title": "Upload"
+      },
+      "Suggest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Query",
+            "description": "Words or identifiers to look up in accessible content."
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "Suggest"
+      },
+      "Search": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Query",
+            "description": "Words or identifiers to look up in accessible content."
+          },
+          "search_type": {
+            "type": "string",
+            "enum": [
+              "HYBRID",
+              "DENSE",
+              "SPARSE",
+              "EXACT"
+            ],
+            "title": "Search Type",
+            "default": "HYBRID",
+            "description": "HYBRID combines signals. DENSE uses embeddings, SPARSE uses lexical matches and EXACT targets literal matches."
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 10,
+            "description": "Maximum passages returned, before grouping by document."
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchFilters"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Restrict the search within the current access scope."
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "Search"
+      },
+      "SearchFilters": {
+        "properties": {
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id",
+            "description": "Search within one visible document."
+          },
+          "collection_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Id",
+            "description": "Search within one accessible collection."
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page",
+            "description": "One-based source page number."
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9]{1,12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format",
+            "description": "File extension without a leading dot."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SearchFilters"
+      },
+      "Citation": {
+        "type": "object",
+        "required": [
+          "ordinal",
+          "chunk_id",
+          "version_id",
+          "document_id",
+          "source_title",
+          "section",
+          "page",
+          "start_offset",
+          "snippet"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer"
+          },
+          "chunk_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "document_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_title": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "start_offset": {
+            "type": "integer"
+          },
+          "snippet": {
+            "type": "string",
+            "maxLength": 320
+          }
+        }
+      },
+      "Turn": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Message",
+            "description": "User turn to append before retrieving evidence."
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id",
+            "description": "Continue one of your conversations. Omit to start a new one."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Configured model ID from List models. Omit for automatic selection."
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "Turn"
+      },
+      "MetadataQuestion": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 2,
+            "title": "Question",
+            "description": "Ask about a catalog resource using its name or qualified name."
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target",
+            "description": "Select a particular catalog resource by its metadata ID."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "MetadataQuestion"
+      },
+      "RoomRequest": {
+        "properties": {
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id",
+            "description": "Associate the room with an existing voice session you can access."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RoomRequest"
+      }
+    },
+    "securitySchemes": {
+      "Session": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing WorkOS user session for the specified realm."
+      },
+      "Organizational": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-axios_session_organizational",
+        "description": "Browser-managed session. Cookie writes require an allowed Origin."
+      },
+      "Evaluation": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-axios_session_evaluation",
+        "description": "Browser-managed session. Cookie writes require an allowed Origin."
+      }
+    },
+    "responses": {
+      "400": {
+        "description": "Invalid organization or workspace selection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Invalid organization or workspace selection."
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "WorkOS session required",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "WorkOS session required"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Operation denied",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Operation denied"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Resource unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Resource unavailable"
+            }
+          }
+        }
+      },
+      "413": {
+        "description": "Request exceeds size limit",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Request exceeds size limit"
+            }
+          }
+        }
+      },
+      "429": {
+        "description": "Rate limit reached",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Rate limit reached"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Delay in seconds when supplied.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "503": {
+        "description": "Service temporarily unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "detail": "Service temporarily unavailable"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Delay in seconds when supplied.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
